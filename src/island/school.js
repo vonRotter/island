@@ -4,7 +4,7 @@ import { t, tFor, addStrings } from '../core/i18n.js';
 import { esc } from '../core/ui.js';
 import { say } from '../core/voice.js';
 import { glyphMaterial } from '../core/edu.js';
-import { mesh, box, cyl, cone, roofGeo, WOOD, WOOD_DARK } from './models/island.js';
+import { mesh, box, cyl, cone, tiledRoof, WOOD, WOOD_DARK } from './models/island.js';
 
 // The school house on a profile's own island: its door opens a small picker of the learning games
 // (spelling, maths, the clock, the money shop, rhymes, the learning mix and the quiz with its picture
@@ -89,7 +89,7 @@ export function makeSchool(M) {
   for (let i = 0; i < 5; i++) g.add(mesh(box(w + 0.04, 0.05, d + 0.04), 0xe8dcc8, 0, 0.7 + i * 0.5, 0, false)); // clapboards
   for (const sx of [-1, 1]) for (const sz of [-1, 1]) g.add(mesh(box(0.22, h, 0.22), 0x4c8bd6, sx * (w / 2 - 0.05), 0.35 + h / 2, sz * (d / 2 - 0.05)));
   g.add(mesh(box(w + 0.1, 0.18, d + 0.1), 0x4c8bd6, 0, 0.35 + h, 0));
-  g.add(mesh(roofGeo(w + 0.7, d + 0.9, 2.0), 0xd94a4a, 0, 0.35 + h + 0.05, 0));
+  g.add(...tiledRoof(w + 0.7, d + 0.9, 2.0, 0xd94a4a, 0.35 + h + 0.05));
   // the bell tower on the ridge
   const top = 0.35 + h + 2.0;
   g.add(mesh(box(1.1, 1.0, 1.1), 0xfffaf0, 0, top + 0.2, 0));

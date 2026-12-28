@@ -41,6 +41,65 @@ export function roofGeo(w, d, h) {
   });
 }
 
+/** What lies on the two slopes of a gable roof, in quads: from x0 to x1, s0 to s1 metres down from the ridge (s2: at x1), l metres off the slope. */
+function onSlopes(d, h, lay) {
+  const L = Math.hypot(d / 2, h), pos = [];
+  const at = (side, x, s, l) => [x, h - (s * h) / L + (l * d) / 2 / L, side * ((s * d) / 2 / L + (l * h) / L)];
+  const quad = (side, a, b, c, e) => { for (const v of side > 0 ? [a, b, c, a, c, e] : [a, c, b, a, e, c]) pos.push(...v); };
+  for (const side of [1, -1]) lay({
+    side, L,
+    top: (x0, x1, s0, s1, l0, l1, s2 = s1) => quad(side, at(side, x0, s1, l1), at(side, x1, s2, l1), at(side, x1, s0, l0), at(side, x0, s0, l0)),
+    lip: (x0, x1, sa, sb, la, lb) => quad(side, at(side, x0, sa, 0), at(side, x1, sb, 0), at(side, x1, sb, lb), at(side, x0, sa, la)),
+    end: (x, right, s0, s1, l0, l1) => (right
+      ? quad(side, at(side, x, s1, 0), at(side, x, s0, 0), at(side, x, s0, l0), at(side, x, s1, l1))
+      : quad(side, at(side, x, s0, 0), at(side, x, s1, 0), at(side, x, s1, l1), at(side, x, s0, l0))),
+  });
+  const g = new THREE.BufferGeometry();
+  g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3));
+  g.setAttribute('uv', new THREE.Float32BufferAttribute(new Float32Array((pos.length / 3) * 2), 2));
+  g.computeVertexNormals();
+  return g;
+}
+
+/** A number from 0 to 1 that is always the same for the same a and b. */
+const pick = (a, b) => { const v = Math.sin(a * 12.9898 + b * 78.233) * 43758.5453; return v - Math.floor(v); };
+
+/** Rows of overlapping tiles on a roofGeo: the many (dark false), or the few darker ones among them. */
+function tilesGeo(w, d, h, dark) {
+  return sharedGeo(`isl-tiles${w}|${d}|${h}|${dark}`, () => onSlopes(d, h, ({ side, L, top, lip, end }) => {
+    const rows = Math.max(3, Math.round(L / 0.46)), n = Math.max(3, Math.round(w / 0.62)), tw = w / n, th = L / rows;
+    for (let r = 0; r < rows; r++) for (let i = r % 2 ? -1 : 0; i < n; i++) {
+      if (pick(r * 7 + side, i + 3) < 0.2 !== dark) continue;
+      const x0 = Math.max(-w / 2, -w / 2 + (i + (r % 2) / 2) * tw + 0.02), x1 = Math.min(w / 2, -w / 2 + (i + 1 + (r % 2) / 2) * tw - 0.02);
+      const s0 = r * th, s1 = (r + 1) * th - 0.035, l = 0.085 + pick(i, r) * 0.03;
+      top(x0, x1, s0, s1, 0.02, l);
+      lip(x0, x1, s1, s1, l, l);
+      end(x0, false, s0, s1, 0.02, l);
+      end(x1, true, s0, s1, 0.02, l);
+    }
+  }));
+}
+
+/** A tiled gable roof, its eaves at y: a mesh for each part. */
+export function tiledRoof(w, d, h, color, y = 0) {
+  const deep = new THREE.Color(color).multiplyScalar(0.72).getHex();
+  return [mesh(roofGeo(w, d, h), deep, 0, y, 0), mesh(tilesGeo(w, d, h, false), color, 0, y, 0, false), mesh(tilesGeo(w, d, h, true), new THREE.Color(color).lerp(new THREE.Color(deep), 0.4).getHex(), 0, y, 0, false)];
+}
+
+/** Snow on a tiled roof of the same size: thick at the ridge, and melting to an uneven edge above the last tiles. */
+export function snowGeo(w, d, h) {
+  return sharedGeo(`isl-snow${w}|${d}|${h}`, () => onSlopes(d, h, ({ side, L, top, lip, end }) => {
+    const n = Math.max(6, Math.round(w / 0.3)), W = w + 0.06, x = (i) => -W / 2 + (i * W) / n, m = L * 0.66;
+    const edge = (i) => L * (0.84 + 0.05 * Math.sin(i * 0.9 + side) + 0.045 * Math.sin(i * 2.3 + side * 2));
+    top(-W / 2, W / 2, 0, m, 0.2, 0.2);
+    for (let i = 0; i < n; i++) {
+      top(x(i), x(i + 1), m, edge(i), 0.2, 0.15, edge(i + 1));
+      lip(x(i), x(i + 1), edge(i), edge(i + 1), 0.15, 0.15);
+    }
+    for (const [k, right] of [[0, false], [n, true]]) { end(x(k), right, 0, m, 0.2, 0.2); end(x(k), right, m, edge(k), 0.2, 0.15); }
+  }));
+}
+
 function windowAt(M, x, y, z, w = 0.7, h = 0.7, rotY = 0) {
   const g = new THREE.Group();
   g.add(mesh(box(w + 0.16, h + 0.16, 0.08), 0xffffff, 0, 0, 0, false));
@@ -72,9 +131,8 @@ export function makeCottage(M, { wall = 0xfff3dc, roof = 0xff7a59, trim = WOOD, 
   for (const sx of [-1, 1]) for (const sz of [-1, 1]) g.add(mesh(box(0.22, h, 0.22), trim, sx * (w / 2 - 0.05), 0.35 + h / 2, sz * (d / 2 - 0.05)));
   g.add(mesh(box(w + 0.1, 0.18, d + 0.1), trim, 0, 0.35 + h, 0));
   const rh = Math.min(2.4, d * 0.55);
-  const r = mesh(roofGeo(w + 0.7, d + 0.9, rh), roof, 0, 0.35 + h + 0.05, 0);
-  g.add(r);
-  g.add(mesh(box(w + 0.8, 0.14, 0.2), 0xffffff, 0, 0.35 + h + rh + 0.02, 0, false));
+  g.add(...tiledRoof(w + 0.7, d + 0.9, rh, roof, 0.35 + h + 0.05));
+  g.add(mesh(box(w + 0.8, 0.16, 0.26), 0xffffff, 0, 0.35 + h + rh + 0.09, 0, false));
   if (chimney) {
     g.add(mesh(box(0.6, 1.6, 0.6), 0xb0675a, w * 0.28, 0.35 + h + rh * 0.6, -d * 0.12));
     g.add(mesh(box(0.72, 0.16, 0.72), STONE_DARK, w * 0.28, 0.35 + h + rh * 0.6 + 0.85, -d * 0.12));

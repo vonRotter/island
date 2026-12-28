@@ -1,7 +1,7 @@
 import * as THREE from 'three';
 import { COLORS, toon } from '../core/palette.js';
 import { HOME, HAZEL_HOME, STORE, CAFE, RIVER_PTS, RIVER_W, SEA_Y, MUSEUM, GREENHOUSE, HALL, WELL, PLACES, heightAt } from './map.js';
-import { mesh, box, cone, roofGeo } from './models/island.js';
+import { mesh, box, cone, roofGeo, snowGeo } from './models/island.js';
 
 // How the island looks in each season (milestone B3), kept cheap: the baked tree and bush meshes get a
 // seasonal material, the ground's vertex colors are tinted once per season change, winter adds snow caps
@@ -77,8 +77,8 @@ export class SeasonLook {
     const snow = toon(0xf4f9ff);
     const cap = (x, z, w, d, h, rotY = 0, wallH = 2.4) => {
       const rh = Math.min(2.4, d * 0.55);
-      const m = mesh(roofGeo(w + 0.86, d + 1.04, rh + 0.1), snow, 0, 0, 0, false);
-      m.position.set(x, heightAt(x, z) + 0.35 + wallH + 0.02, z);
+      const m = mesh(snowGeo(w + 0.7, d + 0.9, rh), snow, 0, 0, 0, false);
+      m.position.set(x, heightAt(x, z) + 0.35 + wallH + 0.05, z);
       m.rotation.y = rotY;
       this.winter.add(m);
     };
