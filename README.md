@@ -15,13 +15,14 @@ Address: **https://vonrotter.github.io/island/** (GitHub Actions deploys `dist` 
 
 | | Keyboard | Gamepad (Xbox names) |
 |---|---|---|
-| Walk | WASD or arrows | Left stick or D-pad |
+| Walk | WASD or arrows | Left stick |
 | Jump | Space / Enter | A |
 | Use, talk, go in | E / right Shift | X |
-| Bag | Q / right Ctrl | B |
+| Bag | Tab | D-pad up |
+| Hotbar | 1 to 9 | D-pad left and right |
+| Journal | F | D-pad down |
+| Map | M | View |
 | Emotes | G | Y |
-| Hotbar | 1 to 9 | LB, RB |
-| Journal; map | F; M | View: map |
 | Menu (in an activity: pause) | Esc | Start |
 
 The first other device that is pressed takes over. The menu has "Help me play", sound, read-aloud, language, and the way
