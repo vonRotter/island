@@ -4,7 +4,7 @@
 // stands on one; and a flat top within GAP of the stop counts, a table top's thin rim): the first thing you can see
 // should be at the edge, where the bean stops. A stop with nothing visible near it (a gap of more than GAP m at every height) is an
 // invisible stop. Prints one line per obstacle with invisible stops (where, how much of its edge, the gap).
-//   node tests/underwater/edges.mjs              (GAME_URL as the helper; DETAIL=1 lists every invisible stop's
+//   node tests/edges.mjs              (GAME_URL as the helper; DETAIL=1 lists every invisible stop's
 //                                                 point, outward normal and gap)
 // The water's edge on land stays as it is (the owner's call), and terrain walls are the terrain itself: neither
 // is an obstacle, so neither is audited here.

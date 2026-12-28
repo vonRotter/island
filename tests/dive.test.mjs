@@ -1,4 +1,4 @@
-// The underwater round (tests/underwater/LOG.md): every crab type has a body that sits on the floor and that the
+// The underwater round: every crab type has a body that sits on the floor and that the
 // camera sees, the swim stroke (lying along the way it swims, kicking in turn, the arms pulling, upright when still,
 // a breath of bubbles), the dive's ends are rock you bump against (no invisible walls: a face where the bean stops,
 // in view before it gets there), the glow cave's roof is a ceiling, the surface a ceiling, Reduce flashing (no

@@ -1,5 +1,5 @@
 // Shared bits for the odd-adventure round's tests (inventor, echoes, magic ball, wizard): the island helper plus a few shortcuts.
-// See tests/README.md (start the dev server first; run on a tree nobody edits meanwhile).
+// Run on a tree nobody edits meanwhile.
 export * from './helper.mjs';
 import { island, sim, press } from './helper.mjs';
 

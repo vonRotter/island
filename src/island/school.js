@@ -171,7 +171,7 @@ export class School {
       const levels = g.noLevel ? `<small>${esc(t('school.noLevel'))}</small>` : `<div class="lv">${LEVELS.map((L, k) => `<span class="${k === lv ? 'on' : ''}">${esc(L)}</span>`).join('')}</div>`;
       const plays = S.plays[g.id] || 0;
       const stat = plays ? `${t('school.played', { n: plays })}${S.best[g.id] !== undefined ? ` · ${t('school.best', { n: S.best[g.id] })}` : ''}` : t('school.new');
-      // Klokka, Pengebutikken and Rimord: the master tests passed at this level (learn/finale.js), as three medals
+      // Klokka, Pengebutikken and Rimord: the master tests passed at this level (Couch), as three medals
       const wins = S.wins?.[g.id + lv] || 0;
       const medals = g.test ? `<span class="tests">${Array.from({ length: GRADES }, (_, k) => `<i class="${k < wins ? 'on' : ''}">★</i>`).join('')}</span>` : '';
       return `<div class="isl-row school ${i === Pn.i ? 'on' : ''}"><div class="ic">${g.icon}</div>

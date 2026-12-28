@@ -45,7 +45,7 @@ export const MEDALS = ['', '🥉', '🥈', '🥇'];
 export const LEVEL_NAMES = ['none', 'bronze', 'silver', 'gold'];
 export const SILVER_AT = 3, GOLD_AT = 8, GOLD_GAMES = 2;
 
-/** Genres: icon, stamp colour, and the game whose 3D icon is the card's picture (hub-icons.js; null: the emoji). */
+/** Genres: icon, stamp colour, and the game whose 3D icon is the card's picture (genreicons.js; null: the emoji). */
 export const GENRES = [
   { id: 'platformer', icon: '🦘', css: '#ff9f1c', pic: 'platformer' },
   { id: 'adventure', icon: '🗡️', css: '#3a9a5a', pic: 'lighthouse' },

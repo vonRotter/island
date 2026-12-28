@@ -1,4 +1,4 @@
-// The fewest moves for a Crate Shove level (breadth first over every step), or null. Used by games.test.mjs.
+// The fewest moves for a Crate Shove level (breadth first over every step), or null. Used by arcade-games.test.mjs.
 import { parseCrates, shove, allDone } from '../src/arcade/games/cratelevels.js';
 
 const DIRS = [[1, 0], [-1, 0], [0, 1], [0, -1]];

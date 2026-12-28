@@ -1,7 +1,7 @@
 import { addStrings } from './i18n.js';
 
 // Text for the genre passport (core/passport.js), its journal tab (island/passport.js), Coach
-// (island/coach.js) and the parent page (core/parentpage.js). English and Norwegian bokmål.
+// (island/coach.js) and Couch's parent page. English and Norwegian bokmål.
 // Genre cards (pp.card.<genre>) are help: the narrator reads them.
 
 addStrings({

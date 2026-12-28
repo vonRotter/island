@@ -3,7 +3,7 @@ import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 import { toon } from '../core/palette.js';
 import { calmOn } from '../core/assist.js';
 
-// The dive's world (the underwater round, tests/underwater/LOG.md): what the sea looks like, not how the dive plays
+// The dive's world: what the sea looks like, not how the dive plays
 // (dive.js keeps the rules). A 2.5D side view: the camera looks along -z at the lane where the diver swims (z = 0).
 //   - the water itself: a backdrop around the camera whose colour follows the view (brighter looking up, darker
 //     looking down) and the depth (bright turquoise shallows, a blue reef, a dark deep); the fog is the same colour
@@ -19,7 +19,7 @@ import { calmOn } from '../core/assist.js';
 //     and on the east the glow cave's back wall under its rock roof (the roof's underside is a ceiling: dive.js)
 // Simple graphics (core/gfx.js) draw a cheaper sea: a plain floor and a plain surface (their own shaders, with no
 // caustics or rippling light compiled in), no drifting specks, fewer shafts, no back band of props and every other
-// prop of the middle and front bands, no farthest ridges (tests/underwater/LOG.md, the cost). Reduce flashing: the caustics stand still and the shafts never breathe.
+// prop of the middle and front bands, no farthest ridges (what they cost to draw). Reduce flashing: the caustics stand still and the shafts never breathe.
 
 export const SURFACE_Y = 0;
 /** How far the bean reaches from its centre when it lies flat (head or flippers): the walls' faces stand that far out. */

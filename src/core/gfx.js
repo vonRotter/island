@@ -5,7 +5,7 @@ import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js'
 import { ShaderPass } from 'three/addons/postprocessing/ShaderPass.js';
 import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
 
-// The graphics trial (tests/graphics/LOG.md): four looks, each with its own switch, on the solo island first.
+// The graphics trial: four looks, each with its own switch, on the solo island first.
 //   glow  - glow and colour: a soft bloom on bright, lit things only (lamps, lanterns, windows at night, the
 //           lighthouse beam, the magic ball...) and a gentle colour grade by time of day and season
 //   life  - a living world: trees, bushes and grass sway in the wind, shoreline foam and moving highlights
@@ -22,7 +22,7 @@ import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
 // screen as before.
 
 export const EFFECTS = ['glow', 'life', 'light', 'mini'];
-// What a device starts with before anyone chooses: the owner's choice after the trial (tests/graphics/LOG.md) is glow,
+// What a device starts with before anyone chooses: the owner's choice after the trial is glow,
 // living world and softer light on, the miniature look an option in Help me play > Graphics.
 export const DEFAULT_LOOK = Object.freeze({ glow: true, life: true, light: true, mini: false });
 const KEY = 'couch.gfx';

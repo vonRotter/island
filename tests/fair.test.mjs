@@ -1,7 +1,7 @@
 // The fairground (src/island/fair.js, models/fair.js, map.js FAIR): the one place where the guest games start. An
 // attraction for every guest game, in the same cloth and wood, reached on foot, on free ground, with its name on it; what
 // they do when you come; the moon bounce; the map and the passport; coming back; the letter to islands from before; and
-// the page that holds a game from another site (visit.html, src/visit.js).
+// the page that holds a game from another site (Couch's visit.html).
 import { open, close, startIsland, island, sim, test, assert, done, dismiss, shot, at, BASE } from './helper.mjs';
 
 const T0 = at(2026, 6, 10, 11), KEYS = ['beanopocene', 'starlite', 'foothold', 'tachyon', 'soulspire', 'tenning', 'starhop'];

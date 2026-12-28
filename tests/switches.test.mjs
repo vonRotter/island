@@ -1,4 +1,4 @@
-// The graphics trial's switches (core/gfx.js, gfxlook.js; tests/graphics/LOG.md): each look on and off on the
+// The graphics trial's switches (core/gfx.js, gfxlook.js): each look on and off on the
 // solo island with no console errors, simple graphics turns every one off, Reduce flashing stops the glow's breath and
 // the fireflies' twinkle, name tags and the HUD stay as they are, Strong outlines keep the tilt-shift off, the Help me
 // play Graphics page, the automatic step-down, and the other scenes (the shared island, a game, a puzzle lock with

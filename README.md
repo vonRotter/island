@@ -42,7 +42,7 @@ npm test         # every test in headless Chromium; npm test -- save strings for
   from Couch and are this game's own copy now.
 - `src/island/` is the island. `island.js` is the scene and ties the rest together; `map.js` is where everything stands;
   `save.js` is what is remembered; `today.js`, `village.js`, `events.js`, and `seasons.js` decide what a day brings;
-  `dive*.js` is the dive. Texts are in `strings*.js`, or beside the thing they belong to.
+  `dive*.js` is the dive. Texts are in `texts/`, or beside the thing they belong to; what things look like is in `models/`.
 - `src/arcade/` is the Game Hall's nine games and what they have in common.
 - Time follows the clock. Tests move it with `window.__islandTimeOffset` (milliseconds; `setTime` in `tests/helper.mjs`).
 

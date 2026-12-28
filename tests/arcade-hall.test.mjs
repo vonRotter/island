@@ -1,5 +1,5 @@
-// The Game Hall (src/island/arcade.js, map.js HALL_CABS, models.js makeHall): the row of nine classic cabinets
-// (the guest games are at the fairground: tests/guests/fair.test.mjs), the nearest cabinet is the one you use, Coach Bo's line at a cabinet the first time,
+// The Game Hall (src/island/arcade.js, map.js HALL_CABS, models/island.js makeHall): the row of nine classic cabinets
+// (the guest games are at the fairground: tests/fair.test.mjs), the nearest cabinet is the one you use, Coach Bo's line at a cabinet the first time,
 // the high-score board and the front sign, Coach's "Which arcade game?", and the passport's new genre, skill and trials.
 import { open, close, startIsland, island, sim, test, assert, done, press, dismiss, shot } from './helper.mjs';
 import { D0 } from './arcade.mjs';
