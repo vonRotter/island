@@ -25,6 +25,20 @@ await test('out walking: Esc opens the menu, Esc closes it, and the keys on scre
   assert((await mode()) === 'walk', 'and Q closes it');
 });
 
+await test('the arrow keys move the menu and walk from the first push, and the letters take over again', async () => {
+  const who = () => page.evaluate(() => window.game.roster.players[0].deviceId), row = () => island(page, (I) => I.modeIndex);
+  await esc();
+  await press(page, 'ArrowDown');
+  assert(await row() === 1 && await who() === 'kb1', `${await row()} ${await who()}`);
+  await press(page, 'KeyS');
+  assert(await row() === 2 && await who() === 'kb0', `${await row()} ${await who()}`);
+  await press(page, 'ArrowUp');
+  await press(page, 'KeyI');
+  assert(await row() === 1 && await who() === 'kb1', `${await row()} ${await who()}`);
+  await press(page, 'KeyW');
+  await esc();
+});
+
 await test('Help in the menu: a card, and Esc puts it away (no menu behind it)', async () => {
   await esc();
   await press(page, 'KeyW'); await sim(page, 0.2); // the last one: Help

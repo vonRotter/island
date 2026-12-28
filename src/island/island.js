@@ -414,15 +414,25 @@ export class SoloIslandScene extends BaseScene {
     this.puffs.burst(new THREE.Vector3(x, 0.6, z), 0xffffff, { count: 14, speed: 4, size: 0.4 });
   }
 
+  /** One player, whichever controls are used: a pad picked up, or the arrow keys, at the first press or push. */
+  takeOver() {
+    const { input, roster, ui } = this.game, p = roster.players[0], now = p && input.get(p.deviceId);
+    if (!p || (now && (now.a || now.b || now.c || Math.abs(now.x) + Math.abs(now.y) > 0.3))) return;
+    for (const d of input.devices.values()) {
+      const press = d.aPressed || ((d.id === 'kb0' || d.type !== 'keyboard') && (d.bPressed || d.cPressed)); // (other letters are the island's own keys)
+      const push = (d.id === 'kb0' || d.id === 'kb1' || d.type !== 'keyboard') && (d.stepX || d.stepY);
+      if (d === now || !(press || push)) continue;
+      if (d.type !== now?.type) ui.toast(t('solo.takeover'));
+      p.deviceId = d.id;
+      return;
+    }
+  }
+
   handleJoins() {
     const roster = this.game.roster;
+    this.takeOver();
     for (const d of this.game.input.joinRequests()) {
-      if (roster.has(d.id)) continue;
-      if (roster.players.length) {
-        roster.players[0].deviceId = d.id; // one player: a new controller takes over
-        this.game.ui.toast(t('solo.takeover'));
-        continue;
-      }
+      if (roster.players.length) break;
       const p = roster.join(d);
       if (!p) continue;
       this.game.applyProfile(p);
