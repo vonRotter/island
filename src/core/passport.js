@@ -115,7 +115,7 @@ export const GAMES = {
   stones: { genre: 'party', skills: ['timing'], where: 'island', place: 'game:stones', name: 'pp.g.stones' },
   kite: { genre: 'party', skills: ['steering'], where: 'island', place: 'game:kite', name: 'pp.g.kite' },
   islplay: { genre: 'party', skills: ['exploring', 'aiming'], where: 'island', name: 'pp.g.islplay' }, // tag, hide-and-seek, snowballs with villagers
-  // the odd-adventure round (solo/odd.js): sneaking up on shy creatures and past sleepy guards, and the bouncing magic ball
+  // the odd-adventure round (odd.js): sneaking up on shy creatures and past sleepy guards, and the bouncing magic ball
   sneak: { genre: 'stealth', skills: ['reading', 'steering'], where: 'island', name: 'pp.g.sneak' },
   magicball: { genre: 'shooter', skills: ['aiming', 'planning'], where: 'island', name: 'pp.g.magicball' },
   // the shared island (co-op; also the learning games there)
@@ -188,7 +188,7 @@ export const TRIALS = [
   { id: 'bonk.wall', skill: 'aiming', level: 2, game: 'bonk' }, // Brick Bonk: a whole wall
   { id: 'pong.win', skill: 'timing', level: 2, game: 'pong' }, // Paddle Pals: beat Pip
   { id: 'rocks.wave', skill: 'steering', level: 2, game: 'rocks' }, // Rock Patrol: clear two waves
-  // the odd-adventure round (solo/magicball.js, solo/creatures.js)
+  // the odd-adventure round (magicball.js, creatures.js)
   { id: 'ball.bells', skill: 'aiming', level: 3, game: 'magicball' }, // ring all three bells with one throw of the magic ball
   { id: 'sneak.moss', skill: 'reading', level: 2, game: 'sneak' }, // tiptoe up to the shy moss creature without scaring it away
 ];

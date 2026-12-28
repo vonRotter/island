@@ -1,6 +1,6 @@
 import * as THREE from 'three';
 import { COLORS, toon } from '../core/palette.js';
-import { mesh, box, cyl, sph, cone } from './models.js';
+import { mesh, box, cyl, sph, cone } from './models/island.js';
 
 // Seagulls that really fly (milestone C). The old gulls were the adventure game's standing gull swung around
 // in a circle with its folded wings wobbling. These have spread wings in two parts (arm and tip) that flap

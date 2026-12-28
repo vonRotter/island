@@ -2,7 +2,7 @@ import * as THREE from 'three';
 import { t, tFor, addStrings } from '../core/i18n.js';
 import { say as speak } from '../core/voice.js';
 import { toon, COLORS } from '../core/palette.js';
-import { mesh, box, cyl, sph, WOOD, WOOD_DARK } from './models.js';
+import { mesh, box, cyl, sph, WOOD, WOOD_DARK } from './models/island.js';
 import { SHELF } from './build.js';
 
 // The trophy shelf in the cottage (playtest round 3). Game trophies and the prizes games send by mail used to

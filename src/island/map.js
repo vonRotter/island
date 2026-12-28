@@ -8,13 +8,13 @@ import {
   makeKeepTower, makeBurrow, makeCastleGate, makeHall, makeLaunchPad, makeBridge, makeFence, makeLamp, makeSign, makeBench, makeBarrel,
   makeCrate, makeMailbox, makeShippingBin, makeWell, makeFountain, makeNoticeBoard, makeBunting, makeCafe, makeBarn, makePier, makeBuoy, makeDiveBoat,
   makeRowboat, makeTelescope, makeCrop, sph, roofGeo, makeBoardwalk,
-} from './models.js';
+} from './models/island.js';
 import { isle2Height, ISLE2_SPOTS } from './isle2geo.js';
-import { makeGarage } from './models5.js';
+import { makeGarage } from './models/brigade.js';
 import { POND, inKeepClear, CLIFF_WALLS, WALL_R, PUZZLE_DOORS } from './hopdata.js';
-import { CLOTH, makeAttraction, makeFairSign, makeFairPost } from './fairmodels.js';
+import { CLOTH, makeAttraction, makeFairSign, makeFairPost } from './models/fair.js';
 import { makeSchool } from './school.js';
-import { makeFerry } from './ferrymodel.js';
+import { makeFerry } from './models/ferry.js';
 import { ARCADE } from '../arcade/defs.js';
 import { makeArcadeEmblem } from '../arcade/emblems.js';
 import { screenMaterial } from '../arcade/screens.js';
@@ -64,7 +64,7 @@ export const PAD = { x: 40, z: -16 };
  */
 export const HALL_CABS = ARCADE.map((g, i) => ({ key: g.key, color: g.color, accent: g.accent, i, x: -4.4 + i * 1.1, z: -3.15, rot: 0, door: { x: -4.4 + i * 1.1, z: -2.05 }, face: { x: 0, z: 1 } }));
 /**
- * The fairground (fair.js, fairmodels.js): the one place where the guest games start, an attraction for each, along the
+ * The fairground (fair.js, models/fair.js): the one place where the guest games start, an attraction for each, along the
  * road from the square to the Laser Ducks tent. key: the game; r: kept free of the random trees and spawns; dx, dz: where
  * you stand to go in (the two south of the road have their name boards, and their ways in, on the road's side).
  */
@@ -1453,7 +1453,7 @@ export class IslandMap {
     add(PIER.x, PIER.z0, 2.0, 'pier');
     add(FERRY.jetty.x1 - 0.8, FERRY.jetty.z, 1.6, 'ferry');
     add(FERRY.board.x, FERRY.board.z + 0.9, 1.4, 'ferry board');
-    for (const [id, d] of Object.entries(PUZZLE_DOORS)) add(d.x, d.z, 3.4, `puzzle door:${id}`); // (solo/puzzles.js)
+    for (const [id, d] of Object.entries(PUZZLE_DOORS)) add(d.x, d.z, 3.4, `puzzle door:${id}`); // (puzzles.js)
   }
 
   /** Something else you use, added by the module that builds it (trail signs, chests, benches...). */

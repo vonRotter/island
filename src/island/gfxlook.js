@@ -3,9 +3,9 @@ import { calmOn } from '../core/assist.js';
 import { GLOW, markGlow, glowBlend } from '../core/gfx.js';
 import { heightAt } from './map.js';
 import { toon } from '../core/palette.js';
-import { WORLD_GLOW } from './models12.js';
+import { WORLD_GLOW } from './models/worlds.js';
 
-/** The cottage fire (models2.js makeRoom: a shared toon material, the same one every time). */
+/** The cottage fire (models/yard.js makeRoom: a shared toon material, the same one every time). */
 const FIRE = () => toon(0xff8c42, { emissive: 0x883300 });
 
 // The solo island's side of the graphics trial (core/gfx.js has the switches and the post-processing chain).

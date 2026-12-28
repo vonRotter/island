@@ -3,8 +3,8 @@ import { COLORS, toon, sharedGeo } from '../core/palette.js';
 import { ITEMS } from './items.js';
 import { now } from './save.js';
 import { seasonOf } from './calendar.js';
-import { mesh, box, cyl, sph, cone, ico } from './models.js';
-import { makeCrab, makeShell } from './models7.js';
+import { mesh, box, cyl, sph, cone, ico } from './models/island.js';
+import { makeCrab, makeShell } from './models/crabs.js';
 import { MUSEUM_CRABS, SHELL_IDS } from './crabdata.js';
 
 // The sea side of the island (milestone B1): fish for the rod, critters and finds from diving,

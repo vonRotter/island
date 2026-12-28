@@ -3,7 +3,7 @@ import { toon } from '../core/palette.js';
 import { GREENHOUSE, GREEN, heightAt } from './map.js';
 import { tileKey } from './farm.js';
 import { now, count } from './save.js';
-import { mesh, box, cyl, sph, cone, roofGeo, makeSign } from './models.js';
+import { mesh, box, cyl, sph, cone, roofGeo, makeSign } from './models/island.js';
 import { t, addStrings } from '../core/i18n.js';
 import { NPCS, npcState, heartsOf } from './npcs.js';
 

@@ -7,10 +7,10 @@ import { say as speak } from '../core/voice.js';
 import { hourOf, give } from './save.js';
 import { dayKey, dayRand } from './calendar.js';
 import { heightAt, SEA_Y, bake } from './map.js';
-import { mesh, sph } from './models.js';
-import { makeLeafPile, makeSnowFort, makeSnowball, makeFlatStone, makeStonePile, makeKite, makeKiteStand } from './models9.js';
+import { mesh, sph } from './models/island.js';
+import { makeLeafPile, makeSnowFort, makeSnowball, makeFlatStone, makeStonePile, makeKite, makeKiteStand } from './models/play.js';
 import { makeBush } from '../core/world.js';
-import './stringsplay.js';
+import './texts/play.js';
 
 // Island mini-games (the owner's "More fun" list):
 // - Skipping stones on the beach: [B] at the pile of flat stones, then [B] again when the bar is in the green, and

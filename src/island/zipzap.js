@@ -6,8 +6,8 @@ import { ITEMS, icon } from './items.js';
 import { count, give, take, held, now, since, MIN } from './save.js';
 import { heightAt, ROCKFALL, PAD } from './map.js';
 import { isle2Height } from './isle2geo.js';
-import { makeOreRock, makeBigOre, makeChopTree, makeStump, makeScanGlow, makeGadgetBench, decorateRockfall, glowMat } from './models8.js';
-import { makeTallGrass } from './models2.js';
+import { makeOreRock, makeBigOre, makeChopTree, makeStump, makeScanGlow, makeGadgetBench, decorateRockfall, glowMat } from './models/zipzap.js';
+import { makeTallGrass } from './models/yard.js';
 
 // Pip's Zip-Zap (the owner's playtest): ONE gadget instead of the hoe, watering can, scythe and pickaxe.
 // It works by target: point it at untilled soil and [B] tills, at dry soil or a thirsty crop it waters, at

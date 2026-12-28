@@ -18,7 +18,7 @@ import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
 //      the device steps down to simple graphics by itself (once; saved, with a toast; the setting changes it back).
 // A scene opts in by drawing through game.gfx.render(scene, camera, look); other scenes draw as before. Only glow
 // and mini need the post-processing chain (EffectComposer); life and light are material and scene changes the
-// scene's own look module makes (solo/gfxlook.js), and with glow and mini off the island draws straight to the
+// scene's own look module makes (gfxlook.js), and with glow and mini off the island draws straight to the
 // screen as before.
 
 export const EFFECTS = ['glow', 'life', 'light', 'mini'];
@@ -73,7 +73,7 @@ const TiltShader = {
 // usual way keep what is behind at 1; additive ones add to it), so alpha below 1 can only be a mark: mark = 1 - alpha.
 // markGlow() makes an opaque material write 1 - mark (GLOW.night: lamps and windows, GLOW.always: the magic ball);
 // glowBlend() makes a see-through one take its own alpha off what is behind (the beam, fireflies). The scene sets the
-// values while it draws (solo/gfxlook.js) and puts them back to 0 after, so the materials draw as before elsewhere.
+// values while it draws (gfxlook.js) and puts them back to 0 after, so the materials draw as before elsewhere.
 // (A first version marked with alpha above 1, and every additive sparkle, a chest's halo or the Zip-Zap's tip, bloomed.)
 export const GLOW = { night: { value: 0 }, always: { value: 0 } };
 const marked = new WeakSet();

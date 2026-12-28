@@ -66,7 +66,8 @@ export const gameUrl = (name, prof, lang) => `${site()}/${name}/?${new URLSearch
 export function setSessionLang(lang) {
   if (!couch) return;
   couch.lang = lang;
-  const { from, ...s } = couch;
+  const s = { ...couch };
+  delete s.from;
   try { sessionStorage.setItem(SESSION_KEY, JSON.stringify(s)); } catch { /* storage unavailable */ }
 }
 

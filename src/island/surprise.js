@@ -5,7 +5,7 @@ import { say as speak } from '../core/voice.js';
 import { now, hourOf, give } from './save.js';
 import { dayKey, dayRand, surpriseOn } from './calendar.js';
 import { heightAt, SEA_Y, PLACES } from './map.js';
-import { makeMerchantCart, makeMerchant, makeVisitorBalloon, makeExplorer, makeBottle, makeDigX, makeStarBit, makeLostThing } from './models9.js';
+import { makeMerchantCart, makeMerchant, makeVisitorBalloon, makeExplorer, makeBottle, makeDigX, makeStarBit, makeLostThing } from './models/play.js';
 import { ITEMS } from './items.js';
 
 // Daily surprises (the owner's "More fun" list), one at most per day and the same for everyone on that

@@ -6,9 +6,9 @@ import { say as speak } from '../core/voice.js';
 import { now, count, give, take, held as heldOf } from './save.js';
 import { dayKey, weekIndex } from './calendar.js';
 import { heightAt, SEA_Y, PIER } from './map.js';
-import { mesh, cyl, sph, cone, makePier, makeLamp, makeSign, makeBuoy } from './models.js';
-import { makePalm, makeBerryBush, makePoolRim, makeDigSpot, makeShellHut, makeSailboat } from './models3.js';
-import { makeSeal } from './models4.js';
+import { mesh, cyl, sph, cone, makePier, makeLamp, makeSign, makeBuoy } from './models/island.js';
+import { makePalm, makeBerryBush, makePoolRim, makeDigSpot, makeShellHut, makeSailboat } from './models/seasons.js';
+import { makeSeal } from './models/lighthouse.js';
 import { Gull } from './gulls.js';
 import { ISLE2, ISLE2_DOCK, ISLE2_BOAT, ISLE2_ARRIVE, COVE, POOLS, PALMS, BERRIES, DIGS, HUT, isle2Height, inCove } from './isle2geo.js';
 

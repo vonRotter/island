@@ -3,7 +3,7 @@ import { CROPS, CROP_IDS, inSeason } from './items.js';
 import { NPCS, npcState, heartsOf } from './npcs.js';
 import { dayIndex, seasonOf } from './calendar.js';
 import { now, count } from './save.js';
-import './strings16.js';
+import './texts/asks.js';
 
 // What the villagers ask of you (the owner's decisions after a play-test that started in autumn: "I can't give Hazel a
 // lettuce", "everyone is asking for radishes", "each character has like 4 things they want at the same time"):

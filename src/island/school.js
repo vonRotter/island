@@ -4,7 +4,7 @@ import { t, tFor, addStrings } from '../core/i18n.js';
 import { esc } from '../core/ui.js';
 import { say } from '../core/voice.js';
 import { glyphMaterial } from '../core/edu.js';
-import { mesh, box, cyl, cone, roofGeo, WOOD, WOOD_DARK } from './models.js';
+import { mesh, box, cyl, cone, roofGeo, WOOD, WOOD_DARK } from './models/island.js';
 
 // The school house on a profile's own island: its door opens a small picker of the learning games
 // (spelling, maths, the clock, the money shop, rhymes, the learning mix and the quiz with its picture

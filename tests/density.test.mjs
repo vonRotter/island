@@ -2,7 +2,7 @@
 // visits: at most one special world thing a day, rare events about once a week and never on consecutive days,
 // at most one conversation at a time (1-3 a day), no conversation or reaction text again within four weeks,
 // each reaction said once by one villager, no Today item again within three weeks, at most one project and one
-// tomorrow hook at a time. With the odd-adventure round (solo/odd.js): its new things arrive at most one a day, only on
+// tomorrow hook at a time. With the odd-adventure round (odd.js): its new things arrive at most one a day, only on
 // quiet days (an overdue one, 20 days and more since the last, on any visited day that is not a festival: a weekend
 // visitor), at least nine days apart, its creatures only take a daily surprise's day, and its places are spread over
 // the island. Prints the measured numbers.
@@ -29,7 +29,7 @@ await test('eight weeks of daily visits: collect what happens', async () => {
       if (I.mode === 'today') { I.hud.setPanel(null); I.mode = 'walk'; }
       const V = S.village, di = Math.round((new Date(S.todayBoard.day + 'T12:00').getTime() - new Date(1970, 0, 1, 12).getTime()) / 86400000);
       return { di, keys: S.todayBoard.items.map((i) => i.k), late: S.lockPlay?.di === di ? S.lockPlay.kind : null, items: I.todayBoard.texts(), fest: I.seasons.festival, sur: I.surprise.kind || I.odd?.creatures?.kind || null, rare: I.events.kind, climax: V.drama && V.drama.climax === di ? V.drama.id : null, drama: V.drama && { id: V.drama.id, start: V.drama.start, climax: V.drama.climax }, proj: V.proj ? 1 : 0, hooks: S.hook ? 1 : 0, slots: I.village.slots(S.todayBoard.day), projAt: V.proj?.id,
-        // the odd-adventure round (solo/odd.js): what arrived today, and a creature that took the day's surprise
+        // the odd-adventure round (odd.js): what arrived today, and a creature that took the day's surprise
         odd: S.odd?.news?.di === di ? S.odd.news.id : null, creature: I.odd?.creatures?.kind || null };
     });
     Object.assign(day, info);

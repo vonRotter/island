@@ -1,5 +1,5 @@
 // Villagers' asks (the owner's report after an autumn start: "I can't give Hazel a lettuce", "everyone is asking for
-// radishes", "each character has like 4 things they want at the same time"), solo/asks.js:
+// radishes", "each character has like 4 things they want at the same time"), asks.js:
 // - seasons: a crop that cannot grow now is swapped, when the ask is given, for one that grows now and is worth about the
 //   same; the swap is saved (it holds when the season turns) and an old save's open out-of-season request is fixed on load;
 // - one ask per villager across the systems (story and farming steps, a social happening on its day, the request chain,
@@ -27,7 +27,7 @@ const THROUGH = `(I) => {
   if (I.mode !== 'walk' && !I.dlg) { I.hud.setPanel(null); I.mode = 'walk'; }
 }`;
 
-/** The asks open for each villager, read from each system's own state (works with or without solo/asks.js). */
+/** The asks open for each villager, read from each system's own state (works with or without asks.js). */
 const RAW = `(I, S, P, today) => {
   const out = {};
   for (const id of ${JSON.stringify(WHO)}) {
@@ -180,7 +180,7 @@ await test('season turns: a request whose crop stops growing changes (worth abou
 await test('one open ask per villager over two simulated weeks (the task list and the "!" follow it)', async () => {
   for (const [name, log] of Object.entries(runs)) {
     const N = numbers(log);
-    assert(log.days.every((d) => d.shown.length), `${name}: no per-villager asks (solo/asks.js)`);
+    assert(log.days.every((d) => d.shown.length), `${name}: no per-villager asks (asks.js)`);
     assert(N.maxShown <= 1, `${name}: shown at once ${N.maxShown}`);
     // never two given asks at once (a request and a little task), and nothing given behind a story step or farming step
     for (const d of log.days) for (const s of d.samples) for (const [id, a] of Object.entries(s)) {

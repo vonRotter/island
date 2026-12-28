@@ -1,7 +1,7 @@
 import * as THREE from 'three';
 import { COLORS, toon } from '../core/palette.js';
 import { HOME, HAZEL_HOME, STORE, CAFE, RIVER_PTS, RIVER_W, SEA_Y, MUSEUM, GREENHOUSE, HALL, WELL, PLACES, heightAt } from './map.js';
-import { mesh, box, cone, roofGeo } from './models.js';
+import { mesh, box, cone, roofGeo } from './models/island.js';
 
 // How the island looks in each season (milestone B3), kept cheap: the baked tree and bush meshes get a
 // seasonal material, the ground's vertex colors are tinted once per season change, winter adds snow caps
@@ -144,7 +144,7 @@ export class SeasonLook {
     // the beam over the mine's entrance
     this.winter.add(mesh(box(4.7, 0.1, 0.7), snow, P.mine.x, 3.98, P.mine.z + 0.2, false));
     // Bean Brigade's mech garage: a snowy blanket on top of the round roof (the yellow ribs peek
-    // through) and a little snow on the lookout tower's platform (models5.js makeGarage)
+    // through) and a little snow on the lookout tower's platform (models/brigade.js makeGarage)
     const gy = heightAt(P.garage.x, P.garage.z);
     const blanket = new THREE.CylinderGeometry(2.37, 2.37, 4.56, 18, 1, true, Math.PI / 2 - 0.95, 1.9).rotateZ(Math.PI / 2).rotateY(Math.PI / 2);
     this.winter.add(mesh(blanket, snow, P.garage.x, gy + 2.4, P.garage.z, false));

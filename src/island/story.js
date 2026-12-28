@@ -6,7 +6,7 @@ import { count, take, now, needList } from './save.js';
 import { dayKey } from './calendar.js';
 import { npcState, heartsOf } from './npcs.js';
 import { PLACES, heightAt } from './map.js';
-import { makeStairsDoor, makeCrumb, makeNightCrystal, makeSkyLantern } from './models4.js';
+import { makeStairsDoor, makeCrumb, makeNightCrystal, makeSkyLantern } from './models/lighthouse.js';
 
 // The lighthouse story (milestone B4): "Why did the lamp go dark?" Six chapters, driven by Keeper Bram.
 // Each chapter has an opening scene (a few read-aloud lines with simple staging: friends pop in next to

@@ -69,7 +69,7 @@ export function padLayout() { return layoutNow; }
 // [BACK] closes the pause menu: Esc on a keyboard, B on a gamepad. [MENU] opens the island's menu (Esc / Start; Q on a keyboard too).
 // [MAP] is the solo island's map (M / the View button: Create on a PlayStation pad, − on a Nintendo one).
 // [EMOTE] opens the emote wheel (G / Y: △ on a PlayStation pad, X on a Nintendo one; core/emotes.js).
-// [MODE] switches the solo island's behaviour mode (R / RB: R1 on a PlayStation pad, R on a Nintendo one; solo/modes.js).
+// [MODE] switches the solo island's behaviour mode (R / RB: R1 on a PlayStation pad, R on a Nintendo one; modes.js).
 const KEY_EXTRA = { bag: 'Tab', journal: 'F', items: '1–9', tabs: '1–8', back: 'Esc', menu: 'Esc', map: 'M', emote: 'G', mode: 'R' };
 const PAD_EXTRA = { ok: 'a', back: 'b', menu: 'start', tabs: ['lb', 'rb'], map: 'view', emote: 'y', mode: 'rb' };
 const DPAD = { bag: 'pad.up', journal: 'pad.down', items: 'pad.leftRight' };

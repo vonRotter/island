@@ -6,9 +6,9 @@ import { toon } from '../core/palette.js';
 import { seeded } from '../core/world.js';
 import { t, tFor, cap } from '../core/i18n.js';
 import { esc } from '../core/ui.js';
-import './strings.js';
-import './strings2.js';
-import './strings9.js';
+import './texts/island.js';
+import './texts/sea.js';
+import './texts/crabs.js';
 import { loadIsland, give, now, hourOf } from './save.js';
 import { seasonOf } from './calendar.js';
 import { setPictures, icon } from './items.js';
@@ -22,7 +22,7 @@ import { DiveLook } from './divelook.js';
 import { makeTurtle, animateTurtle, makeSchool, animateSchool, makeJelly, animateJelly, swishFish } from './divecreatures.js';
 import { thumb } from './thumbs.js';
 import { injectHudStyle } from './hud.js';
-import { mesh, box, cyl, sph } from './models.js';
+import { mesh, box, cyl, sph } from './models/island.js';
 import { ToastQueue } from './toasts.js';
 
 // Diving (a Dave the Diver style loop) from the dive boat. A 2.5D side view: swim with the stick, catch

@@ -8,9 +8,9 @@ import { wetEnd } from './farm.js';
 import { CROP_IDS, inSeason, isHardy } from './items.js';
 import { NPCS, npcState, heartsOf } from './npcs.js';
 import { PLACES, PIER, PLAZA, heightAt } from './map.js';
-import { mesh, cone, makeBunting } from './models.js';
-import { makeLanternString } from './models2.js';
-import { makePlantFair, makeBeachDay, makeBeachShell } from './models3.js';
+import { mesh, cone, makeBunting } from './models/island.js';
+import { makeLanternString } from './models/yard.js';
+import { makePlantFair, makeBeachDay, makeBeachShell } from './models/seasons.js';
 import { SeasonLook } from './seasonlook.js';
 import { Sled } from './sled.js';
 

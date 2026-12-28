@@ -5,7 +5,7 @@ import { say as speak } from '../core/voice.js';
 import { dayKey, dayRand } from './calendar.js';
 import { CROP_IDS, inSeason } from './items.js';
 import { heightAt, PLAZA } from './map.js';
-import { mesh, sph, cyl, cone } from './models.js';
+import { mesh, sph, cyl, cone } from './models/island.js';
 
 // The festival games: on each season's festival its host asks you to play (seasons.js festTalk). Things come down over the
 // square (or the beach), rings show where, and you and three villagers run to catch them: 45 seconds, most points wins.

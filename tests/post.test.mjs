@@ -1,4 +1,4 @@
-// Post between the children on one device (core/post.js, solo/post.js): written at the mailbox with real keys, no typing; it
+// Post between the children on one device (core/post.js, post.js): written at the mailbox with real keys, no typing; it
 // lands in the other child's mailbox, gifts leave one bag and arrive in the other, and a beaten challenge sends word back.
 import { open, close, startIsland, island, sim, at, test, assert, done, press } from './helper.mjs';
 import { tp, toWalk, useText, use, rawKeys } from './isl.mjs';

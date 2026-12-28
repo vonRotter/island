@@ -6,9 +6,9 @@ import { esc } from '../core/ui.js';
 import { FISH, pickFish } from './sea.js';
 import { give } from './save.js';
 import { hourOf } from './save.js';
-import { mesh, sph, cyl } from './models.js';
+import { mesh, sph, cyl } from './models/island.js';
 import { SEA_Y } from './map.js';
-import './stringssea.js';
+import './texts/sea.js';
 
 // The fishing minigame. Cast with [A], wait for the bobber to dip, press [A] to hook, then hit [A] when the
 // moving marker is inside the green zone (each fish needs a few hits; three misses and it swims away).

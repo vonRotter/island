@@ -7,11 +7,11 @@ import { ITEMS, icon } from './items.js';
 import { RECIPES, RECIPE_IDS, matches, isRiverFish } from './sea.js';
 import { count, give, take, hourOf } from './save.js';
 import { CAFE, heightAt } from './map.js';
-import { makeCafeBoards, makeCafeOpen, makeCafeTable, mesh, box } from './models.js';
+import { makeCafeBoards, makeCafeOpen, makeCafeTable, mesh, box } from './models/island.js';
 import { npcState, makeNpcModel } from './npcs.js';
 import { Gull } from './gulls.js';
 import { timingScale } from '../core/assist.js';
-import './stringssea.js';
+import './texts/sea.js';
 import { CafeTable, COMPLAINTS, FOOD_NEED } from './cafetable.js';
 
 // The Driftwood Café on the beach: fix it (wood + coins), cook dishes at the stove from the recipe book,

@@ -5,7 +5,7 @@ import { say as speak } from '../core/voice.js';
 import { timingScale } from '../core/assist.js';
 import { dayKey } from './calendar.js';
 import { heightAt } from './map.js';
-import { mesh, sph, cone } from './models.js';
+import { mesh, sph, cone } from './models/island.js';
 
 // Echo Runes, Wizard Wendeline's own game (after lesson one, as often as you like): she draws a rune in the air, one arrow
 // at a time, and you draw it back from memory. Every round it is one arrow longer and a little quicker. From six arrows

@@ -1,6 +1,6 @@
 import * as THREE from 'three';
 import { t, tFor } from '../core/i18n.js';
-import { makeCrab, animateCrab, makeTangle, makeFamilySpot, makeHelpBubble, makeShell } from './models7.js';
+import { makeCrab, animateCrab, makeTangle, makeFamilySpot, makeHelpBubble, makeShell } from './models/crabs.js';
 import { crabSave, doneToday, dailyCrabs, crabHelped } from './crabdata.js';
 import { seasonOf } from './calendar.js';
 import { now } from './save.js';

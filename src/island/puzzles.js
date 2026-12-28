@@ -6,7 +6,7 @@ import { arcadeDef } from '../arcade/defs.js';
 import { now } from './save.js';
 import { dayIndex, weekIndex, dayRand, freeDay, dayMs } from './calendar.js';
 import { heightAt } from './map.js';
-import { makePuzzleDoor, makePuzzleLock } from './models10.js';
+import { makePuzzleDoor, makePuzzleLock } from './models/puzzles.js';
 import { PUZZLE_DOORS } from './hopdata.js';
 import { CRATE_LEVELS } from '../arcade/games/cratelevels.js';
 

@@ -4,8 +4,8 @@ import { esc } from '../core/ui.js';
 import { count, give, take, hourOf, now } from './save.js';
 import { dayKey, dayIndex, dayRand } from './calendar.js';
 import { heightAt } from './map.js';
-import { mesh, box } from './models.js';
-import { makeChicken, makeCow, makeTrough, makeNest } from './models2.js';
+import { mesh, box } from './models/island.js';
+import { makeChicken, makeCow, makeTrough, makeNest } from './models/yard.js';
 
 // The barn and paddock (milestone B2). Aunt Hazel's quest repairs the barn and brings two chickens; Rosa
 // sells more chickens, a goat and a cow. Animals live in real time: each day, an animal that finds hay in

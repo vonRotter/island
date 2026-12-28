@@ -2,9 +2,9 @@ import * as THREE from 'three';
 import { t, addStrings } from '../core/i18n.js';
 import { guestGot, GUEST_WON } from '../core/guestlink.js';
 import { FAIR, heightAt } from './map.js';
-import { MOON, TRACK } from './fairmodels.js';
+import { MOON, TRACK } from './models/fair.js';
 
-// The fairground (map.js FAIR, models in fairmodels.js): the only place where the guest games start, an attraction for
+// The fairground (map.js FAIR, models in models/fair.js): the only place where the guest games start, an attraction for
 // each, in one row along the road to the Laser Ducks tent. An attraction rests until you come near, then does what it
 // does: the tower lights its windows one by one, the little ships lift and fly round, the cars drive, paint flies at
 // the wall, the tin bugs go under, the tiny people stop and wave, and on the moon bounce you weigh next to nothing.

@@ -18,7 +18,7 @@ import './strings.js';
 
 // Runs one classic arcade game (games/*.js) for one player: the board in its own little 3D view, the HUD, the
 // tutorial's steps, "Help me play", the high score and the passport. Used by the Game Hall's cabinets
-// (ArcadeScene, scene.js: a whole scene) and by the island's puzzle chests and doors (solo/puzzles.js: drawn over
+// (ArcadeScene, scene.js: a whole scene) and by the island's puzzle chests and doors (puzzles.js: drawn over
 // the island, `embedded`).
 //
 // Flow: the tutorial's first card the first time ("Show me how" / "I know how to play", core/tutorial.js), a short
@@ -71,7 +71,7 @@ export const hexCss = (c) => `#${c.toString(16).padStart(6, '0')}`;
 export class ArcadeRunner {
   /**
    * host: { game, key?, players } (a scene, or the island's stand-in for a puzzle). opts: key, puzzle (a puzzle's
-   * set goal: solo/puzzles.js), scene and camera to fill (else its own), embedded (drawn over the island),
+   * set goal: puzzles.js), scene and camera to fill (else its own), embedded (drawn over the island),
    * onExit(result) where to go when done: result { solved, skipped } for a puzzle, or {} for "back".
    */
   constructor(host, { key, puzzle = null, scene = null, camera = null, embedded = false, onExit = null, seed = null }) {

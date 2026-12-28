@@ -11,10 +11,9 @@ import { RIVER_STONES, POND_STONES, SECRETS, SECRET_IDS, TRAILS, TRAIL_IDS } fro
 import {
   makeStepStone, makeLilyPad, makeLedgeRock, makeStump, makeLog, makePlank, makeCrateStack, makeTallBarrel, makeDeck, makeTreasure, makeBellPost,
   makeTrailSign, makeHollowTree, makeShelf, makeBranchStep, makeIslet, makeGroveBits, makeGroveTree,
-} from './models9.js';
-import './strings11.js';
-import './stringsplay.js';
-import { mesh, sph } from './models.js';
+} from './models/play.js';
+import './texts/play.js';
+import { mesh, sph } from './models/island.js';
 import { toon } from '../core/palette.js';
 import { struggle, overcame } from '../core/assist.js';
 

@@ -6,7 +6,7 @@ import { dayKey, dayIndex, dayRand } from './calendar.js';
 import { heightAt, SEA_Y } from './map.js';
 import { Guest, arrived } from './odd.js';
 import { freshLine, waveHello } from './wizard.js';
-import { makeWorkshop, makeBooth, makeVendor, makeGuestHat } from './models11.js';
+import { makeWorkshop, makeBooth, makeVendor, makeGuestHat } from './models/keepsakes.js';
 
 // Tinka the inventor and her odd machines (the odd-adventure round, part 2). Her quests chain slowly: each step is
 // one arrival of odd.js (a letter and a Today line, never more than one new thing a day, about a week apart):

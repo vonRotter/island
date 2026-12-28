@@ -10,7 +10,7 @@ import { dayKey, dayIndex, dayRand, surpriseOn, setSurpriseSwap } from './calend
 import { heightAt } from './map.js';
 import { ITEMS, addIcons } from './items.js';
 import { Guest, arrived } from './odd.js';
-import { makeCloudWhale, makeTeaStall, makeMossCreature, makeMushroomCart, makeGuestHat } from './models11.js';
+import { makeCloudWhale, makeTeaStall, makeMossCreature, makeMushroomCart, makeGuestHat } from './models/keepsakes.js';
 
 // Strange creatures (the odd-adventure round, part 3): rare sightings, never crowds, spread over the map, each one a
 // small special moment. They come slowly (each is an arrival of odd.js: a letter or a rumour, on a quiet day).

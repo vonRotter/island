@@ -2,7 +2,7 @@ import * as THREE from 'three';
 import { basic } from '../core/palette.js';
 import { Gull } from './gulls.js';
 import { Cat } from './oldfriends.js';
-import { mesh, box, sph, cone } from './models.js';
+import { mesh, box, sph, cone } from './models/island.js';
 import { heightAt, SEA_Y, RIVER, STORE, HAZEL_HOME, PIER } from './map.js';
 
 // Ambient life on the solo island: gulls over the dock, butterflies by day, fireflies at night, ducks on

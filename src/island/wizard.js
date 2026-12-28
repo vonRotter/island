@@ -7,9 +7,9 @@ import { dayKey, dayIndex, rainyOn, rareEventOn, seasonOf } from './calendar.js'
 import { heightAt, FIELD } from './map.js';
 import { tileCenter, parseKey } from './farm.js';
 import { ITEMS, addIcons } from './items.js';
-import { mesh, sph } from './models.js';
+import { mesh, sph } from './models/island.js';
 import { Guest, arrived } from './odd.js';
-import { makeWizardTower, makeGuestHat } from './models11.js';
+import { makeWizardTower, makeGuestHat } from './models/keepsakes.js';
 import { Echoes } from './echoes.js';
 
 // The little wizard school (the odd-adventure round, part 2): a round stone tower on the meadow between the hollow

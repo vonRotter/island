@@ -108,7 +108,7 @@ await test('every crab type has a body, sits on the floor (also on the reef slop
 
 await test('a hermit crab without its shell has a body too (the model)', async () => {
   const r = await page.evaluate(async () => {
-    const { makeCrab } = await import('/src/island/models7.js');
+    const { makeCrab } = await import('/src/island/models/crabs.js');
     const n = (g) => { let k = 0; g.traverse((o) => { if (o.isMesh) k++; }); return k; };
     return { bare: n(makeCrab('hermit')), shell: n(makeCrab('hermit', { shell: 'conchShell' })), body: !!makeCrab('hermit').userData.body };
   });

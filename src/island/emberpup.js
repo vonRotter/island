@@ -4,7 +4,7 @@ import { markA11y } from '../core/outline.js';
 import { hourOf, give } from './save.js';
 import { dayKey, dayIndex, dayRand } from './calendar.js';
 import { heightAt, FIELD } from './map.js';
-import { makePup, makeWarmStones, makeGlowDisc, freeFused } from './models12.js';
+import { makePup, makeWarmStones, makeGlowDisc, freeFused } from './models/worlds.js';
 
 // The Cinderpup (from Soulspire, worlds.js): a little fire dog that lives by the cottage. It wanders about and naps, runs
 // up when you come home, likes being petted (the first time each day it likes you a little more), has a name you pick, and

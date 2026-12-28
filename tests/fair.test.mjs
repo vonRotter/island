@@ -1,4 +1,4 @@
-// The fairground (src/island/fair.js, fairmodels.js, map.js FAIR): the one place where the guest games start. An
+// The fairground (src/island/fair.js, models/fair.js, map.js FAIR): the one place where the guest games start. An
 // attraction for every guest game, in the same cloth and wood, reached on foot, on free ground, with its name on it; what
 // they do when you come; the moon bounce; the map and the passport; coming back; the letter to islands from before; and
 // the page that holds a game from another site (visit.html, src/visit.js).
@@ -60,7 +60,7 @@ await test('nothing else has its spot there: no tree, stall, project, dig spot, 
 
 await test('they are one fairground: the same red and white cloth on every one of them', async () => {
   const r = await island(page, async (I) => {
-    const { makeAttraction, CLOTH } = await import('/src/island/fairmodels.js'), Color = I.M.lamp.color.constructor, out = {}, cloth = CLOTH.map((c) => new Color(c));
+    const { makeAttraction, CLOTH } = await import('/src/island/models/fair.js'), Color = I.M.lamp.color.constructor, out = {}, cloth = CLOTH.map((c) => new Color(c));
     for (const k of Object.keys(I.map.fair)) { const n = [0, 0], m = makeAttraction(k, I.M.lamp); for (const g of [m.props, m.live]) g.traverse((o) => { const i = CLOTH.indexOf(o.material?.color?.getHex?.()); if (i >= 0) n[i]++; const v = o.geometry?.attributes.color; if (v) cloth.forEach((c, k) => { for (let j = 0; j < v.count; j += 6) if (Math.abs(v.getX(j) - c.r) + Math.abs(v.getY(j) - c.g) + Math.abs(v.getZ(j) - c.b) < 0.01) n[k]++; }); }); out[k] = n; }
     return out;
   });

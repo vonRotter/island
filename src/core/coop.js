@@ -2,7 +2,7 @@ import { t, addStrings } from './i18n.js';
 
 // Rewards for playing together. When a game is finished on the shared island in Couch, every child who joined as a
 // profile gets something for their own island: coins once per game and day, a badge the first time (the board on the
-// Party Pier, solo/ferry.js), and a decoration at 3 and 10 badges. Couch writes them to the child's mailbox
+// Party Pier, ferry.js), and a decoration at 3 and 10 badges. Couch writes them to the child's mailbox
 //   p.<id>.coop = { badges: { key: day }, days: { key: day }, pending: [letter] }
 //   letter = { day, games: [key], badges: [key], coins, decos: [id] }     (one a day)
 // and the island takes the letters out the next time the child is home.

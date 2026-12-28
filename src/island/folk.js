@@ -5,9 +5,9 @@ import { say as speak } from '../core/voice.js';
 import { now, hourOf } from './save.js';
 import { dayKey, dayIndex, setExtraFestival, pebbleDayNative, surpriseOn, rareEventOn } from './calendar.js';
 import { heightAt } from './map.js';
-import { mesh, box, sph, cyl, cone } from './models.js';
+import { mesh, box, sph, cyl, cone } from './models/island.js';
 import { Guest, arrived } from './odd.js';
-import { makeGuestHat, makeDeco11 } from './models11.js';
+import { makeGuestHat, makeDeco11 } from './models/keepsakes.js';
 
 // A new folk moves in (the odd-adventure round, part 4): the Ollo folk, three travellers who came on a raft from a
 // far-away reef and settle in the north-east corner, under the cliffs, over a few weeks. Original and playful: they

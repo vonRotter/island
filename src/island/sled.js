@@ -2,12 +2,12 @@ import * as THREE from 'three';
 import { t, tFor } from '../core/i18n.js';
 import { seeded } from '../core/world.js';
 import { toon } from '../core/palette.js';
-import './stringssea.js';
+import './texts/sea.js';
 import { heightAt } from './map.js';
 import { give } from './save.js';
 import { weekIndex } from './calendar.js';
-import { mesh, sph } from './models.js';
-import { makeSled, makeSnowman, makeSledRamp, makeSnowflake } from './models3.js';
+import { mesh, sph } from './models/island.js';
+import { makeSled, makeSnowman, makeSledRamp, makeSnowflake } from './models/seasons.js';
 
 // Winter sledding on kite hill (milestone B3). In winter weeks a sled waits on a little start ramp east of
 // the balloon. [B] starts the ride: the sled whooshes down the ramp and glides east across the snow; the

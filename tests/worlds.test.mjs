@@ -1,4 +1,4 @@
-// What the guest games tell the solo island (core/guestlink.js) and what comes of it (solo/worlds.js, emberpup.js,
+// What the guest games tell the solo island (core/guestlink.js) and what comes of it (worlds.js, emberpup.js,
 // cliffpaint.js): each thing arrives once, whatever the data looks like, stands where you can get to it and in
 // nobody's way, does what it says, and is still there after a reload.
 // GAME_URL=http://localhost:5173/ node tests/guests/worlds.test.mjs [part of a test name]

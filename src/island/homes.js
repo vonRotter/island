@@ -1,7 +1,7 @@
 import * as THREE from 'three';
 import { t } from '../core/i18n.js';
 import { toon } from '../core/palette.js';
-import { mesh, box, cyl, sph, WOOD_DARK } from './models.js';
+import { mesh, box, cyl, sph, WOOD_DARK } from './models/island.js';
 import { heightAt, HAZEL_HOME, STORE, MUSEUM, PAD, PLACES, HOME_DOORS, DEN, HALL } from './map.js';
 import { HUT } from './isle2geo.js';
 import { wakeHour, NPCS } from './npcs.js';

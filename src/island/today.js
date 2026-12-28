@@ -6,7 +6,7 @@ import { now, hourOf } from './save.js';
 import { dayKey, dayIndex, dayMs, dayRand, festivalOn, surpriseOn, seasonOf, birthdayOf, BIRTHDAYS, newcomer } from './calendar.js';
 import { heightAt } from './map.js';
 import { SURPRISE_HOURS } from './surprise.js';
-import { mesh, sph, cyl, cone } from './models.js';
+import { mesh, sph, cyl, cone } from './models/island.js';
 
 // The Today board and tomorrow hooks (the "livelier island" round, part 1).
 //

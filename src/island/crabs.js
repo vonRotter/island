@@ -6,17 +6,17 @@ import { dayKey } from './calendar.js';
 import { icon } from './items.js';
 import { heightAt, isSand, bake, CRAB_COVE, HOME, PIER } from './map.js';
 import { npcState } from './npcs.js';
-import { makeBunting, mesh, cyl, WOOD } from './models.js';
+import { makeBunting, mesh, cyl, WOOD } from './models/island.js';
 import {
   makeCrab, animateCrab, setHermitShell, makeShell, makeTangle, makeFamilySpot, makeHelpBubble, makeCoveSign, makeCrabHouse,
   makeShellHouse, makeDanceRing, makeShellLantern, makeShellPalace, makeCrabDrum, makeCovePool,
-} from './models7.js';
+} from './models/crabs.js';
 import {
   crabSave, doneToday, dailyCrabs, crabHelped, hermitHelped, releaseOldCrabs, coveLevel, COVE_LEVELS, SHELL_IDS, HERMITS,
   friendKind, isCrabNight, crabDanceNow, crabDanceKind, DANCE_HOURS, MUSEUM_CRABS, todaysCrab,
 } from './crabdata.js';
 import { keepSolid } from './seethrough.js';
-import './strings13.js';
+import './texts/crabs.js';
 
 // Crab friends on the solo island and Shell Isle (the owner's crab update). Crabs are never caught any more;
 // they are friends who sometimes need a hand. One crab a day in all (the owner's "fewer crabs", crabdata.js

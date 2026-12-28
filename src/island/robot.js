@@ -3,7 +3,7 @@ import { t, addStrings } from '../core/i18n.js';
 import { now, hourOf, give } from './save.js';
 import { dayKey, dayIndex } from './calendar.js';
 import { heightAt } from './map.js';
-import { mesh, box, sph, cyl } from './models.js';
+import { mesh, box, sph, cyl } from './models/island.js';
 import { tileCenter, parseKey, stageOf } from './farm.js';
 import { TROUGH, NEST } from './animals.js';
 import { markA11y } from '../core/outline.js';

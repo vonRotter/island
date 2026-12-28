@@ -5,18 +5,18 @@ import { esc } from '../core/ui.js';
 import { ITEMS, icon } from './items.js';
 import { count, give, take } from './save.js';
 import { heightAt, HOME, FIELD, GREENHOUSE } from './map.js';
-import { mesh, box, cone, makeDeco, makeSign } from './models.js';
-import { makeCraft, makeDeco2, makeRoom, makePorch } from './models2.js';
-import { makeDeco3, DECO3, makeSprinkler, makeScarecrow } from './models3.js';
-import { makeDeco4, DECO4 } from './models4.js';
-import { makeDeco5, DECO5 } from './models5.js';
-import { makeDeco6, DECO6 } from './models6.js';
-import { makeDeco7, DECO7, makeShell } from './models7.js';
+import { mesh, box, cone, makeDeco, makeSign } from './models/island.js';
+import { makeCraft, makeDeco2, makeRoom, makePorch } from './models/yard.js';
+import { makeDeco3, DECO3, makeSprinkler, makeScarecrow } from './models/seasons.js';
+import { makeDeco4, DECO4 } from './models/lighthouse.js';
+import { makeDeco5, DECO5 } from './models/brigade.js';
+import { makeDeco6, DECO6 } from './models/pillowkeep.js';
+import { makeDeco7, DECO7, makeShell } from './models/crabs.js';
 import { SHELLS, CRAFT_SHELLS, isShell } from './crabdata.js';
 import { isTrophy } from './shelf.js';
-import { makeDeco9, DECO9 } from './models9.js';
-import { makeDeco10, DECO10 } from './models10.js';
-import { makeDeco11, DECO11 } from './models11.js';
+import { makeDeco9, DECO9 } from './models/play.js';
+import { makeDeco10, DECO10 } from './models/puzzles.js';
+import { makeDeco11, DECO11 } from './models/keepsakes.js';
 
 // Building and decorating (milestone B2).
 // - Gathering (rock piles, tall grass, trees) moved to zipzap.js: Pip's Zip-Zap does it all.

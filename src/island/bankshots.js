@@ -6,7 +6,7 @@ import { report } from '../core/passport.js';
 import { basic } from '../core/palette.js';
 import { dayKey } from './calendar.js';
 import { heightAt } from './map.js';
-import { mesh, box, sph, cyl } from './models.js';
+import { mesh, box, sph, cyl } from './models/island.js';
 
 // Bank Shots, the magic ball's game (Tinka's board on the open grass north of the square). You stand on the round plate and
 // turn with the stick; [B] throws. Stone walls rise out of the grass and bubbles float between them: pop them all to clear

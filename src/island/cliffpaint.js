@@ -4,8 +4,8 @@ import { toon } from '../core/palette.js';
 import { markA11y } from '../core/outline.js';
 import { dayIndex } from './calendar.js';
 import { heightAt, cliffZ } from './map.js';
-import { sph } from './models.js';
-import { makePaintPot, wallFlowerGeo, FLOWER_MAT } from './models12.js';
+import { sph } from './models/island.js';
+import { makePaintPot, wallFlowerGeo, FLOWER_MAT } from './models/worlds.js';
 
 // The painted cliff (from Starlite, worlds.js): the drab brown cliff behind Aunt Hazel's cottage gets a first splash of
 // paint, and a paint pot. [B] at the pot: throw paint at the cliff, wherever you like (move the ring, [B] throws, [A]

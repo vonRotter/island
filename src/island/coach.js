@@ -222,7 +222,7 @@ export class Coach {
       return;
     }
     if (i === 'arcade') {
-      // one of the Game Hall's classic games, with its line (solo/arcade.js)
+      // one of the Game Hall's classic games, with its line (arcade.js)
       const sg = host.arcade.suggestion();
       host.say([C('arcSuggest', { game: t(`game.${sg.key}`), line: t(`coach.arc.${sg.key}`) })], () => this.done(n));
       return;

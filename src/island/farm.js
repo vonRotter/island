@@ -2,7 +2,7 @@ import * as THREE from 'three';
 import { toon } from '../core/palette.js';
 import { CROPS, WET_MS } from './items.js';
 import { FIELD, GREEN, heightAt } from './map.js';
-import { mesh, box, cyl, makeCrop } from './models.js';
+import { mesh, box, cyl, makeCrop } from './models/island.js';
 import { now } from './save.js';
 
 // The home farm: a grid of tiles next to the cottage. Grass (maybe with weeds) -> tilled -> planted.

@@ -3,9 +3,9 @@ import { toon, basic } from '../core/palette.js';
 import { t, tFor } from '../core/i18n.js';
 import { timingScale, calmOn, shakeScale } from '../core/assist.js';
 import { TildaRace, RACES, RACE_MAX, RACE_SPEED } from './diverace.js';
-import { mesh, sph, cone, cyl } from './models.js';
+import { mesh, sph, cone, cyl } from './models/island.js';
 import { now } from './save.js';
-import './stringsdive.js';
+import './texts/dive.js';
 
 // Things that happen in the dive. Collecting is calm; these ask something of you:
 //   Tilda's races    swim to the turtle and race her through the rings: six courses, each with one new thing to know

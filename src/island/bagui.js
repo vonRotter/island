@@ -4,7 +4,7 @@ import { esc } from '../core/ui.js';
 import { ITEMS, icon } from './items.js';
 import { HOTBAR, ROW, bagSize, chestSize, freeSlot, fixSlots } from './save.js';
 import { CHEST, fitsHere } from './build.js';
-import { makeChest } from './models8.js';
+import { makeChest } from './models/zipzap.js';
 
 // The bag panel (the owner's playtest, like Stardew Valley): a grid of bag rows (9 wide) above the 9-slot
 // hotbar, and the cottage's storage chest above the bag when it is open. The data lives in save.js (stacks

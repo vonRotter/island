@@ -4,10 +4,10 @@ import { report } from '../core/passport.js';
 import { dayIndex, dayRand } from './calendar.js';
 import { npcState, heartsOf } from './npcs.js';
 import { heightAt } from './map.js';
-import { mesh, box, sph, cyl, cone } from './models.js';
+import { mesh, box, sph, cyl, cone } from './models/island.js';
 import { basic } from '../core/palette.js';
-import { makeDeco11 } from './models11.js';
-import './strings15.js';
+import { makeDeco11 } from './models/keepsakes.js';
+import './texts/social.js';
 
 // Social happenings (the odd-adventure round, part 4). They run as the villagers' dramas do (village.js): one at a
 // time, with quiet days between, each with a start, a middle and ONE big moment (on a free day: no festival, surprise

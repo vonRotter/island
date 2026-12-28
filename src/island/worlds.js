@@ -2,7 +2,7 @@ import * as THREE from 'three';
 import { t } from '../core/i18n.js';
 import { nameList } from '../core/coop.js';
 import { say as speak } from '../core/voice.js';
-import './strings17.js';
+import './texts/worlds.js';
 import { fromSave, guestGot, takeGuestNews, GUEST_GAMES, GUEST_EVENTS, GUEST_WON } from '../core/guestlink.js';
 import { markA11y } from '../core/outline.js';
 import { hourOf } from './save.js';
@@ -11,7 +11,7 @@ import { heightAt } from './map.js';
 import {
   makeStarTree, makeTreeRing, makeEchoStone, makeBeacon, makePod, freeFused,
   makeGlobe, paintWorld, landAt, tinyTreeGeo, TREE_MAT, makeWorldExtras, makeWorldStand, makeTinyClouds, WORLD_R,
-} from './models12.js';
+} from './models/worlds.js';
 import { EmberPup } from './emberpup.js';
 import { CliffPaint } from './cliffpaint.js';
 

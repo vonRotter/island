@@ -5,7 +5,7 @@ import { dayIndex, dayRand } from './calendar.js';
 import { npcState, heartsOf } from './npcs.js';
 import { now } from './save.js';
 import { rv } from './today.js';
-import { DEBATES } from './strings18.js';
+import { DEBATES } from './texts/smalltalk.js';
 
 // Your part in the conversations. The villagers have lives of their own (village.js); here they want to know about yours:
 // - They ask about you: ten questions in all, each once, at most one every other day. What you answer is remembered, and

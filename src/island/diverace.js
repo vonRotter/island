@@ -2,8 +2,8 @@ import * as THREE from 'three';
 import { toon } from '../core/palette.js';
 import { t } from '../core/i18n.js';
 import { timingScale, calmOn, struggle, overcame } from '../core/assist.js';
-import { sph, mesh } from './models.js';
-import './stringsdive.js';
+import { sph, mesh } from './models/island.js';
+import './texts/dive.js';
 
 // Tilda's six races (divefun.js starts them). Each course adds one thing to know about water, and the last one asks for
 // all of it. The rules a swimmer can see:

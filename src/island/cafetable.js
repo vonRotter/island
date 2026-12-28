@@ -5,7 +5,7 @@ import { addStrings, t } from '../core/i18n.js';
 import { say as speak } from '../core/voice.js';
 import { count } from './save.js';
 import { heightAt } from './map.js';
-import { mesh, sph, box } from './models.js';
+import { mesh, sph, box } from './models/island.js';
 
 // The café's last table (mixed into Cafe, cafe.js): what an evening is played for. When the guests have been served, three
 // friends come in together and take all three seats. They say what they want once, all at the same time, and then the

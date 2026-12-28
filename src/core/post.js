@@ -3,7 +3,7 @@ import { listProfiles, getProfile, saveKey } from './profiles.js';
 // Post between the children on this device (the owner's choice: letters, gifts, and challenges arrive in the mailbox; nobody
 // walks on another child's island or changes anything there). A letter is ready-made words (never free text), and maybe
 // one thing with it: something from the bag, a photo, or a challenge (a high score to beat). It is written into the other
-// child's own save (progress.post.in) and lands in their island's mailbox the next time they are home (solo/post.js).
+// child's own save (progress.post.in) and lands in their island's mailbox the next time they are home (post.js).
 // Beating a challenge sends word back by itself.
 //
 // progress.post = { in: [letter], open: [{ from, name, key, n }], got: [letter], sent: n, beaten: n, told: 1 }

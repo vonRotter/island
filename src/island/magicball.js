@@ -9,7 +9,7 @@ import { dayKey } from './calendar.js';
 import { count } from './save.js';
 import { heightAt, cliffZ, SEA_Y } from './map.js';
 import { ITEMS, addIcons } from './items.js';
-import { mesh, box, sph, cyl, cone } from './models.js';
+import { mesh, box, sph, cyl, cone } from './models/island.js';
 import { BankShots, boardPlan } from './bankshots.js';
 
 // The magic ball (the odd-adventure round, part 1). Tinka the inventor mails it ahead of her move. Hold it (a hotbar

@@ -5,10 +5,10 @@ import { say as speak } from '../core/voice.js';
 import { now, hourOf } from './save.js';
 import { dayKey, dayIndex, dayRand, rareEventOn, rareWarned, seasonOf, weekIndex, newcomer } from './calendar.js';
 import { heightAt, cliffZ, SEA_Y } from './map.js';
-import { mesh, box, sph, cyl, cone } from './models.js';
+import { mesh, box, sph, cyl, cone } from './models/island.js';
 import { makeShip } from './oldfriends.js';
-import { makeCrab } from './models7.js';
-import { makeTreasure, makeDigX } from './models9.js';
+import { makeCrab } from './models/crabs.js';
+import { makeTreasure, makeDigX } from './models/play.js';
 import { ITEMS } from './items.js';
 import { settingsFor, calmOn } from '../core/assist.js';
 

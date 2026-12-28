@@ -6,7 +6,7 @@ import { count, take, now } from './save.js';
 import { FISH_IDS, SEA, TREASURE, CRYSTALS, FISH } from './sea.js';
 import { MUSEUM_CRABS } from './crabdata.js';
 import { MUSEUM, heightAt } from './map.js';
-import { makeMuseum } from './models3.js';
+import { makeMuseum } from './models/seasons.js';
 
 // The island museum east of the square (milestone B3). Donate fish, sea finds and crystals to Curator Hoot:
 // the collection board shows a picture for every piece, empty silhouettes for the missing ones, and a
