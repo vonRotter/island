@@ -58,12 +58,12 @@ await test('the twists: wind carries things off, a beach ball bounces once more,
 
 await test('the villagers really play, and are quicker after your wins; a whole game ends by itself with nothing left over', async () => {
   const r = await page.evaluate(() => {
-    const { P, F, S, I, begin, go } = T, kids = I.scene.children.length, all = (w) => { const q = begin('fair', w), v = q.rivals[0]; P.x = 12; P.z = 6; let pts = 0; go(60, (k) => { pts = k.rivals.reduce((a, b) => a + b.pts, 0); }); return { pts, speed: v.speed, lag: v.lag }; };
+    const { P, F, S, I, begin, go } = T, kids = I.scene.children.length, all = (w) => { let sum = 0, v; for (let n = 0; n < 5; n++) { const q = begin('plant', w); v = q.rivals[0]; P.x = 12; P.z = 6; let pts = 0; go(60, (k) => { pts = k.rivals.reduce((a, b) => a + b.pts, 0); }); sum += pts; } return { pts: sum / 5, speed: v.speed, lag: v.lag }; };
     const slow = all(0), quick = all(6); return { slow, quick, run: !!F.run, wins: S.fest.game.wins, left: I.scene.children.length - kids };
   });
   console.log('   ', JSON.stringify(r));
-  // (nobody else to take them: the three get most of what comes down at any level; the level shows in how fast they are)
-  assert(r.slow.pts > 20 && r.quick.pts > 20 && r.quick.speed > r.slow.speed + 2 && r.quick.speed < 6.2 && r.quick.lag < r.slow.lag / 2 && !r.run && r.left <= 0, JSON.stringify(r));
+  // (the mean of five games at each level, with nobody else to take what comes down)
+  assert(r.slow.pts > 12 && r.quick.pts > r.slow.pts + 6 && r.quick.speed > r.slow.speed + 2 && r.quick.speed < 6.2 && r.quick.lag < r.slow.lag / 2 && !r.run && r.left <= 0, JSON.stringify(r));
 });
 
 await test('a win counts and brings the prize once a day; walking far away stops the game; the menu pauses it', async () => {

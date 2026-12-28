@@ -277,6 +277,13 @@ export class FestGame {
     o.ring.position.set(o.x, o.y0 + 0.13, o.z);
   }
 
+  /** Does this villager take the bad one for a good one? Made up once for each (else the quick ones, who look more often, fall for it more). */
+  fooled(v, o) {
+    o.fools ||= new Map();
+    if (!o.fools.has(v)) o.fools.set(v, Math.random() < 0.09);
+    return o.fools.get(v);
+  }
+
   /** A villager: picks the thing they can reach first (sometimes the wrong one), thinks a moment, and runs. */
   think(v, r, dt) {
     const n = v.n, map = this.host.map, st = this.host.walkState;
@@ -287,7 +294,7 @@ export class FestGame {
       n.playMove = false;
       if ((v.wait -= dt) > 0) return;
       const taken = new Set(r.rivals.map((q) => q.goal));
-      const list = r.things.filter((o) => !taken.has(o) && (o.kind !== 2 || Math.random() < 0.06)).map((o) => ({ o, d: Math.hypot(o.x - n.x, o.z - n.z) / (o.kind === 1 ? 1.8 : 1) })).sort((a, b) => a.d - b.d);
+      const list = r.things.filter((o) => !taken.has(o) && (o.kind !== 2 || this.fooled(v, o))).map((o) => ({ o, d: Math.hypot(o.x - n.x, o.z - n.z) / (o.kind === 1 ? 1.8 : 1) })).sort((a, b) => a.d - b.d);
       v.goal = list[0]?.o || null;
       if (!v.goal) { v.wait = 0.25; return; }
     }
