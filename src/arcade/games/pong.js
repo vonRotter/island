@@ -4,7 +4,7 @@ import { markA11y } from '../../core/outline.js';
 import { Character } from '../../core/character.js';
 import { makeNpcModel } from '../../island/npcs.js';
 import { arcadeOf } from '../scores.js';
-import { M, SPH, BOX, CYL, TOR, toon, checker } from './util.js';
+import { M, SPH, BOX, TOR, toon, checker } from './util.js';
 
 // Paddle Pals (a bat-and-ball game): bat the ball back past the other side's paddle. Where the ball meets your
 // paddle sends it up or down (the edges at a sharp angle), and it gets a little faster with every hit. Teaches

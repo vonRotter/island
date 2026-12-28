@@ -1,7 +1,7 @@
 import * as THREE from 'three';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 import { COLORS, toon } from '../core/palette.js';
-import { mesh, box, cyl, sph, cone, ico, WOOD, WOOD_DARK, makeSign, makeBunting } from './models.js';
+import { mesh, box, cyl, sph, cone, ico, WOOD, WOOD_DARK, makeSign } from './models.js';
 
 // Crab friends (the owner's crab update): cute toon crabs that are always friendly (red beach crabs, snow
 // crabs, lobsters, babies and hermit crabs), the shells hermit crabs wear (found and crafted ones), the
@@ -415,14 +415,6 @@ export function makeCovePool() {
   const g = new THREE.Group();
   g.add(mesh(cyl(0.85, 0.85, 0.04, 18), toon(0x7fd8e8, { transparent: true, opacity: 0.85 }), 0, 0.04, 0, false));
   for (let i = 0; i < 9; i++) { const a = (i / 9) * Math.PI * 2; const r = mesh(ico(0.2 + (i % 3) * 0.04, 0), 0xb8b2c8, Math.cos(a) * 0.9, 0.06, Math.sin(a) * 0.75, false); r.scale.y = 0.6; g.add(r); }
-  return g;
-}
-
-/** Flags on two sticks over the cove. */
-export function makeCoveFlags(a, b) {
-  const g = new THREE.Group();
-  for (const p of [a, b]) g.add(mesh(cyl(0.04, 0.05, 2.0, 5), WOOD, p.x, 1.0, p.z));
-  g.add(makeBunting({ x: a.x, y: 1.9, z: a.z }, { x: b.x, y: 1.9, z: b.z }, 0.4));
   return g;
 }
 

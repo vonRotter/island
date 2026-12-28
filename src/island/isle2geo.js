@@ -19,9 +19,6 @@ export const ISLE2_SPOTS = {
 
 const sstep = (a, b, x) => { const t = Math.min(1, Math.max(0, (x - a) / (b - a))); return t * t * (3 - 2 * t); };
 
-/** Is (x, z) in Shell Isle's area (for heightAt and the fish spots)? */
-export const nearIsle2 = (x, z) => z > 150;
-
 /** Shell Isle's ground height: a gentle hill, sandy shores, the cove and three tide pools. */
 export function isle2Height(x, z) {
   const dx = (x - ISLE2.x) / ISLE2.rx, dz = (z - ISLE2.z) / ISLE2.rz;

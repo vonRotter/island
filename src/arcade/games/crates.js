@@ -10,7 +10,7 @@ import { CRATE_LEVELS, CRATE_PAR, parseCrates, shove, boxAt, allDone } from './c
 // pulled, so a crate in a corner is stuck: think first, then push. [A] takes a move back (as often as you like),
 // [B] twice starts the level again. From level 11 there is ice (a shoved crate slides on), from 16 holes (a crate
 // fills one), and then both. The levels and the rules are in cratelevels.js. Teaches planning ahead, and that undo is a tool, not a failure. The levels
-// were made for this game and checked with a solver (tests/arcade); a level done counts, best = levels cleared.
+// were made for this game and checked with a solver (tests/arcade-*.test.mjs); a level done counts, best = levels cleared.
 // Puzzle: one level of its own (puzzles.js).
 
 export { CRATE_LEVELS, parseCrates };

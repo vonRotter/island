@@ -1,10 +1,9 @@
 import * as THREE from 'three';
 import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
-import { COLORS, toon, basic, sharedGeo } from '../core/palette.js';
+import { COLORS, toon, sharedGeo } from '../core/palette.js';
 import { makeGrumble } from '../core/critters.js';
 import { soccerBallTexture } from '../core/world.js';
 import { glyphMaterial } from '../core/edu.js';
-import { makeFerry } from './ferrymodel.js';
 
 // A little model for each genre's card in the passport (the shared island in Couch shows them above its pads).
 

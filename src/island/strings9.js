@@ -78,7 +78,7 @@ addStrings({
     'crab.cove.level2': 'Crab Cove grew! Shell houses and flags, and the hermit crabs you helped move in. (+50 coins and a spiral shell)',
     'crab.cove.level3': 'Crab Cove grew! A dance ring and shell lanterns: now the crabs dance on weekend evenings and full moon nights. (+80 coins and a golden crab statue)',
     'crab.cove.level4': 'Crab Cove grew! A shell palace and a crab band. You are the best crab friend ever! (+150 coins and a big crab plushie)',
-    'crab.task.help': '🦀 {n} crabs need a hand on the beach', 'crab.task.help1': '🦀 A crab needs a hand on the beach',
+    
     'crab.task.dance': '🦀 Crab dance at Crab Cove, {a}:00 to {b}:00', 'crab.task.danceMoon': '🌕 Full moon crab dance at Crab Cove, {a}:00 to {b}:00',
     // Shelby talks about the crabs
     'crab.shelby.none': 'Crabs on the beaches sometimes need a hand: flip them over, free them from seaweed, walk lost babies home. Will you help them? Click-click!',
@@ -152,7 +152,7 @@ addStrings({
     'crab.cove.level2': 'Krabbebukta vokste! Skjellhus og flagg, og eremittkrepsene du hjalp flytter inn. (+50 mynter og et spiralskjell)',
     'crab.cove.level3': 'Krabbebukta vokste! En dansering og skjellykter: nå danser krabbene på helgekvelder og fullmånenetter. (+80 mynter og en gyllen krabbestatue)',
     'crab.cove.level4': 'Krabbebukta vokste! Et skjellpalass og et krabbeband. Du er tidenes beste krabbevenn! (+150 mynter og en stor kosekrabbe)',
-    'crab.task.help': '🦀 {n} krabber trenger hjelp på stranda', 'crab.task.help1': '🦀 En krabbe trenger hjelp på stranda',
+    
     'crab.task.dance': '🦀 Krabbedans i Krabbebukta, {a}:00 til {b}:00', 'crab.task.danceMoon': '🌕 Fullmånedans i Krabbebukta, {a}:00 til {b}:00',
     'crab.shelby.none': 'Krabbene på strendene trenger hjelp av og til: snu dem rundt, løs dem fra tang, følg bortkomne unger hjem. Vil du hjelpe dem? Klikk-klikk!',
     'crab.shelby.hermit': '{name} viser alle {shell} som du ga! Jeg tror {name} sover i det med et smil.',

@@ -245,7 +245,7 @@ await test('a child who only comes at weekends (twelve weeks): an overdue arriva
     days.push(await island(page, (I, S, G, d) => {
       if (I.mode === 'today') { I.hud.setPanel(null); I.mode = 'walk'; }
       const di = Math.round((new Date(S.todayBoard.day + 'T12:00').getTime() - new Date(1970, 0, 1, 12).getTime()) / 86400000);
-      // the child takes everything up (as in tests/lba2/pace)
+      // the child takes everything up (as in pace.test.mjs)
       const g = S.odd?.got || {};
       if (S.odd) { if (g.sporty !== undefined) S.odd.modes.sporty = true; if (g.sneaky !== undefined) S.odd.modes.sneaky = true; if (g.ball !== undefined) S.odd.ball = { ...(S.odd.ball || { bounces: 2 }), have: true }; }
       if (S.puzzles?.cur) S.puzzles.cur = null; // (and solves each puzzle lock)

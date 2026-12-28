@@ -5,7 +5,7 @@ import { say as speak } from '../core/voice.js';
 import { dayKey, dayRand } from './calendar.js';
 import { CROP_IDS, inSeason } from './items.js';
 import { heightAt, PLAZA } from './map.js';
-import { mesh, box, sph, cyl, cone } from './models.js';
+import { mesh, sph, cyl, cone } from './models.js';
 
 // The festival games: on each season's festival its host asks you to play (seasons.js festTalk). Things come down over the
 // square (or the beach), rings show where, and you and three villagers run to catch them: 45 seconds, most points wins.
@@ -35,7 +35,7 @@ addStrings({
     'fg.how.beach': 'Run to the rings and catch the beach balls! A jump reaches higher. They bounce once more if nobody takes them. Watch out for crabs!',
     'fg.how.fair': 'Run to the rings and catch the pumpkins! A jump reaches higher. They roll on when they land. Watch out for the stinky cabbages!',
     'fg.how.lanterns': 'The lanterns rise from the rings! Catch them before they are too high: a jump reaches higher. Watch out for the crackers!',
-    'fg.go': 'Go!', 'fg.wind': 'A gust of wind!', 'fg.gold': 'A golden one!', 'fg.ow': 'Ouch! -2', 'fg.last': 'The last ten seconds!', 'fg.you': 'You',
+    'fg.go': 'Go!', 'fg.wind': 'A gust of wind!', 'fg.last': 'The last ten seconds!', 'fg.you': 'You',
     'fg.win': 'You won with {n} points!', 'fg.lose': '{name} won with {m} points. You got {n}!', 'fg.tie': 'You share first place with {name}: {n} points!', 'fg.best': 'Your best ever!', 'fg.next': 'Next time we will be quicker!', 'fg.stop': 'The festival game is over.',
   },
   no: {
@@ -45,7 +45,7 @@ addStrings({
     'fg.how.beach': 'Løp til ringene og fang badeballene! Et hopp når høyere. De spretter en gang til hvis ingen tar dem. Pass deg for krabbene!',
     'fg.how.fair': 'Løp til ringene og fang gresskarene! Et hopp når høyere. De ruller videre når de lander. Pass deg for stinkekålen!',
     'fg.how.lanterns': 'Lyktene stiger opp fra ringene! Fang dem før de er for høyt oppe: et hopp når høyere. Pass deg for kinaputtene!',
-    'fg.go': 'Kjør!', 'fg.wind': 'Et vindkast!', 'fg.gold': 'En i gull!', 'fg.ow': 'Au! -2', 'fg.last': 'De siste ti sekundene!', 'fg.you': 'Du',
+    'fg.go': 'Kjør!', 'fg.wind': 'Et vindkast!', 'fg.last': 'De siste ti sekundene!', 'fg.you': 'Du',
     'fg.win': 'Du vant med {n} poeng!', 'fg.lose': '{name} vant med {m} poeng. Du fikk {n}!', 'fg.tie': 'Du deler førsteplassen med {name}: {n} poeng!', 'fg.best': 'Din beste noen gang!', 'fg.next': 'Neste gang er vi raskere!', 'fg.stop': 'Festivalspillet er over.',
   },
 });

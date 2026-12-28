@@ -61,14 +61,4 @@ export class MiniGame extends BaseScene {
   retryOptions() {
     return { key: this.key };
   }
-
-  /** Call from update(); returns true while the results screen is up. */
-  updateResults(dt) {
-    if (this.state !== 'results') return false;
-    this.resultsDelay -= dt;
-    if (this.resultsDelay <= 0 && this.game.input.anyAPressed(this.players.map((p) => p.deviceId))) {
-      this.game.goHub(this.key);
-    }
-    return true;
-  }
 }

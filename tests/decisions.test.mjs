@@ -1,4 +1,4 @@
-// The owner's decisions after the play-test pass (tests/playtest/LOG.md, "Owner decisions built"): each test is one
+// The owner's decisions after the play-test pass: each test is one
 // decision, checked so it stays built.
 import { open, close, startIsland, island, sim, at, test, assert, done, press, shot, DAY } from './helper.mjs';
 
@@ -109,7 +109,7 @@ await test('3. a new profile\'s first three days: no torn page, no little task, 
     }));
   }
   // task: the little task is due (or shown). Whether it is shown now also depends on the one-ask rule (a villager with a
-  // request open asks that first: asks.js, tests/island/asks.test.mjs), so a child who leaves requests open sees it later.
+  // request open asks that first: asks.js, asks.test.mjs), so a child who leaves requests open sees it later.
   const early = rows.filter((r) => r.d <= 2), later = rows.filter((r) => r.d > 2);
   assert(early.length === 3 && early.every((r) => !r.mystery && !r.task && !r.hook), JSON.stringify(early));
   assert(early.every((r) => r.crab), `the day's crab stays: ${JSON.stringify(early)}`);

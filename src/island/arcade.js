@@ -7,7 +7,7 @@ import { bestOf, familyBests } from '../arcade/scores.js';
 import { dayRand, dayKey } from './calendar.js';
 import '../arcade/strings.js';
 
-// The Game Hall's classic games on the island side (the games themselves: scenes/arcade). The row of nine
+// The Game Hall's classic games on the island side (the games themselves: src/arcade). The row of nine
 // cabinets is built by map.js (HALL_CABS) and models.js (makeHall); this draws the high-score board on the back
 // wall over the row (your best at each game, and the best of the other children on this device when it is
 // higher), gives each cabinet's sign its "Best" line, and has Coach Bo say one line about a game the first time

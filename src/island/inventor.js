@@ -15,7 +15,7 @@ import { makeWorkshop, makeBooth, makeVendor, makeGuestHat } from './models11.js
 //   - three TELEPORT BOOTHS (by her workshop, on the hill by Aunt Hazel's and on the meadow by the café): [B] in a booth
 //     picks another booth and pops you there. About one trip in four misfires and lands you somewhere funny instead
 //     (the end of the pier, by the fountain, on kite hill...): every funny spot is open ground you can walk away from,
-//     never water and never a spot you could be stuck in (tests/lba2 checks each one);
+//     never water and never a spot you could be stuck in (tests/inventor.test.mjs checks each one);
 //   - a VENDING ROBOT by her workshop that trades jokes for small things: pick one of three jokes (once a day; a joke
 //     you told does not come back for four weeks) and it laughs and drops a little something;
 //   - the TALKING LIGHTHOUSE: she gives the lighthouse a voice box; walking by its door it says one short, kind line a

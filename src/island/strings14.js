@@ -109,7 +109,6 @@ const NEWS_NO = {
   'proj.course': ['Trener Bo bygger hekker nedenfor verkstedet.', 'En hinderløype?', 'Hopp, balanser, løp! Jeg er med.'],
   'proj.boatshed': ['Grumbleton bygger et naust på sørstranda.', 'Til robåten sin?', 'Og de førtito fiskestengene sine.'],
 };
-export const NEWS = Object.keys(NEWS_EN);
 
 const lines = (src) => Object.fromEntries(Object.entries(src).flatMap(([k, ls]) => ls.map((s, i) => [`vc.${k}.${i + 1}`, s])));
 

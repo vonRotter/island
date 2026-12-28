@@ -3,7 +3,7 @@ import { t, tFor, addStrings } from '../core/i18n.js';
 import { esc } from '../core/ui.js';
 import { say as speak } from '../core/voice.js';
 import { now, hourOf } from './save.js';
-import { dayKey, dayIndex, dayMs, setExtraFestival, pebbleDayNative, surpriseOn, rareEventOn } from './calendar.js';
+import { dayKey, dayIndex, setExtraFestival, pebbleDayNative, surpriseOn, rareEventOn } from './calendar.js';
 import { heightAt } from './map.js';
 import { mesh, box, sph, cyl, cone } from './models.js';
 import { Guest, arrived } from './odd.js';

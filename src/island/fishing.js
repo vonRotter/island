@@ -1,7 +1,6 @@
 import * as THREE from 'three';
 import { timingScale, struggle, overcame } from '../core/assist.js';
 import { report as passportReport } from '../core/passport.js';
-import { toon } from '../core/palette.js';
 import { t, tFor } from '../core/i18n.js';
 import { esc } from '../core/ui.js';
 import { FISH, pickFish } from './sea.js';

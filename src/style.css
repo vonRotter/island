@@ -191,4 +191,3 @@ html, body {
 .a11y-text .ui-holds { zoom: var(--ts); }
 .pause-item.set { display: flex; justify-content: space-between; gap: 14px; }
 .panel.pause .pause-list { width: min(400px, 84vw); gap: 7px; }
-.pause-who { font-weight: 600; opacity: 0.75; font-size: clamp(14px, 1.4vw, 21px); }

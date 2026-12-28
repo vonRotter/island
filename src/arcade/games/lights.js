@@ -2,7 +2,7 @@ import * as THREE from 'three';
 import { t } from '../../core/i18n.js';
 import { markA11y } from '../../core/outline.js';
 import { seeded } from '../../core/world.js';
-import { M, SPH, CYL, CONE, BOX, TOR, toon, glow, cx, cz } from './util.js';
+import { M, SPH, CYL, CONE, BOX, TOR, toon, glow } from './util.js';
 
 // Sleepy Lanterns (a "lights out" puzzle): the lanterns on the square are wide awake; put every one to sleep.
 // Tapping a lantern turns it and its four neighbours over (awake <-> asleep). Teaches logic: what does one

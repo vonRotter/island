@@ -55,12 +55,12 @@ export const PAD_LAYOUTS = {
   default: { a: ['a', 'y'], b: ['b', 'rb', 'rt'], c: ['x', 'lb', 'lt'], dpadMoves: true },
   island: { a: ['a'], b: ['x'], c: ['b'], dpadMoves: false },
   walk: { a: ['a'], b: ['b', 'rb', 'rt'], c: ['x', 'lb', 'lt'], dpadMoves: true },
-  // the Game Hall's classic arcade games (scenes/arcade): A the main button, X (or Y, the bumpers) the second one,
+  // the Game Hall's classic arcade games (src/arcade): A the main button, X (or Y, the bumpers) the second one,
   // B is back (it never picks); the D-pad moves like the stick
   arcade: { a: ['a'], b: ['x', 'y', 'rb', 'lb'], c: ['b'], dpadMoves: true },
 };
 let layoutNow = 'default';
-/** The scene's gamepad layout ('default' | 'island'): main.js sets it every frame from scene.padLayout. */
+/** The scene's gamepad layout ('default' | 'island'): core/shell.js sets it every frame from scene.padLayout. */
 export function setPadLayout(name) { layoutNow = PAD_LAYOUTS[name] ? name : 'default'; }
 export function padLayout() { return layoutNow; }
 
@@ -134,7 +134,7 @@ function makeDevice(id, type, label, scheme = null) {
     prevA: false, prevB: false, prevC: false,
     btn: {}, btnPressed: {}, // gamepads: every button by name (PAD_BUTTONS), held / pressed this frame
     raw: {}, rawPressed: {}, // gamepads: the physical buttons before a remap (the remap page listens to these)
-    keys: null, padMap: null, // "Help me play" remaps (main.js sets them from the player's settings)
+    keys: null, padMap: null, // "Help me play" remaps (core/shell.js sets them from the player's settings)
     toggle: false, holdKeys: [], latch: {}, // hold to toggle (see held())
     tapHoldKeys: [], tapLatch: {}, tapLast: {}, tapSup: {}, // hold to toggle for buttons that are tapped and held
     connected: type === 'keyboard',
@@ -147,7 +147,7 @@ export class Input {
     this.pressed = new Set();
     this.escPressed = false;
     this.menuPressed = false;
-    this.menuByView = false; // menuPressed came only from a pad's View (the solo island's map button: main.js)
+    this.menuByView = false; // menuPressed came only from a pad's View (the solo island's map button: core/shell.js)
     this.mutePressed = false;
     this.devices = new Map();
     for (const s of KEYBOARD_SCHEMES) {
@@ -157,7 +157,7 @@ export class Input {
       this.devices.set(`gp${i}`, makeDevice(`gp${i}`, 'gamepad', `Pad ${i + 1}`));
     }
 
-    this.extraCodes = new Set(); // remapped keys (main.js) are the game's keys too
+    this.extraCodes = new Set(); // remapped keys (core/shell.js) are the game's keys too
     window.addEventListener('keydown', (e) => {
       if (ALL_CODES.has(e.code) || this.extraCodes.has(e.code) || e.code === 'Escape') e.preventDefault();
       if (e.repeat) return;
@@ -325,9 +325,5 @@ export class Input {
     const out = [];
     for (const d of this.devices.values()) if (d.aPressed) out.push(d);
     return out;
-  }
-
-  anyAPressed(ids) {
-    return ids.some((id) => this.devices.get(id)?.aPressed);
   }
 }

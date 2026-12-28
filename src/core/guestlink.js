@@ -20,7 +20,7 @@ export const GUEST_EVENTS = {
   crystalcaves: ['cave1', 'cave2', 'beaten', 'onego', 'all'], // out with the Crystal Heart, ..., on the hardest level
   pillowkeep: ['act1', 'act2', 'act3', 'finished', 'beaten', 'nightmare', 'hell'], // beaten: all four bosses, none let off
 };
-/** The ones with something of their own on the island (scenes/solo/worlds.js). */
+/** The ones with something of their own on the island (island/worlds.js). */
 export const GUEST_GAMES = ['soulspire', 'starhop', 'starlite', 'foothold', 'beanopocene'];
 
 /**

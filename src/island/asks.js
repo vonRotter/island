@@ -32,7 +32,6 @@ import './strings16.js';
 // 3. Spread: in a new island's first two weeks no crop is asked for by more than two villagers (the swap avoids crops other
 //    villagers ask for, and leaves out one that two already do).
 
-export const ASK_ORDER = ['story', 'steps', 'social', 'request', 'little'];
 const PUSHED = new Set(['story', 'steps', 'social']);
 export const FIRST_WEEK = 7; // days: first requests one a day
 export const SPREAD_DAYS = 14; // days: no crop asked for by more than two villagers

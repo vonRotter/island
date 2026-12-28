@@ -1,6 +1,6 @@
 import * as THREE from 'three';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
-import { COLORS, toon } from '../core/palette.js';
+import { toon } from '../core/palette.js';
 import { makeTree, makeRock, makeBush, makeMushroom, seeded } from '../core/world.js';
 import { makeShip } from './oldfriends.js';
 import {
@@ -59,7 +59,7 @@ export const STORE = { x: 12, z: -16.4 };
 export const HALL = { x: 27, z: -15, d: 6.2, cz: -0.6 };
 export const PAD = { x: 40, z: -16 };
 /**
- * The Game Hall's cabinets (hall-local): the nine classic games in a row along the back wall (scenes/arcade).
+ * The Game Hall's cabinets (hall-local): the nine classic games in a row along the back wall (src/arcade).
  * door: where you stand to play; face: from the cabinet toward you.
  */
 export const HALL_CABS = ARCADE.map((g, i) => ({ key: g.key, color: g.color, accent: g.accent, i, x: -4.4 + i * 1.1, z: -3.15, rot: 0, door: { x: -4.4 + i * 1.1, z: -2.05 }, face: { x: 0, z: 1 } }));
@@ -91,7 +91,6 @@ export const PIER = { x: 4, z0: 40.5, len: 19 };
 // the shared island at its end (clear of the dive boat on the west side, the pirate ship and its gangplank
 // further out, and Grumbleton's sailboat at the pier's end); the badge board stands on the beach by it.
 export const FERRY = { x: 10.9, z: 47.2, y: -0.72, jetty: { x0: PIER.x + 1.45, x1: 8.4, z: 47.2, hw: 0.7 }, board: { x: 8.9, z: 42.1 } };
-export const HILLS_LIST = HILLS;
 
 /**
  * Game places. door: where you stand to enter. lock: an unlock flag in save.unlocks (closed until set).
@@ -109,7 +108,7 @@ export const PLACES = [
   { id: 'garage', key: 'breach', x: 46, z: 3.2, door: { x: 46, z: 6.8 } }, // Bean Brigade's mech garage on the east hill
   // the school house on the meadow south-west of the square: its door opens the learning games' picker (school.js)
   { id: 'school', key: 'school', school: true, x: -1.5, z: 16.2, door: { x: -1.5, z: 19.6 } },
-  // the Game Hall's cabinets: the nine classic games (arcade: scenes/arcade), and the fairground's attractions: the guest
+  // the Game Hall's cabinets: the nine classic games (arcade: src/arcade), and the fairground's attractions: the guest
   // games (their ids are the game names: saves remember the last place). cabinet: one of several side by side in a
   // building (room: which one)
   ...HALL_CABS.map((cb, i) => ({
@@ -186,7 +185,6 @@ export const SPREAD = [
   { id: 'sandcastle', x: 13.2, z: 37.6, r: 1.6 },
 ];
 export const FINDS = { feather: { x: 37, z: -27 }, starmap: { x: 3.5, z: -29 }, lens: { x: -18, z: 41.5 } };
-export const DIVE_SPOT = { x: -4, z: 55 };
 export const DIVE_BOAT = { x: 0, z: 56.2 };
 export const CAFE = { x: -10, z: 37.4 };
 /** The boardwalk along the café's front, over the edge of the water (walkable). */

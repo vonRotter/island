@@ -2,7 +2,7 @@ import * as THREE from 'three';
 
 // "Strong outlines" ("Help me play", core/assist.js): thick outlines on what matters, drawn as an inverted hull
 // (a slightly bigger copy of the mesh, back faces only). Models say what they are with markA11y(obj, kind);
-// main.js adds or removes the hulls in the scene on screen (refreshOutlines) when the setting changes and,
+// core/shell.js adds or removes the hulls in the scene on screen (refreshOutlines) when the setting changes and,
 // while it is on, now and then for things spawned since. Never colour alone: an enemy's or target's
 // outline is thick and dark, a player's thinner and white, an interactable's a white dashed-looking double ring.
 //

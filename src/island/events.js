@@ -4,7 +4,7 @@ import { esc } from '../core/ui.js';
 import { say as speak } from '../core/voice.js';
 import { now, hourOf } from './save.js';
 import { dayKey, dayIndex, dayRand, rareEventOn, rareWarned, seasonOf, weekIndex, newcomer } from './calendar.js';
-import { heightAt, cliffZ, SEA_Y, PLACES } from './map.js';
+import { heightAt, cliffZ, SEA_Y } from './map.js';
 import { mesh, box, sph, cyl, cone } from './models.js';
 import { makeShip } from './oldfriends.js';
 import { makeCrab } from './models7.js';

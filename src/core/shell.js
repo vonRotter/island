@@ -27,7 +27,7 @@ import { ArcadeScene } from '../arcade/scene.js';
 import { ARCADE_KEYS } from '../arcade/defs.js';
 
 // What stands round the island: drawing, input, sound, the pause menu, "Help me play", saving, and the ways to the other
-// games. The scenes are the island (scenes/solo/island.js) and the Game Hall's nine games (scenes/arcade).
+// games. The scenes are the island (island/island.js) and the Game Hall's nine games (src/arcade).
 
 const SETTINGS_KEY = 'couch-games.device'; // this device's choices, the same in every game: { lang, muted }
 // (chars is a setting that switches in place)

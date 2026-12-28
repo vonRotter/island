@@ -26,7 +26,7 @@ export class UI {
     this.toastEl = root.querySelector('.ui-toast');
     this.wipeEl = root.querySelector('.ui-wipe');
     this.barCache = '';
-    this.textScale = 1; // "Help me play" text size (main.js)
+    this.textScale = 1; // "Help me play" text size (core/shell.js)
   }
 
   clear() {
@@ -41,10 +41,6 @@ export class UI {
 
   setTop(html) {
     if (this.top.innerHTML !== html) this.top.innerHTML = html;
-  }
-
-  setCorner(html) {
-    if (this.corner.innerHTML !== html) this.corner.innerHTML = html;
   }
 
   toast(text, ms = 1600) {

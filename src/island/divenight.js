@@ -1,5 +1,4 @@
 import * as THREE from 'three';
-import { sph } from './models.js';
 import { makeJelly } from './divecreatures.js';
 import { calmOn } from '../core/assist.js';
 

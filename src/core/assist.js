@@ -100,9 +100,6 @@ export function saveSettings(id, s) {
   return v;
 }
 
-/** Forget cached settings (tests, or after profiles change outside this module). */
-export function resetAssistCache() { cache = new Map(); version++; }
-
 /**
  * The screen-wide settings for what is on screen now: the profile's when one is playing, else the device
  * default joined with every joined profile (the most help anyone asked for).
@@ -130,7 +127,7 @@ export function gameSpeed(game) {
 
 // ---------- reduce flashing and shake ----------
 //
-// Screen-wide (what the screen shows): main.js calls setCalm() from applyScreenSettings. Games blink a
+// Screen-wide (what the screen shows): core/shell.js calls setCalm() from applyScreenSettings. Games blink a
 // character at 7-10 Hz while it cannot be hit and blink warnings; with it on, characters glow softly instead
 // (invulnBlink) and other blinks slow to a gentle pulse under 3 Hz (blinkOn). Camera shakes multiply by
 // shakeScale() (0 with it on).
@@ -268,7 +265,7 @@ export function homeToward(pos, vel, targets, level, dt, { range = 8 } = {}) {
 // Games call struggle(scene, player, kind, part) when a try fails: kind 'timing' (a fall, a missed jump or
 // window), 'aim' (a missed shot or throw), 'any' (a lost try that is neither). part names the level / puzzle /
 // boss ('sky.2', 'hop.reef'...). overcame(scene, part) clears the count when it is done.
-// The offers (main.js shows them as a small card, read aloud, one tap to accept, "don't ask again"):
+// The offers (core/shell.js shows them as a small card, read aloud, one tap to accept, "don't ask again"):
 //   OFFER_AT.assist tries in a row at one part: the matching assist (timing / aim) if it is off;
 //   OFFER_AT.speed tries: a slower game (75 %) if it is still at full speed;
 //   OFFER_AT.skip tries (only where the game can skip that part, opts.skip): skip it (marked as skipped).
@@ -333,11 +330,4 @@ export function markSkipped(progress, game, part) {
   const all = (progress.skipped ||= {});
   const list = (all[game] ||= []);
   if (!list.includes(part)) list.push(part);
-}
-export function isSkipped(progress, game, part) {
-  return !!progress?.skipped?.[game]?.includes(part);
-}
-export function clearSkipped(progress, game, part) {
-  const list = progress?.skipped?.[game];
-  if (list) progress.skipped[game] = list.filter((x) => x !== part);
 }

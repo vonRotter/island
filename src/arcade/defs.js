@@ -2,7 +2,7 @@
 // skill, in the island's own toon look with its own name (English and Norwegian, strings.js); nothing is copied
 // from the originals but the idea. The order is the row of cabinets along the hall's back wall (left to right).
 //
-// key: the game key (main.js GAMES, the passport, the high scores); kind: 'score' (play until the game is over,
+// key: the game key (core/shell.js GAMES, the passport, the high scores); kind: 'score' (play until the game is over,
 // best score) or 'levels' (levels in order, best = levels cleared); color: the cabinet; mouse: the mouse plays
 // it too; calm: nothing moves by itself (no "slower game" offer); holds: buttons that are held (hold to toggle, "Help me play").
 
@@ -19,4 +19,3 @@ export const ARCADE = [
 ];
 export const ARCADE_KEYS = ARCADE.map((g) => g.key);
 export const arcadeDef = (key) => ARCADE.find((g) => g.key === key) || null;
-export const isArcade = (key) => ARCADE_KEYS.includes(key);

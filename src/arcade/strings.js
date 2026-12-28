@@ -1,6 +1,6 @@
 import { addStrings } from '../core/i18n.js';
 
-// Text for the Game Hall's classic arcade games (scenes/arcade) and the island's puzzles. English and Norwegian
+// Text for the Game Hall's classic arcade games (src/arcade) and the island's puzzles. English and Norwegian
 // bokmål. [A] [B] [C] are the player's own buttons (A / Space, X / E, B / Q on the arcade layout, input.js).
 
 addStrings({

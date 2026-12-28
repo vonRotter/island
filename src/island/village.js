@@ -1,13 +1,13 @@
 import * as THREE from 'three';
 import { t } from '../core/i18n.js';
 import { say as speak } from '../core/voice.js';
-import { now, hourOf, count, take } from './save.js';
+import { now, hourOf, take } from './save.js';
 import { latePlay, dayKey, dayIndex, dayMs, dayRand, festivalOn, surpriseOn, rareEventOn, freeDay, rainyOn, seasonOf, birthdayOf, BIRTHDAYS } from './calendar.js';
 import { heightAt } from './map.js';
 import { mesh, box, sph, cyl, cone } from './models.js';
 import { EVERYDAY } from './strings14.js';
 import { rv } from './today.js';
-import { SOCIAL, socialTasks, memOf } from './social.js';
+import { SOCIAL, socialTasks } from './social.js';
 import { askedBy, growsNow, standIn } from './asks.js';
 
 // The villagers' own lives (the "livelier island" round, part 2), within the owner's budget:

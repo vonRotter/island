@@ -59,8 +59,6 @@ export const SCHOOL_GAMES = [
   { id: 'learnmix', key: 'learnmix', icon: '🧩' },
   { id: 'quiz', key: 'party', opts: { rounds: ['quiz'], size: 1 }, icon: '❓', noLevel: true },
 ];
-/** Game keys that come back to the school's door. */
-export const SCHOOL_KEYS = [...new Set(SCHOOL_GAMES.map((g) => g.key))];
 
 const CSS = `
 .isl-panel .school-sub { text-align: center; margin: -4px 0 10px; opacity: .75; font-size: clamp(12px, 1.15vw, 17px); }

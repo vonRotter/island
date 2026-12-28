@@ -2,7 +2,7 @@ import * as THREE from 'three';
 import { BaseScene } from '../core/scene.js';
 import { setPadLayout } from '../core/input.js';
 import { Character } from '../core/character.js';
-import { toon, basic } from '../core/palette.js';
+import { toon } from '../core/palette.js';
 import { seeded } from '../core/world.js';
 import { t, tFor, cap } from '../core/i18n.js';
 import { esc } from '../core/ui.js';
@@ -11,7 +11,7 @@ import './strings2.js';
 import './strings9.js';
 import { loadIsland, give, now, hourOf } from './save.js';
 import { seasonOf } from './calendar.js';
-import { ITEMS, setPictures, icon } from './items.js';
+import { setPictures, icon } from './items.js';
 import { FISH, SEA, seaModel, makeFish, makeSeaThing } from './sea.js';
 import { DiveNight, nightJellies } from './divenight.js';
 import { DiveCrabs } from './divecrabs.js';
@@ -22,7 +22,7 @@ import { DiveLook } from './divelook.js';
 import { makeTurtle, animateTurtle, makeSchool, animateSchool, makeJelly, animateJelly, swishFish } from './divecreatures.js';
 import { thumb } from './thumbs.js';
 import { injectHudStyle } from './hud.js';
-import { mesh, box, cyl, sph, cone, ico } from './models.js';
+import { mesh, box, cyl, sph } from './models.js';
 import { ToastQueue } from './toasts.js';
 
 // Diving (a Dave the Diver style loop) from the dive boat. A 2.5D side view: swim with the stick, catch
@@ -33,7 +33,6 @@ import { ToastQueue } from './toasts.js';
 // headlight or the sea lamp's big circle, and glowing critters that only come out at night: divenight.js),
 // and crabs and lobsters are friends to wave to and help, never caught (divecrabs.js).
 
-const SURFACE = 0;
 const X_MIN = -46, X_MAX = 62;
 const CAVE_X = 46; // the glow cave behind the east reef (needs the sea lamp)
 const CURRENT_Y = -10.5, DEEP_Y = -22.5;
@@ -715,6 +714,6 @@ export class DiveScene extends BaseScene {
     super.dispose();
   }
 
-  /** Start (Esc) pauses the dive (main.js), except on the summary card. */
+  /** Start (Esc) pauses the dive (core/shell.js), except on the summary card. */
   freezePause() { return this.ending !== 'summary'; }
 }

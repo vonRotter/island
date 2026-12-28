@@ -1,6 +1,6 @@
 import * as THREE from 'three';
 import { COLORS, toon, basic, sharedGeo } from '../core/palette.js';
-import { mesh, box, cyl, sph, cone, ico, WOOD, WOOD_DARK } from './models.js';
+import { mesh, box, cyl, sph, ico, WOOD, WOOD_DARK } from './models.js';
 
 // Bean Brigade on the solo island: the mech garage (the place you walk into, east of the museum on
 // the little hill) with its lookout tower and practice board, and the two yard decorations the

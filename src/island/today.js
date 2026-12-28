@@ -2,11 +2,11 @@ import * as THREE from 'three';
 import { t, tFor, addStrings } from '../core/i18n.js';
 import { esc } from '../core/ui.js';
 import { say as speak } from '../core/voice.js';
-import { now, hourOf, give } from './save.js';
-import { dayKey, dayIndex, dayMs, dayRand, festivalOn, surpriseOn, rareEventOn, seasonOf, birthdayOf, BIRTHDAYS, newcomer } from './calendar.js';
+import { now, hourOf } from './save.js';
+import { dayKey, dayIndex, dayMs, dayRand, festivalOn, surpriseOn, seasonOf, birthdayOf, BIRTHDAYS, newcomer } from './calendar.js';
 import { heightAt } from './map.js';
 import { SURPRISE_HOURS } from './surprise.js';
-import { mesh, box, sph, cyl, cone } from './models.js';
+import { mesh, sph, cyl, cone } from './models.js';
 
 // The Today board and tomorrow hooks (the "livelier island" round, part 1).
 //

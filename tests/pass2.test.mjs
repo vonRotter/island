@@ -1,5 +1,5 @@
 // Fixes from the second play-test pass (months 2 to 5, daily, weekend-only and evening-only children;
-// tests/playtest/LOG.md "Second pass"): each test is one thing a child ran into, checked so it stays fixed.
+// second pass): each test is one thing a child ran into, checked so it stays fixed.
 import { open, close, startIsland, island, sim, at, test, assert, done, press, shot, DAY } from './helper.mjs';
 
 const page = await open();

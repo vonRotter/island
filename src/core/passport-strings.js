@@ -1,7 +1,7 @@
 import { addStrings } from './i18n.js';
 
-// Text for the genre passport (core/passport.js), its journal tab (scenes/solo/passport.js), Coach
-// (scenes/solo/coach.js) and the parent page (core/parentpage.js). English and Norwegian bokmål.
+// Text for the genre passport (core/passport.js), its journal tab (island/passport.js), Coach
+// (island/coach.js) and the parent page (core/parentpage.js). English and Norwegian bokmål.
 // Genre cards (pp.card.<genre>) are help: the narrator reads them.
 
 addStrings({
@@ -10,16 +10,6 @@ addStrings({
     'pp.skill.timing': 'Timing', 'pp.skill.aiming': 'Aiming', 'pp.skill.steering': 'Moving and steering', 'pp.skill.exploring': 'Exploring',
     'pp.skill.puzzles': 'Puzzles', 'pp.skill.planning': 'Thinking ahead', 'pp.skill.building': 'Building', 'pp.skill.reading': 'Reading the enemy',
     'pp.skill.teamwork': 'Teamwork', 'pp.skill.memory': 'Remembering',
-    'pp.sd.timing': 'Pressing at just the right moment: a jump, a catch, a beat.',
-    'pp.sd.aiming': 'Pointing at what you want to hit, and leading things that move.',
-    'pp.sd.steering': 'Keeping a bean, a kart or a kite where you want it.',
-    'pp.sd.exploring': 'Looking around, finding secrets and remembering the way.',
-    'pp.sd.puzzles': 'Working out how something works, then trying an idea.',
-    'pp.sd.planning': 'Choosing what to do first, and what happens next.',
-    'pp.sd.building': 'Making things with blocks and pieces, and making them hold.',
-    'pp.sd.reading': 'Watching what the other side is about to do, and getting out of the way.',
-    'pp.sd.teamwork': 'Playing together: helping, sharing jobs, waiting for each other.',
-    'pp.sd.memory': 'Keeping a tune, a pattern or the way back in your head.',
     'pp.lv.none': 'not yet', 'pp.lv.bronze': 'bronze', 'pp.lv.silver': 'silver', 'pp.lv.gold': 'gold',
     // genres
     'pp.genre.platformer': 'Platformer', 'pp.genre.adventure': 'Adventure', 'pp.genre.pointclick': 'Point and click', 'pp.genre.puzzle': 'Puzzle game',
@@ -84,13 +74,13 @@ addStrings({
     // the passport tab
     'isl.jn.passport': 'Passport',
     'pp.title': 'My game passport', 'pp.stamps': 'Stamps: {n} of {m}', 'pp.skills': 'Skills',
-    'pp.next': 'Coach suggests', 'pp.nextNone': 'You have tried everything! Play your favorites, or try a trial.',
+    'pp.next': 'Coach suggests', 
     'pp.trialsTitle': 'Coach’s trials', 'pp.trialsSub': 'Optional: each one lifts a skill to silver or gold.', 'pp.trialGiven': 'Coach gave you this one',
     'pp.cardTitle': 'Kinds of games', 'pp.cardStamp': 'Stamp: {date}', 'pp.cardNoStamp': 'No stamp yet: play one of these games properly',
     'pp.hint': 'Stick: turn the pages',
-    'pp.pts': '{n} mastery points', 'pp.toSilver': '{n} more to silver', 'pp.toGold': '{n} more to gold (from 2 games)', 'pp.maxed': 'gold!',
+    'pp.toSilver': '{n} more to silver', 'pp.toGold': '{n} more to gold (from 2 games)', 'pp.maxed': 'gold!',
     'pp.say.title': 'Your game passport. {n} of {m} stamps.', 'pp.say.skill': '{skill}: {level}.', 'pp.say.next': 'Coach suggests: {game}.',
-    'pp.say.trials': 'Coach’s trials.', 'pp.say.trial': '{trial}: {state}.', 'pp.say.done': 'done', 'pp.say.open': 'not yet',
+    'pp.say.trials': 'Coach’s trials.', 
     'pp.say.medal': 'raises {skill} to {level}',
     'pp.map.suggest': '⭐ Coach: try this next',
     'pp.why': 'It builds on {skill} from {from}.', 'pp.whyNew': 'It is a {genre}: you practise {skills}.',
@@ -100,16 +90,6 @@ addStrings({
     'pp.skill.timing': 'Timing', 'pp.skill.aiming': 'Sikting', 'pp.skill.steering': 'Bevegelse og styring', 'pp.skill.exploring': 'Utforsking',
     'pp.skill.puzzles': 'Gåter', 'pp.skill.planning': 'Tenke framover', 'pp.skill.building': 'Bygging', 'pp.skill.reading': 'Lese motstanderen',
     'pp.skill.teamwork': 'Samarbeid', 'pp.skill.memory': 'Huske',
-    'pp.sd.timing': 'Å trykke akkurat i riktig øyeblikk: et hopp, et fang, en takt.',
-    'pp.sd.aiming': 'Å peke på det du vil treffe, og sikte foran ting som beveger seg.',
-    'pp.sd.steering': 'Å holde en bønne, en kart eller en drage der du vil.',
-    'pp.sd.exploring': 'Å se seg rundt, finne hemmeligheter og huske veien.',
-    'pp.sd.puzzles': 'Å finne ut hvordan noe virker, og så prøve en idé.',
-    'pp.sd.planning': 'Å velge hva du gjør først, og hva som skjer etterpå.',
-    'pp.sd.building': 'Å lage ting med klosser og deler, og få dem til å holde.',
-    'pp.sd.reading': 'Å se hva den andre siden skal til å gjøre, og komme seg unna.',
-    'pp.sd.teamwork': 'Å spille sammen: hjelpe, dele jobber og vente på hverandre.',
-    'pp.sd.memory': 'Å holde en melodi, et mønster eller veien tilbake i hodet.',
     'pp.lv.none': 'ikke ennå', 'pp.lv.bronze': 'bronse', 'pp.lv.silver': 'sølv', 'pp.lv.gold': 'gull',
     'pp.genre.platformer': 'Plattformspill', 'pp.genre.adventure': 'Eventyrspill', 'pp.genre.pointclick': 'Pek og klikk', 'pp.genre.puzzle': 'Gåtespill',
     'pp.genre.tactics': 'Taktikk', 'pp.genre.rpg': 'Rollespill', 'pp.genre.roguelite': 'Roguelite', 'pp.genre.shooter': 'Sikt og skyt',
@@ -169,13 +149,13 @@ addStrings({
     'pp.t.stamp': 'Nytt stempel i passet: {genre}!', 'pp.t.trial': 'Prøve klart: {trial}!', 'pp.t.skill': '{skill}: {level}!',
     'isl.jn.passport': 'Pass',
     'pp.title': 'Spillpasset mitt', 'pp.stamps': 'Stempler: {n} av {m}', 'pp.skills': 'Ferdigheter',
-    'pp.next': 'Treneren foreslår', 'pp.nextNone': 'Du har prøvd alt! Spill favorittene dine, eller prøv en prøve.',
+    'pp.next': 'Treneren foreslår', 
     'pp.trialsTitle': 'Trenerens prøver', 'pp.trialsSub': 'Frivillige: hver av dem løfter en ferdighet til sølv eller gull.', 'pp.trialGiven': 'Denne fikk du av treneren',
     'pp.cardTitle': 'Slags spill', 'pp.cardStamp': 'Stempel: {date}', 'pp.cardNoStamp': 'Ikke stempel ennå: spill et av disse spillene ordentlig',
     'pp.hint': 'Pinne: bla i sidene',
-    'pp.pts': '{n} mesterpoeng', 'pp.toSilver': '{n} til før sølv', 'pp.toGold': '{n} til før gull (fra 2 spill)', 'pp.maxed': 'gull!',
+    'pp.toSilver': '{n} til før sølv', 'pp.toGold': '{n} til før gull (fra 2 spill)', 'pp.maxed': 'gull!',
     'pp.say.title': 'Spillpasset ditt. {n} av {m} stempler.', 'pp.say.skill': '{skill}: {level}.', 'pp.say.next': 'Treneren foreslår: {game}.',
-    'pp.say.trials': 'Trenerens prøver.', 'pp.say.trial': '{trial}: {state}.', 'pp.say.done': 'klart', 'pp.say.open': 'ikke ennå',
+    'pp.say.trials': 'Trenerens prøver.', 
     'pp.say.medal': 'løfter {skill} til {level}',
     'pp.map.suggest': '⭐ Treneren: prøv dette nå',
     'pp.why': 'Det bygger på {skill} fra {from}.', 'pp.whyNew': 'Sjanger: {genre}. Du øver på {skills}.',

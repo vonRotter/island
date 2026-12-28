@@ -1,5 +1,5 @@
 import * as THREE from 'three';
-import { COLORS, toon, basic, sharedGeo, faceted } from '../core/palette.js';
+import { COLORS, toon, sharedGeo, faceted } from '../core/palette.js';
 import { makeGrumble } from '../core/critters.js';
 import { CROPS } from './items.js';
 
@@ -924,32 +924,6 @@ export function makeCrop(id, stage) {
       }
       if (!big) g.scale.setScalar(0.75);
     }
-  }
-  return g;
-}
-
-/** Tools held in the bean's hand. */
-export function makeTool(id) {
-  const g = new THREE.Group();
-  if (id === 'hoe') {
-    g.add(mesh(cyl(0.04, 0.04, 1.0, 5), WOOD, 0, 0.5, 0, false));
-    g.add(mesh(box(0.3, 0.06, 0.18), 0xbdb8cf, 0, 1.0, 0.08, false));
-  } else if (id === 'can') {
-    g.add(mesh(cyl(0.18, 0.2, 0.32, 10), 0x4cc9f0, 0, 0.16, 0, false));
-    const sp = mesh(cyl(0.03, 0.04, 0.35, 5), 0x4cc9f0, 0, 0.25, 0.22, false);
-    sp.rotation.x = 0.9;
-    g.add(sp);
-    g.add(mesh(tor(0.12, 0.025, Math.PI), 0x2b2340, 0, 0.32, -0.05, false));
-  } else if (id === 'scythe') {
-    g.add(mesh(cyl(0.035, 0.035, 1.0, 5), WOOD, 0, 0.5, 0, false));
-    const b = mesh(tor(0.3, 0.04, Math.PI * 0.7), 0xe8e8f2, 0.0, 0.95, 0.15, false);
-    b.rotation.y = Math.PI / 2;
-    g.add(b);
-  } else if (id === 'pickaxe') {
-    g.add(mesh(cyl(0.04, 0.04, 0.9, 5), WOOD, 0, 0.45, 0, false));
-    const h = mesh(tor(0.32, 0.05, Math.PI * 0.8), 0x9a94b2, 0, 0.8, 0, false);
-    h.rotation.set(Math.PI / 2, 0, Math.PI * 0.1 + Math.PI);
-    g.add(h);
   }
   return g;
 }

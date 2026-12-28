@@ -131,7 +131,7 @@ const padNames = (d) => PAD_LABELS[d?.kind] || PAD_LABELS.xbox;
 export class AssistMenu {
   /**
    * targets: [{ id, name }] whose settings can be changed (id '' = the device default); the first is shown.
-   * onClose(): called after it closes (main.js reopens the menu it came from).
+   * onClose(): called after it closes (core/shell.js reopens the menu it came from).
    */
   constructor(game, { targets, onClose = null }) {
     this.game = game;

@@ -147,7 +147,7 @@ await test('the secret club: one clue a day; the sleepy guard wakes at noise but
   // club day: the password at the door
   await day(4);
   await standAt(page, -4, 25.4, [0, -1]);
-  // (a villager walking by right then would win [B] over the door: send them along, as tests/island/core does)
+  // (a villager walking by right then would win [B] over the door: send them along, as core.test.mjs does)
   await island(page, (I) => { for (const n of I.npcs) if (Math.hypot(n.x - I.player.x, n.z - I.player.z) < 4) { n.x += 8; n.route = []; } });
   await island(page, (I) => I.interactions().b.fn());
   const pick = await island(page, (I, S, G, word) => I.dlg.lines[0].choices.indexOf(`cl.word.${word}`), word);

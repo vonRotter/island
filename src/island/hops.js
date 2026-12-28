@@ -1,12 +1,11 @@
 import * as THREE from 'three';
-import { t, tFor } from '../core/i18n.js';
+import { t } from '../core/i18n.js';
 import { esc } from '../core/ui.js';
 import { say as speak } from '../core/voice.js';
 import { now, hourOf } from './save.js';
 import { dayRand, weekIndex, seasonOf } from './calendar.js';
 import { CROP_IDS, inSeason } from './items.js';
 import { heightAt, SEA_Y, HALL, bake } from './map.js';
-import { npcState } from './npcs.js';
 import { report as passportReport } from '../core/passport.js';
 import { RIVER_STONES, POND_STONES, SECRETS, SECRET_IDS, TRAILS, TRAIL_IDS } from './hopdata.js';
 import {

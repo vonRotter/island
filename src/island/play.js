@@ -4,7 +4,6 @@ import { esc } from '../core/ui.js';
 import { say as speak } from '../core/voice.js';
 import { now, hourOf } from './save.js';
 import { dayKey, dayRand, rainyOn, dayIndex, newcomer } from './calendar.js';
-import { heightAt } from './map.js';
 import { makeLostThing } from './models9.js';
 import { npcState, heartsOf } from './npcs.js';
 

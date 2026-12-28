@@ -8,7 +8,7 @@ import { open, close, startIsland, island, sim, at, test, assert, done, shot } f
 const page = await open();
 const D0 = at(2026, 11, 18, 12);
 await page.evaluate(() => {
-  const pad = { id: 'Xbox test pad (STANDARD GAMEPAD)', index: 0, connected: true, mapping: 'standard', timestamp: 0, axes: [0, 0, 0, 0], buttons: Array.from({ length: 17 }, () => ({ pressed: false, value: 0, touched: false })) };
+  const pad = { on: true, id: 'Xbox test pad (STANDARD GAMEPAD)', index: 0, connected: true, mapping: 'standard', timestamp: 0, axes: [0, 0, 0, 0], buttons: Array.from({ length: 17 }, () => ({ pressed: false, value: 0, touched: false })) };
   window.__pad = pad;
   navigator.getGamepads = () => [window.__pad.on ? pad : null, null, null, null];
 });

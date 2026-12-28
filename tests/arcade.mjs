@@ -1,5 +1,5 @@
-// Helpers for the Game Hall's classic games and the island's puzzles (tests/arcade). Built on the island
-// helper (tests/lively/helper.mjs): a profile's island first (high scores are per profile), then a game.
+// Helpers for the Game Hall's classic games and the island's puzzles (tests/arcade-*.test.mjs). Built on the island
+// helper (helper.mjs): a profile's island first (high scores are per profile), then a game.
 import { startIsland, sim, at, press, island } from './helper.mjs';
 
 export const D0 = at(2026, 11, 18, 12);
@@ -64,7 +64,7 @@ export async function hold(page, code, s) {
   await sim(page, 1 / 30);
 }
 
-/** Answer whatever help offer is up (main.js OfferCard): 'yes', 'no', 'never'. Returns its kind or null. */
+/** Answer whatever help offer is up (OfferCard): 'yes', 'no', 'never'. Returns its kind or null. */
 export async function answerOffer(page, k = 'no') {
   return page.evaluate((k) => { const o = window.game.offer; if (!o) return null; const kind = o.kind; o.answer(k); return kind; }, k);
 }

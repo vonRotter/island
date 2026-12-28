@@ -17,7 +17,7 @@ export const SONGS = {
   arcade: { bpm: 120, root: 62, chords: [0, 7, 5, 9], seed: 88, lead: 'square' }, // the Game Hall's classic games
 };
 
-// Calm island tracks (the solo island, src/scenes/solo/soundscape.js picks one): one per time of day, and a
+// Calm island tracks (the solo island, src/island/soundscape.js picks one): one per time of day, and a
 // winter version of each (slower, higher, with soft bells). calm: no hi-hats, half-note bass, sparse melody.
 const ISLAND_TRACKS = {
   morning: { bpm: 84, root: 62, chords: [0, 5, 7, 5], seed: 101, lead: 'triangle' },
@@ -215,10 +215,6 @@ export class AudioEngine {
       this.melody.push(PENTA[idx]);
     }
     if (!this.timer) this.timer = setInterval(() => this.schedule(), 40);
-  }
-
-  stopMusic() {
-    this.song = null;
   }
 
   /**

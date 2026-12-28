@@ -1,4 +1,4 @@
-// Crate Shove's levels and rules, with nothing drawn (so a solver can check them: tests/arcade/cratesolver.mjs).
+// Crate Shove's levels and rules, with nothing drawn (so a solver can check them: tests/cratesolver.mjs).
 //
 // '#' wall, ' ' floor, '.' spot, '$' crate, '*' crate on a spot, '@' you, '+' you on a spot
 // '~' ice: a shoved crate slides on until something stops it or the ice ends (you walk on it as always)

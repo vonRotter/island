@@ -1,4 +1,4 @@
-// Fixes from the play-test pass over a simulated month (tests/playtest/LOG.md): each test is one thing a child ran
+// Fixes from the play-test pass over a simulated month: each test is one thing a child ran
 // into on the solo island, checked so it stays fixed.
 import { open, close, startIsland, island, sim, at, test, assert, done, press, dismiss, shot } from './helper.mjs';
 
@@ -264,7 +264,7 @@ await test('the Today board does not announce a surprise that is already over at
   assert(r.sur === 'balloon', JSON.stringify(r));
   assert(r.morning.some((k) => /balloon/.test(k)) && !r.evening.some((k) => /balloon/.test(k)), JSON.stringify(r));
   // (a big moment on a first visit after 18 now plays on that visit, the owner's decision: so the board announces it,
-  // see tests/playtest/decisions.test.mjs)
+  // see decisions.test.mjs)
   assert(r.dm === 1 && r.de === 1, JSON.stringify(r));
 });
 

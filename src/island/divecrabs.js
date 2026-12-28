@@ -209,7 +209,7 @@ export class DiveCrabs {
   }
 
   update(dt) {
-    const D = this.host.diver, fy = this.floorY, tm = this.host.time;
+    const tm = this.host.time;
     for (const w of this.walkers) {
       w.wait -= dt;
       if (w.wait <= 0) { w.wait = 2 + Math.random() * 3; w.tx = w.hx + (Math.random() - 0.5) * 6; }

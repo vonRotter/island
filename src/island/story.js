@@ -2,9 +2,9 @@ import * as THREE from 'three';
 import { t } from '../core/i18n.js';
 import { esc } from '../core/ui.js';
 import { say as speak } from '../core/voice.js';
-import { count, take, give, now, needList } from './save.js';
+import { count, take, now, needList } from './save.js';
 import { dayKey } from './calendar.js';
-import { NPCS, npcState, heartsOf } from './npcs.js';
+import { npcState, heartsOf } from './npcs.js';
 import { PLACES, heightAt } from './map.js';
 import { makeStairsDoor, makeCrumb, makeNightCrystal, makeSkyLantern } from './models4.js';
 

@@ -78,10 +78,6 @@ export class Ranch {
     return true;
   }
 
-  canBuy(kind) {
-    return this.barn && this.R.animals.filter((a) => a.kind === kind).length < LIMITS[kind];
-  }
-
   /** Once per real day each animal eats one hay (if there is any) and makes eggs or milk. */
   tick(at) {
     const today = dayKey(at), di = dayIndex(at);

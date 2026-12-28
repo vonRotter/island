@@ -37,7 +37,7 @@ addStrings({
     'map.lg.npc': 'Friends', 'map.lg.talk': 'Wants to talk', 'map.lg.sleep': 'Asleep at home', 'map.lg.today': 'Today', 'map.lg.target': 'The arrow points here',
     'map.today': 'Today', 'map.nothing': 'A quiet day. Walk around and say hello!',
     'map.home': 'Your home', 'map.store': "Rosa's store", 'map.cafe': 'Driftwood Café', 'map.cafeClosed': 'needs fixing',
-    'map.museum': 'Museum', 'map.barn': 'Barn and animals', 'map.greenhouse': 'Greenhouse', 'map.mailbox': 'Mailbox',
+    'map.museum': 'Museum', 'map.barn': 'Barn and animals', 'map.greenhouse': 'Greenhouse', 
     'map.ferry': 'Party Pier ferry', 'map.ferrySub': 'play together', 'map.boat': 'Boat to Shell Isle', 'map.boatHome': 'Boat home',
     'map.dive': 'Diving boat', 'map.stones': 'Skipping stones', 'map.kite': 'Kite stand', 'map.trail': 'Hop trail: {name}',
     'map.home.hazel': "Aunt Hazel's cottage", 'map.home.pip': "Pip's rocket", 'map.home.mumble': "Mumble's den", 'map.home.shelby': "Shelby's shell house",
@@ -48,7 +48,7 @@ addStrings({
     'map.a.animals': 'The animals are waiting for you', 'map.a.mail': 'Letters for you', 'map.a.meteor': 'Falling stars tonight! Catch them anywhere',
     'map.a.chests': 'A treasure chest you found has filled up again', 'map.a.palm': 'Coconuts to shake down', 'map.a.berries': 'Berries to pick',
     'map.a.pool': 'Something in the tide pool', 'map.a.digIsle': 'Treasure spot: dig with the Zip-Zap',
-    'map.set': 'The arrow shows the way to {name}', 'map.off': 'Arrow off', 'map.there': 'You are there: {name}!', 'map.viaBoat': 'by boat',
+    'map.set': 'The arrow shows the way to {name}', 'map.off': 'Arrow off', 'map.there': 'You are there: {name}!', 
   },
   no: {
     'isl.jn.map': 'Kart',
@@ -60,7 +60,7 @@ addStrings({
     'map.lg.npc': 'Venner', 'map.lg.talk': 'Vil snakke med deg', 'map.lg.sleep': 'Sover hjemme', 'map.lg.today': 'I dag', 'map.lg.target': 'Pila peker hit',
     'map.today': 'I dag', 'map.nothing': 'En rolig dag. Gå rundt og si hei!',
     'map.home': 'Hjemmet ditt', 'map.store': 'Butikken til Rosa', 'map.cafe': 'Drivvedkafeen', 'map.cafeClosed': 'må fikses',
-    'map.museum': 'Museet', 'map.barn': 'Låven og dyrene', 'map.greenhouse': 'Drivhuset', 'map.mailbox': 'Postkassa',
+    'map.museum': 'Museet', 'map.barn': 'Låven og dyrene', 'map.greenhouse': 'Drivhuset', 
     'map.ferry': 'Festbrygga-ferja', 'map.ferrySub': 'spill sammen', 'map.boat': 'Båten til Skjelløya', 'map.boatHome': 'Båten hjem',
     'map.dive': 'Dykkerbåten', 'map.stones': 'Kast smutt', 'map.kite': 'Dragestativet', 'map.trail': 'Hoppeløype: {name}',
     'map.home.hazel': 'Huset til tante Hazel', 'map.home.pip': 'Raketten til Pip', 'map.home.mumble': 'Hiet til Mumle', 'map.home.shelby': 'Skjellhuset til Shelby',
@@ -71,7 +71,7 @@ addStrings({
     'map.a.animals': 'Dyrene venter på deg', 'map.a.mail': 'Brev til deg', 'map.a.meteor': 'Stjerneskudd i kveld! Fang dem hvor som helst',
     'map.a.chests': 'En skattekiste du har funnet, er full igjen', 'map.a.palm': 'Kokosnøtter å riste ned', 'map.a.berries': 'Bær å plukke',
     'map.a.pool': 'Noe i fjærepytten', 'map.a.digIsle': 'Skattested: grav med Zipp-Zappen',
-    'map.set': 'Pila viser veien til {name}', 'map.off': 'Pila er av', 'map.there': 'Du er fremme: {name}!', 'map.viaBoat': 'med båt',
+    'map.set': 'Pila viser veien til {name}', 'map.off': 'Pila er av', 'map.there': 'Du er fremme: {name}!', 
   },
 });
 

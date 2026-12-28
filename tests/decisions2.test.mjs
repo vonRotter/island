@@ -1,4 +1,4 @@
-// The owner's decisions 7 to 9 after the second play-test pass (tests/playtest/LOG.md, "Owner decisions built").
+// The owner's decisions 7 to 9 after the second play-test pass.
 import { open, close, startIsland, island, sim, at, test, assert, done, press, shot, DAY } from './helper.mjs';
 
 const page = await open();

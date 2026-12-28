@@ -64,13 +64,12 @@ export const GENRES = [
   { id: 'arcade', icon: '🕹️', css: '#c2185b', pic: null }, // the classic arcade games in the Game Hall
   { id: 'stealth', icon: '🤫', css: '#5a5f9a', pic: null }, // the odd-adventure round: Sneaky mode on the solo island
 ];
-export const GENRE_IDS = GENRES.map((g) => g.id);
 
 /**
  * Every game -> { genre, skills, where, name? }. where: 'solo' (a place on the solo island), 'island' (an island
  * activity), 'hall' (a guest game, an attraction at the fairground: its launch, and the wins it tells the island about), 'arcade' (a classic game on a Game Hall
- * cabinet, scenes/arcade), 'school', 'coop' (the shared island).
- * name: an i18n key for things that are not a game in GAMES (main.js); else 'game.<key>'.
+ * cabinet, src/arcade), 'school', 'coop' (the shared island).
+ * name: an i18n key for things that are not a game in GAMES (core/shell.js); else 'game.<key>'.
  * after: what it builds on (suggestions: Coach and the map suggest a game once these are played, never forced).
  * place: the solo island place id or map marker key (suggestions show the way there).
  */
@@ -96,7 +95,7 @@ export const GAMES = {
   soulspire: { genre: 'rpg', skills: ['timing', 'reading', 'aiming'], where: 'hall', place: 'place:fair', after: ['cave'] }, // a souls-like wizard action RPG: dodge, aim, learn the foes' tells
   beanopocene: { genre: 'tactics', skills: ['planning', 'building', 'exploring'], where: 'hall', place: 'place:fair', after: ['starlite'] }, // a turn-based 4X strategy game: explore, grow cities, look after the planet
   tenning: { genre: 'racing', skills: ['steering', 'timing'], where: 'hall', place: 'place:fair', after: ['pong'] }, // an arcade racer round a tiny Norway, by a friend, on its own site (only the launch is seen)
-  // the Game Hall's classic arcade games (scenes/arcade): each teaches one basic skill
+  // the Game Hall's classic arcade games (src/arcade): each teaches one basic skill
   snake: { genre: 'arcade', skills: ['timing', 'planning'], where: 'arcade', place: 'place:hall' }, // Wiggle Worm: reacting, planning ahead
   blocks: { genre: 'puzzle', skills: ['puzzles', 'planning'], where: 'arcade', place: 'place:hall', after: ['snake'] }, // Block Drop: shapes and where they fit
   maze: { genre: 'puzzle', skills: ['exploring', 'memory'], where: 'arcade', place: 'place:hall' }, // Tunnel Trek: finding a way, reading a map
@@ -154,7 +153,6 @@ export const PATH = ['farm', 'platformer', 'snake', 'fishing', 'duckhunt', 'simo
   'starlite', 'foothold', 'starhop', 'soulspire', 'beanopocene', 'tenning'];
 
 export const gameName = (key) => t(GAMES[key]?.name || `game.${key}`);
-export const genreOf = (key) => GAMES[key]?.genre || null;
 
 /**
  * Coach's trials: { id, skill, level (2 silver, 3 gold), game (where to try it) }. Text: pp.tr.<id>. Each is
@@ -179,7 +177,7 @@ export const TRIALS = [
   { id: 'lh.crystals', skill: 'reading', level: 3, game: 'lighthouse' }, // Lighthouse Caves: two lamp crystals back
   { id: 'coop.one', skill: 'teamwork', level: 2, game: 'coop' }, // finish a game together on the shared island
   { id: 'coop.five', skill: 'teamwork', level: 3, game: 'coop' }, // finish 5 different games together
-  // the Game Hall's classic games (scenes/arcade: each game says which trials a finished game earned)
+  // the Game Hall's classic games (src/arcade: each game says which trials a finished game earned)
   { id: 'snake.twenty', skill: 'planning', level: 2, game: 'snake' }, // Wiggle Worm: 20 berries in one game
   { id: 'blocks.ten', skill: 'puzzles', level: 2, game: 'blocks' }, // Block Drop: 10 rows in one game
   { id: 'maze.clean', skill: 'exploring', level: 2, game: 'maze' }, // Tunnel Trek: a maze (level 3 or later) without a bump
@@ -239,8 +237,6 @@ export function savePassport(id, P = loadPassport(id)) {
   if (!id || !P) return;
   try { localStorage.setItem(KEY(id), JSON.stringify(P)); } catch { /* storage unavailable */ }
 }
-/** Forget cached passports (tests, or after storage changed outside). */
-export function resetPassportCache() { cache.clear(); }
 
 // ---------- levels ----------
 
@@ -527,7 +523,7 @@ let flushT = 0;
 export const IDLE_AFTER = 180; // seconds without a button press: not counted as playing
 
 /**
- * main.js calls this every frame with real seconds: time counts for the profiles playing (the solo profile, or
+ * core/shell.js calls this every frame with real seconds: time counts for the profiles playing (the solo profile, or
  * every profile joined on the shared island), by what is on screen (scene key; the solo island is 'island').
  * Written to storage every 20 seconds and on flushPlayTime().
  */
@@ -557,19 +553,6 @@ export function flushPlayTime(at = now()) {
     savePassport(id, P);
   }
   pending.clear();
-}
-
-/** The last n days (oldest first): [{ day, s, g }]. */
-export function lastDays(P, n = 14, at = now()) {
-  const out = [];
-  for (let i = n - 1; i >= 0; i--) {
-    const d = new Date(at);
-    d.setHours(12, 0, 0, 0);
-    d.setDate(d.getDate() - i);
-    const k = dayOf(d.getTime());
-    out.push({ day: k, date: d, s: P?.days?.[k]?.s || 0, g: P?.days?.[k]?.g || {} });
-  }
-  return out;
 }
 
 // ---------- suggestions ----------

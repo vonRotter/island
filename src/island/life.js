@@ -1,5 +1,5 @@
 import * as THREE from 'three';
-import { toon, basic } from '../core/palette.js';
+import { basic } from '../core/palette.js';
 import { Gull } from './gulls.js';
 import { Cat } from './oldfriends.js';
 import { mesh, box, sph, cone } from './models.js';

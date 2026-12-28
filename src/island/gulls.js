@@ -207,7 +207,3 @@ export class Gull {
   get visible() { return this.g.visible; }
 }
 
-/** Gull positions over time, for the test page: { y, wingX } of each. */
-export function gullDebug(gulls) {
-  return gulls.map((g) => ({ state: g.state, y: +g.pos.y.toFixed(2), wing: +g.g.userData.wings[0].sh.rotation.x.toFixed(3), fold: +g.fold.toFixed(2) }));
-}

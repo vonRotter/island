@@ -28,7 +28,7 @@ import './strings.js';
 //
 // Controls (input.js 'arcade' layout): stick, D-pad, WASD or the arrow keys; [A] (A / Space) the main button,
 // [B] (X / E) the second one; [C] (B / Q) is back: the pause menu while playing (or leave a puzzle), back to the
-// hall on a card. Start / Esc is the pause menu (main.js). The mouse plays where it is natural.
+// hall on a card. Start / Esc is the pause menu (core/shell.js). The mouse plays where it is natural.
 
 const TILT = 0.42; // the camera looks down at the board this far from straight down (radians)
 const READY = 0.9;
@@ -398,7 +398,7 @@ export class ArcadeRunner {
 
   update(dt) {
     this.t += dt;
-    // strong outlines on what spawned since (split rocks, new bricks: main.js does this only for the scene on screen)
+    // strong outlines on what spawned since (split rocks, new bricks: core/shell.js does this only for the scene on screen)
     if (this.game.contrastOn && (this.outT = (this.outT || 0) + dt) > 0.5) { this.outT = 0; refreshOutlines(this.scene, true); }
     this.puffs.update(dt);
     this.confetti.update(dt);

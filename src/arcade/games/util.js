@@ -78,5 +78,3 @@ export class Dots {
   hide() { for (const o of this.list) o.visible = false; }
 }
 
-/** Ease toward a value. */
-export const ease = (a, b, k) => a + (b - a) * Math.min(1, k);

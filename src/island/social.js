@@ -79,7 +79,7 @@ addStrings({
     'vd.election.grumbleton.mid.1': 'Close race! I have been practising my ding-ding.',
     'el.h.vote': '[B] vote at the ballot box', 'el.h.voted': 'You voted. The votes are counted on the big day.', 'el.ask': 'What should the square get?',
     'el.clock': 'A flower clock (Aunt Hazel)', 'el.bell': 'A ship\'s bell (Grumbleton)', 'el.no': 'Not yet',
-    'el.t.voted': 'Your vote is in the box! Your friends on the island may vote like you.', 'el.board': 'Flower clock {clock} · Ship\'s bell {bell}',
+    'el.t.voted': 'Your vote is in the box! Your friends on the island may vote like you.', 
     'vd.election.end.1': 'The votes are counted! It was so close...',
     'vd.election.end.clock': 'The flower clock wins! Tick-tock and petals. Thank you all!',
     'vd.election.end.bell': 'The ship\'s bell wins! Ding ding! Well done, everyone, well done.',
@@ -98,7 +98,7 @@ addStrings({
     'cl.clue.snowball.1': 'it is very cold.', 'cl.clue.snowball.2': 'it is round, and you make it with your hands.', 'cl.clue.snowball.3': 'you throw it in winter!',
     'cl.clue.jellyfish.1': 'it lives in the sea.', 'cl.clue.jellyfish.2': 'it wobbles.', 'cl.clue.jellyfish.3': 'it is a fish that is not a fish, and wobbly like jelly!',
     'cl.h.guard': '[B] look at the note behind the guard', 'cl.h.door': '[B] knock on the club door', 'cl.h.member': 'The secret club. You are a member!',
-    'cl.guard.wake': 'Hmm? Wha? Who is there? No peeking! Come back on club day.', 'cl.guard.zzz': 'Zzz... (he is fast asleep)',
+    'cl.guard.wake': 'Hmm? Wha? Who is there? No peeking! Come back on club day.', 
     'cl.note': 'The note says: "The password is {word}." Shhh!', 'cl.guard.ask': 'Halt! What is the password?', 'cl.guard.wrong': 'Nope! Think about the clues...',
     'cl.guard.right': 'Correct! Welcome to the club!', 'cl.guard.closed': 'The club meets on club day. Shhh.',
     'cl.word.pancake': 'Pancake', 'cl.word.snowball': 'Snowball', 'cl.word.jellyfish': 'Jellyfish', 'cl.word.teapot': 'Teapot', 'cl.word.banana': 'Banana',
@@ -116,7 +116,6 @@ addStrings({
     'vd.party.rosa.mid.1': 'How is it going? Remember: keep the things away from Hoot!',
     'pt.give.hazel': 'For the party? Here, my old bunting. Shhh!', 'pt.give.pip': 'Balloons! I blew them up myself. Hide them!', 'pt.give.grumbleton': 'A cake, har! My famous seaweed sponge. Do not let the owl smell it.',
     'pt.noticed': 'Hoot: "Ooh, what is that you are carrying?" ...You hide it behind your back.', 'pt.deliver': 'Perfect! Now we wait for the big day. Shhh!',
-    'pt.item.bunting': 'bunting', 'pt.item.balloons': 'balloons', 'pt.item.cake': 'a cake',
     'vd.party.end.1': 'SURPRISE! Happy hatch-day, Hoot!',
     'vd.party.end.surprised': 'Hoo! A party? For me? I had no idea! Thank you, thank you!', 'vd.party.end.almost': 'Hoo-hoo! I thought I saw balloons... but I never guessed this!',
     'vd.party.end.guessed': 'Hoo, I may have guessed. But it is even better than I hoped!', 'vd.party.end.small': 'A little party! How lovely. Thank you, Rosa.',
@@ -171,7 +170,7 @@ addStrings({
     'vd.election.grumbleton.mid.1': 'Jevnt løp! Jeg har øvd på ding-dingen min.',
     'el.h.vote': '[B] stem ved valgurna', 'el.h.voted': 'Du har stemt. Stemmene telles på den store dagen.', 'el.ask': 'Hva skal torget få?',
     'el.clock': 'En blomsterklokke (tante Hassel)', 'el.bell': 'En skipsklokke (Grumbleton)', 'el.no': 'Ikke ennå',
-    'el.t.voted': 'Stemmen din ligger i urna! Vennene dine på øya stemmer kanskje som deg.', 'el.board': 'Blomsterklokke {clock} · Skipsklokke {bell}',
+    'el.t.voted': 'Stemmen din ligger i urna! Vennene dine på øya stemmer kanskje som deg.', 
     'vd.election.end.1': 'Stemmene er talt! Det var så jevnt...',
     'vd.election.end.clock': 'Blomsterklokka vinner! Tikk-takk og kronblader. Takk alle sammen!',
     'vd.election.end.bell': 'Skipsklokka vinner! Ding ding! Godt gjort, alle sammen, godt gjort.',
@@ -189,7 +188,7 @@ addStrings({
     'cl.clue.snowball.1': 'det er veldig kaldt.', 'cl.clue.snowball.2': 'det er rundt, og du lager det med hendene.', 'cl.clue.snowball.3': 'du kaster det om vinteren!',
     'cl.clue.jellyfish.1': 'den bor i havet.', 'cl.clue.jellyfish.2': 'den dirrer.', 'cl.clue.jellyfish.3': 'den heter fisk, men er ikke en fisk, og den er geleaktig!',
     'cl.h.guard': '[B] se på lappen bak vakten', 'cl.h.door': '[B] bank på klubbdøra', 'cl.h.member': 'Den hemmelige klubben. Du er medlem!',
-    'cl.guard.wake': 'Hm? Hva? Hvem der? Ingen titting! Kom tilbake på klubbdagen.', 'cl.guard.zzz': 'Zzz... (han sover tungt)',
+    'cl.guard.wake': 'Hm? Hva? Hvem der? Ingen titting! Kom tilbake på klubbdagen.', 
     'cl.note': 'Lappen sier: «Passordet er {word}.» Hysj!', 'cl.guard.ask': 'Stopp! Hva er passordet?', 'cl.guard.wrong': 'Nei! Tenk på hintene...',
     'cl.guard.right': 'Riktig! Velkommen i klubben!', 'cl.guard.closed': 'Klubben møtes på klubbdagen. Hysj.',
     'cl.word.pancake': 'Pannekake', 'cl.word.snowball': 'Snøball', 'cl.word.jellyfish': 'Manet', 'cl.word.teapot': 'Tekanne', 'cl.word.banana': 'Banan',
@@ -206,7 +205,6 @@ addStrings({
     'vd.party.rosa.mid.1': 'Hvordan går det? Husk: hold tingene unna Hu!',
     'pt.give.hazel': 'Til selskapet? Her, det gamle flaggbandet mitt. Hysj!', 'pt.give.pip': 'Ballonger! Jeg blåste dem opp selv. Gjem dem!', 'pt.give.grumbleton': 'En kake, har! Min berømte tangsukkerbrød. Ikke la ugla lukte den.',
     'pt.noticed': 'Hu: «Å, hva er det du bærer på?» ...Du gjemmer det bak ryggen.', 'pt.deliver': 'Perfekt! Nå venter vi på den store dagen. Hysj!',
-    'pt.item.bunting': 'flaggband', 'pt.item.balloons': 'ballonger', 'pt.item.cake': 'en kake',
     'vd.party.end.1': 'OVERRASKELSE! Gratulerer med klekkedagen, Hu!',
     'vd.party.end.surprised': 'Hu! Et selskap? For meg? Jeg ante ingenting! Takk, takk!', 'vd.party.end.almost': 'Hu-hu! Jeg syntes jeg så ballonger... men dette gjettet jeg aldri!',
     'vd.party.end.guessed': 'Hu, kanskje jeg gjettet det. Men det er enda bedre enn jeg håpet!', 'vd.party.end.small': 'Et lite selskap! Så hyggelig. Takk, Rosa.',
@@ -434,7 +432,6 @@ export const SOCIAL = {
     reward(D, seen, V) { if (seen && (D.tellers || []).length >= 2) V.host.grant({ coins: 25, items: [['rubberDuck', 1]] }); },
   },
 };
-export const SOCIAL_IDS = Object.keys(SOCIAL);
 
 /** Tasks for the drama going on (village.js asks). */
 export function socialTasks(D) {

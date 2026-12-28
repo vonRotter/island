@@ -2,7 +2,7 @@ import { MiniGame } from '../core/minigame.js';
 import { ArcadeRunner } from './runner.js';
 import { arcadeDef } from './defs.js';
 
-// A Game Hall cabinet's game as a scene of its own (main.js GAMES: snake, blocks, maze, crates, simon, lights,
+// A Game Hall cabinet's game as a scene of its own (core/shell.js GAMES: snake, blocks, maze, crates, simon, lights,
 // bonk, pong, rocks). The runner (runner.js) does the work; back from it goes to the island by that cabinet.
 export class ArcadeScene extends MiniGame {
   constructor(game, opts = {}) {

@@ -166,7 +166,7 @@ export class CrabCare {
     const day = dayKey(at);
     if (day === this.day) return;
     this.day = day;
-    for (const it of this.items) this.dispose(it);
+    for (const it of this.items) this.remove(it);
     this.items = [];
     const done = doneToday(this.S, at);
     const pt = ([x, z]) => ({ x, z });
@@ -235,7 +235,8 @@ export class CrabCare {
     else o.bubble.position.set(o.x + 0.35, this.groundY(o.x, o.z) + 1.85 + Math.sin(tm * 3 + o.x) * 0.1, o.z);
   }
 
-  dispose(o) {
+  /** Take one of today's crabs off the beach. */
+  remove(o) {
     for (const g of [o.g, o.glint, o.spot, o.bubble, ...(o.babies || []).map((b) => b.g), ...(o.parents || [])]) g?.removeFromParent();
   }
 
@@ -807,6 +808,4 @@ export class CrabCare {
       follower: C.follower ? this.friendName(C.follower) : null, friends: C.friends.map((f) => this.friendName(f)), released: C.released,
     };
   }
-
-  dispose() {}
 }

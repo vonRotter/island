@@ -133,7 +133,7 @@ export class Tournament {
   }
 
   finish() {
-    const host = this.host, r = this.run, S = this.S;
+    const host = this.host, r = this.run;
     r.done = true;
     const g = host.npc('grumbleton');
     g.busy = false;

@@ -75,11 +75,6 @@ export function playerWants(game, p, id) {
   return wantsTutorial(game, [p], id);
 }
 
-/** First-time tips (short toasts and signs, not a whole tutorial): on unless everyone turned tutorials off. */
-export function tipsOn(game, players = game?.roster?.players) {
-  return idsFor(game, players).some((sid) => profileSettings(sid).tutorials !== false);
-}
-
 /** Tutorial `id` was done (or skipped) by these players: it is not shown to them again. */
 export function markTutorial(game, players, id, skipped = false) {
   for (const sid of idsFor(game, players)) {
@@ -295,7 +290,7 @@ export class StepTeacher {
 // ---------- the first card ----------
 
 /**
- * "Show me how" or "I know how to play", the first time a tutorial would start. A main.js modal (the game waits
+ * "Show me how" or "I know how to play", the first time a tutorial would start. A modal (the game waits
  * behind it, game.askTutorial()). Read aloud. Every player who still needs this tutorial votes with their own
  * device (stick up/down, [OK]; a gamepad's B never picks; a click votes for the first player still to vote; [OK]
  * again takes a vote back); a mark with their colour and symbol shows each choice. The card closes once everyone

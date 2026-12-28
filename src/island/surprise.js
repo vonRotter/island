@@ -170,7 +170,6 @@ export class Surprises {
 
   interactions(P, out, nm) {
     const near = (x, z, r) => Math.hypot(P.x - x, P.z - z) < r;
-    const D = this.day();
     if (this.merchant.visible && near(MERCHANT.x, MERCHANT.z + 0.4, 2.0)) { out.b = { text: nm('sur.h.merchant'), fn: () => this.talkMerchant() }; return true; }
     if (this.skye.visible && near(SKYE.x, SKYE.z, 2.0)) { out.b = { text: nm('sur.h.skye'), fn: () => this.talkSkye() }; return true; }
     if (this.goggles.visible && near(this.gogglesAt.x, this.gogglesAt.z, 1.3) && Math.abs(P.fy - this.gogglesY()) < 0.9) { out.b = { text: nm('sur.h.goggles'), fn: () => this.pickGoggles() }; return true; }

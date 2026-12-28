@@ -2,7 +2,7 @@ import * as THREE from 'three';
 import { t, addStrings } from '../core/i18n.js';
 import { Character } from '../core/character.js';
 import { now } from './save.js';
-import { dayIndex, dayKey, freeDay, weekIndex, festivalOn } from './calendar.js';
+import { dayIndex, dayKey, freeDay, festivalOn } from './calendar.js';
 import { heightAt } from './map.js';
 import { puzzleDue } from './puzzles.js';
 import { Modes } from './modes.js';
@@ -55,7 +55,6 @@ export const ARRIVALS = [
   { id: 'voice', from: 'tinka', icon: '🗼', need: (S, got) => got.bounce !== undefined }, // the talking lighthouse
   { id: 'bounce2', from: 'tinka', icon: '🔮', need: (S, got) => got.voice !== undefined }, // the ball: one more bounce again
 ];
-export const ARRIVAL_IDS = ARRIVALS.map((a) => a.id);
 
 // guests of this round (not villagers: no hearts or gifts) and their voices (core/voices.js SPEAKERS)
 export const ODD_SPEAKERS = new Set(['tinka', 'wendeline', 'shroom', 'elephant', 'moss', 'lighthouse', 'vendor', 'bimsa', 'tuko', 'wenna', 'guard']);
@@ -224,7 +223,7 @@ export class Odd {
     this.folk = this.add(new Folk(host, this)); // part 4: the Ollo folk, their words and Pebble Day (the social happenings: social.js, village.js)
   }
 
-  /** The round's own island modes (each runs on its own: Start pauses them, main.js freezePause). */
+  /** The round's own island modes (each runs on its own: Start pauses them, core/shell.js freezePause). */
   updateMode(mode, inp, panel, dt) {
     if (mode === 'spell') this.wizard.updateRune(panel, dt);
     else if (mode === 'teleport') this.inventor.updateTele(dt);

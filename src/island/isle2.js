@@ -180,7 +180,7 @@ export class Isle2 {
   }
 
   startSail(dir) {
-    const host = this.host, P = host.player;
+    const host = this.host;
     const g = host.npc('grumbleton');
     host.mode = 'sail';
     host.hud.setPrompt('');

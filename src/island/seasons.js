@@ -3,9 +3,9 @@ import { t, getLang } from '../core/i18n.js';
 import { esc } from '../core/ui.js';
 import { now, hourOf, count, give, take } from './save.js';
 import { rareEventOn } from './calendar.js';
-import { dayKey, dayRand, birthdayOf, festivalOn, rainyOn, monthDays, seasonOf, weekIndex, SEASONS, SEASON_ICON, SEASON_FEST } from './calendar.js';
+import { dayKey, dayRand, birthdayOf, festivalOn, rainyOn, monthDays, seasonOf, SEASONS, SEASON_ICON, SEASON_FEST } from './calendar.js';
 import { wetEnd } from './farm.js';
-import { CROP_IDS, CROPS, inSeason, isHardy } from './items.js';
+import { CROP_IDS, inSeason, isHardy } from './items.js';
 import { NPCS, npcState, heartsOf } from './npcs.js';
 import { PLACES, PIER, PLAZA, heightAt } from './map.js';
 import { mesh, cone, makeBunting } from './models.js';
@@ -41,8 +41,6 @@ export class Seasons {
     this.rain.frustumCulled = false;
     this.rain.visible = false;
     host.scene.add(this.rain);
-    // festival decorations (shown on their days)
-    const map = host.map;
     this.derbyDeco = new THREE.Group();
     this.derbyDeco.add(makeBunting({ x: PIER.x - 1.5, y: 2.6, z: PIER.z0 }, { x: PIER.x - 1.5, y: 2.6, z: PIER.z0 + 14 }), makeBunting({ x: PIER.x + 1.5, y: 2.6, z: PIER.z0 }, { x: PIER.x + 1.5, y: 2.6, z: PIER.z0 + 14 }));
     for (const z of [PIER.z0, PIER.z0 + 14]) for (const x of [PIER.x - 1.5, PIER.x + 1.5]) this.derbyDeco.add(mesh(cone(0.05, 2.6, 4), 0xffffff, x, 1.3, z, false));

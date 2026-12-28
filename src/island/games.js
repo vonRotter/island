@@ -1,10 +1,10 @@
 import * as THREE from 'three';
 import { timingScale, struggle, overcame } from '../core/assist.js';
 import { report as passportReport } from '../core/passport.js';
-import { t, tFor } from '../core/i18n.js';
+import { t } from '../core/i18n.js';
 import { esc } from '../core/ui.js';
 import { say as speak } from '../core/voice.js';
-import { now, hourOf, give } from './save.js';
+import { hourOf, give } from './save.js';
 import { dayKey, dayRand } from './calendar.js';
 import { heightAt, SEA_Y, bake } from './map.js';
 import { mesh, sph } from './models.js';

@@ -816,10 +816,6 @@ export class DiveSea {
 
   // ---------- plants ----------
 
-  kelpMaterial() {
-    return this.propMaterial();
-  }
-
   /** A kelp plant (a stem with leaves and little floats) into a Parts builder; returns its height. */
   addKelpPlant(P, x, y, h, r, z = null) {
     const zz = z ?? -3 - r() * 8;

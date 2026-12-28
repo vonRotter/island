@@ -27,7 +27,7 @@ import { thumb } from './thumbs.js';
 import { Fishing } from './fishing.js';
 import { Cafe } from './cafe.js';
 import { DiveScene } from './dive.js';
-import { IslandMap, heightAt, slopeAt, riverDist, SEA_Y, DIVE_BOAT, CAFE, HOME, FIELD, BIN, MAILBOX, STORE, HALL, BRIDGE, ROCKFALL, BRANCHES, FINDS, PLACES, SPREAD, FERRY } from './map.js';
+import { IslandMap, heightAt, slopeAt, riverDist, SEA_Y, DIVE_BOAT, HOME, BIN, MAILBOX, STORE, HALL, BRIDGE, ROCKFALL, BRANCHES, FINDS, SPREAD, FERRY } from './map.js';
 import { POND } from './hopdata.js';
 import './strings12.js';
 import { Farm, tileAt, tileCenter, stageOf, minutesLeft, FIELDS, cropNight } from './farm.js';
@@ -54,7 +54,7 @@ import { Tournament } from './contest.js';
 import { Story } from './story.js';
 import { Asks, askList } from './asks.js';
 import { LightTop } from './lighttop.js';
-import { mesh, box, sph, makeDeco, makeBranch, makeSign } from './models.js';
+import { mesh, box, sph, makeDeco, makeBranch } from './models.js';
 import { Hops } from './hops.js';
 import { HallArcade } from './arcade.js';
 import { Puzzles } from './puzzles.js';
@@ -219,7 +219,7 @@ export class SoloIslandScene extends BaseScene {
     super(game);
     this.toasts = new ToastQueue(game.ui); // one or two pop-ups at a time, paused under panels
     this.key = null;
-    this.ownMenu = true; // main.js: out walking, Esc and Start open our own menu, not the game's pause
+    this.ownMenu = true; // core/shell.js: out walking, Esc and Start open our own menu, not the game's pause
     // Tab opens the bag here: keep the browser from moving the focus
     this.onTabKey = (e) => { if (e.code === 'Tab') e.preventDefault(); };
     window.addEventListener('keydown', this.onTabKey);
@@ -316,7 +316,7 @@ export class SoloIslandScene extends BaseScene {
     this.story = new Story(this); // milestone B4: the lighthouse story and the lighthouse top
     this.lightTop = new LightTop(this);
     this.atlas = new IslandAtlas(this); // the map (the journal's first tab, M / View) and the arrow that shows the way
-    this.mapKey = true; // main.js: M opens the map here instead of switching the sound (the menu has Sound)
+    this.mapKey = true; // core/shell.js: M opens the map here instead of switching the sound (the menu has Sound)
     this.checkRewards();
 
     // the player
@@ -972,7 +972,7 @@ export class SoloIslandScene extends BaseScene {
   }
 
   /**
-   * Start (Esc) pauses the whole game (main.js) during anything that runs on its own: an activity or a mini-game,
+   * Start (Esc) pauses the whole game (core/shell.js) during anything that runs on its own: an activity or a mini-game,
    * a puzzle lock, a panel, a hop trail's run. Out walking (no run) both open the island's own menu instead, and
    * close it again. In a panel you opened yourself (the bag, a shop, the journal...) Esc is one step back: it closes
    * the panel, as people expect of Esc; Start still pauses there.
@@ -1468,7 +1468,6 @@ export class SoloIslandScene extends BaseScene {
 
   /** What [B] does on one field tile with what you hold (the Zip-Zap picks the action by the tile). */
   fieldAction(tile, held, nm) {
-    const S = this.save;
     const tl0 = this.farm.tile(tile.c, tile.r, tile.f);
     const tl = tl0 && !tl0.grass ? tl0 : null; // grass under a sprinkler counts as untilled
     const weed = this.farm.hasWeed(tile.c, tile.r, tile.f);
@@ -1548,7 +1547,7 @@ export class SoloIslandScene extends BaseScene {
   }
 
   /**
-   * Game speed ("Help me play", main.js) slows the island's activities, not walking about or its menus:
+   * Game speed ("Help me play", core/shell.js) slows the island's activities, not walking about or its menus:
    * a hop trail run, fishing, the mini-games, sledding.
    */
   get speedable() {
@@ -2191,7 +2190,7 @@ export class SoloIslandScene extends BaseScene {
     this.modeEl = null;
     this.game.audio.play('join');
     this.flush();
-    if (k === 'room') { this.launching = true; this.game.goHome(); return; } // home to the living room (scenes/room)
+    if (k === 'room') { this.launching = true; this.game.goHome(); return; } // home to the living room (in Couch)
     if (k === 'island') { this.launching = true; this.game.goTogether(); return; } // play together (as the ferry)
     if (k === 'solo') { this.launching = true; this.game.changePlayer(); } // (Couch asks who plays)
   }
@@ -2688,7 +2687,6 @@ export class SoloIslandScene extends BaseScene {
     this.fishing?.dispose();
     this.story?.dispose();
     this.lightTop?.dispose();
-    this.crabs?.dispose();
     this.hops?.dispose();
     this.surprise?.dispose();
     this.village?.dispose();

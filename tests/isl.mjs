@@ -1,4 +1,4 @@
-// Helpers for the solo island core tests (tests/island), built on the island helper (tests/lively/helper.mjs).
+// Helpers for the solo island core tests built on the island helper (helper.mjs).
 import { sim, island, press } from './helper.mjs';
 
 /** Hold a key for s seconds of game time. */
