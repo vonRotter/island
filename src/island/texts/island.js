@@ -69,7 +69,7 @@ addStrings({
     'isl.tut.7': 'Visit Rosa\'s store in the village to buy more seeds',
 
     // ---------- items ----------
-    'isl.i.hoe': 'hoe', 'isl.i.can': 'watering can', 'isl.i.scythe': 'scythe', 'isl.i.pickaxe': 'pickaxe', 'isl.i.wood': 'wood', 'isl.i.bouquet': 'flower bouquet',
+    'isl.i.wood': 'wood', 'isl.i.bouquet': 'flower bouquet',
     'isl.i.feather': 'the tickle feather', 'isl.i.starmap': 'the star map', 'isl.i.lens': 'the lamp lens',
     'isl.i.radish': 'radish', 'isl.i.carrot': 'carrot', 'isl.i.lettuce': 'lettuce', 'isl.i.strawberry': 'strawberry', 'isl.i.tomato': 'tomato',
     'isl.i.corn': 'corn', 'isl.i.pumpkin': 'pumpkin', 'isl.i.starfruit': 'star fruit',
@@ -327,7 +327,7 @@ addStrings({
     'isl.tut.6': 'Vis tante Hassel reddiken, eller send avlinger i kassa ved huset',
     'isl.tut.7': 'Besøk butikken til Rosa i landsbyen og kjøp flere frø',
 
-    'isl.i.hoe': 'hakke', 'isl.i.can': 'vannkanne', 'isl.i.scythe': 'ljå', 'isl.i.pickaxe': 'steinhakke', 'isl.i.wood': 'ved', 'isl.i.bouquet': 'blomsterbukett',
+    'isl.i.wood': 'ved', 'isl.i.bouquet': 'blomsterbukett',
     'isl.i.feather': 'kilefjæra', 'isl.i.starmap': 'stjernekartet', 'isl.i.lens': 'lampelinsen',
     'isl.i.radish': 'reddik', 'isl.i.carrot': 'gulrot', 'isl.i.lettuce': 'salat', 'isl.i.strawberry': 'jordbær', 'isl.i.tomato': 'tomat',
     'isl.i.corn': 'mais', 'isl.i.pumpkin': 'gresskar', 'isl.i.starfruit': 'stjernefrukt',

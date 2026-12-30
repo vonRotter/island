@@ -2,7 +2,6 @@ import * as THREE from 'three';
 import { t, addStrings } from '../core/i18n.js';
 import { aimLevel, aimAt, homeToward } from '../core/assist.js';
 import { StepTeacher } from '../core/tutorial.js';
-import { report } from '../core/passport.js';
 import { basic } from '../core/palette.js';
 import { markA11y } from '../core/outline.js';
 import { dayKey } from './calendar.js';
@@ -345,7 +344,6 @@ export class MagicBall {
     this.host.game.audio.play('bump');
     this.host.game.ui.toast(t('mb.t.knock'), 2200);
     fn();
-    report(this.host, 'island', { key: 'magicball', what: 'knock' });
   }
 
   fruit(o) {
@@ -356,7 +354,6 @@ export class MagicBall {
     host.puffs?.burst(new THREE.Vector3(o.x, heightAt(o.x, o.z) + 2.2, o.z), 0x7ac943, { count: 10, speed: 2, size: 0.2, life: 0.6, gravity: -8 });
     host.giveItems([['apple', 1]], true);
     host.game.ui.toast(t('mb.t.apple'), 1800);
-    report(host, 'island', { key: 'magicball', what: 'fruit' });
     host.markDirty();
   }
 
@@ -371,7 +368,6 @@ export class MagicBall {
       for (const x of this.bells) x.at = -99;
       host.game.ui.toast(t('mb.t.bells'), 2600);
       host.confetti?.burst(new THREE.Vector3(-9, heightAt(-9, -29.6) + 2.4, -29.6), 0, { count: 40, speed: 5, up: 4, life: 1.3, gravity: -6, colors: [0xffd23f, 0xffffff, 0x9b5de5] });
-      report(host, 'island', { key: 'magicball', what: 'bells' });
       if (!this.B.bells) { this.B.bells = true; host.grant({ coins: 40, deco: 'tinyBells' }); }
       host.markDirty();
     } else host.game.ui.toast(t('mb.t.bell', { n: humming }), 1200);
@@ -380,8 +376,6 @@ export class MagicBall {
   /** All three bells with one throw: Coach's trial. */
   oneThrowBells() {
     this.host.game.ui.toast(t('mb.t.bellsOne'), 2600);
-    report(this.host, 'island', { key: 'magicball', what: 'bells1' });
-    report(this.host, 'trial', { id: 'ball.bells' });
   }
 
   switchHit(h) {
@@ -390,7 +384,6 @@ export class MagicBall {
     this.B.door = true;
     host.game.audio.play('fanfare');
     host.game.ui.toast(t('mb.t.switch'), 2400);
-    report(host, 'island', { key: 'magicball', what: 'door' });
     host.markDirty();
   }
 

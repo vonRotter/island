@@ -1,5 +1,4 @@
 import { t } from '../core/i18n.js';
-import { togetherLog } from '../core/couch.js';
 import { ARCADE } from '../arcade/defs.js';
 import { dayIndex, dayRand } from './calendar.js';
 import { npcState, heartsOf } from './npcs.js';
@@ -10,7 +9,7 @@ import { DEBATES } from './texts/smalltalk.js';
 // Your part in the conversations. The villagers have lives of their own (village.js); here they want to know about yours:
 // - They ask about you: ten questions in all, each once, at most one every other day. What you answer is remembered, and
 //   the one who asked comes back to it days later (Grumbleton calls you by your pirate name).
-// - You tell them news: true things you did lately (won or built something together on the shared island, a letter from
+// - You tell them news: true things you did lately (a letter from
 //   another child, a new fish, a high score, a big harvest, a new trophy). You choose whom to tell: each cares about
 //   their own things. News travels: the day after, somebody else has heard it, and what Grumbleton passes on has grown.
 // - They disagree, and want your word: some of the conversations you walk up to stop and wait for you (join, [B]).
@@ -47,16 +46,10 @@ export class SmallTalk {
   /** Somebody saw it and said so themselves (village.js reactLine): no news any more. */
   drop(k) { this.T.news = this.T.news.filter((n) => n.k !== k); }
 
-  /** Home again: what happened on the shared island and in the Game Hall lately. */
+  /** Home again: what happened in the Game Hall lately. */
   arrive() {
     const T = this.T, me = this.host.profile, at = now(), seen = (key) => { if (T.seen.includes(key)) return true; T.seen = [...T.seen, key].slice(-30); return false; };
     if (!me || !this.S.intro) return;
-    for (const l of togetherLog().slice(-8)) {
-      if (!l.who?.includes(me.name) || at - new Date(`${l.d}T12:00`).getTime() > 4 * 864e5 || seen(`${l.d}|${l.k}|${l.what}`)) continue;
-      const who = l.who.filter((n) => n !== me.name).join(', ');
-      if (l.k === 'win' && who) this.add('win', { what: `@game.${l.what}`, who });
-      if (l.k === 'built') this.add('built', { what: `@sm.b.${l.what}` });
-    }
     const A = this.host.game.roster.progress.arcade;
     for (const g of ARCADE) if (A?.best?.[g.key] > 1 && Date.now() - (A.at?.[g.key] || 0) < 2 * 864e5 && !seen(`rec|${g.key}|${A.best[g.key]}`)) this.add('record', { game: `@game.${g.key}`, n: A.best[g.key] });
   }

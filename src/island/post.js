@@ -3,7 +3,7 @@ import { esc } from '../core/ui.js';
 import { say } from '../core/voice.js';
 import { PLAYER_COLORS } from '../core/palette.js';
 import { getProfile, saveKey } from '../core/profiles.js';
-import { nameList } from '../core/coop.js';
+import { nameList } from '../core/names.js';
 import { postOf, othersThan, sendPost, deliverPost, keepPost } from '../core/post.js';
 import { ARCADE, arcadeDef } from '../arcade/defs.js';
 import { bestOf } from '../arcade/scores.js';

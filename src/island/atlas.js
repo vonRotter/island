@@ -3,7 +3,7 @@ import { t, tFor, addStrings } from '../core/i18n.js';
 import { esc } from '../core/ui.js';
 import { say as speak } from '../core/voice.js';
 import { dayKey, weekIndex } from './calendar.js';
-import { heightAt, groundColor, inUpperWater, SEA_Y, HOME, STORE, CAFE, MUSEUM, HALL, FAIRGROUND, MAILBOX, PIER, PLAZA, FERRY, DIVE_BOAT, CRAB_COVE, FIELD, GREEN, GREENHOUSE, HOME_DOORS, HAZEL_HOME, DEN, BRIDGE } from './map.js';
+import { heightAt, groundColor, inUpperWater, SEA_Y, HOME, STORE, CAFE, MUSEUM, HALL, MAILBOX, PIER, PLAZA, DIVE_BOAT, CRAB_COVE, FIELD, GREEN, GREENHOUSE, HOME_DOORS, HAZEL_HOME, DEN, BRIDGE } from './map.js';
 import { ISLE2, ISLE2_DOCK, HUT, POOLS, PALMS, BERRIES, DIGS, COVE, isle2Height } from './isle2geo.js';
 import { TRAILS } from './hopdata.js';
 import { PILE, KITE, LEAF_PILES } from './games.js';
@@ -15,8 +15,7 @@ import { stageOf, tileCenter, parseKey } from './farm.js';
 
 // The island map (the owner's map decisions): the journal's first tab, also on its own button (M on a
 // keyboard, View / Create / − on a gamepad). It shows you (where you are and which way you face), every place
-// (games, with a sparkle on the ones you have not tried yet; shops, homes, the museum, the school house, the
-// ferry), where each villager is right now ("!" for those who want to talk or have a quest, asleep villagers at
+// (landmarks; shops, homes, the museum, the Game Hall with a sparkle while there are cabinets you have not tried), where each villager is right now ("!" for those who want to talk or have a quest, asleep villagers at
 // their home) and today's activities (festivals, the day's surprise, crabs that need a hand, ripe crops,
 // animals to tend, the island's mini-games, letters). On Shell Isle it is Shell Isle's own map.
 // Secrets are never on it: the hidden areas, their chests (a refilled chest is only a line in the "Today" list,
@@ -33,12 +32,12 @@ addStrings({
     'map.hintKb': 'Stick or mouse: move · [OK] or click: show the way · [MAP] or [BACK]: close',
     'map.idle': 'Move the circle onto a picture', 'map.main': 'Your island', 'map.isle': 'Shell Isle',
     'map.pick': '[OK]: show the way there', 'map.unpick': '[OK]: arrow off', 'map.isTarget': 'The arrow points here',
-    'map.lg.you': 'You', 'map.lg.game': 'Games', 'map.lg.new': 'Not tried yet', 'map.lg.suggest': 'Coach suggests', 'map.lg.place': 'Shops and homes',
+    'map.lg.you': 'You', 'map.lg.game': 'Games', 'map.lg.new': 'Not tried yet', 'map.lg.place': 'Shops and homes',
     'map.lg.npc': 'Friends', 'map.lg.talk': 'Wants to talk', 'map.lg.sleep': 'Asleep at home', 'map.lg.today': 'Today', 'map.lg.target': 'The arrow points here',
     'map.today': 'Today', 'map.nothing': 'A quiet day. Walk around and say hello!',
     'map.home': 'Your home', 'map.store': "Rosa's store", 'map.cafe': 'Driftwood Café', 'map.cafeClosed': 'needs fixing',
     'map.museum': 'Museum', 'map.barn': 'Barn and animals', 'map.greenhouse': 'Greenhouse', 
-    'map.ferry': 'Party Pier ferry', 'map.ferrySub': 'play together', 'map.boat': 'Boat to Shell Isle', 'map.boatHome': 'Boat home',
+    'map.boat': 'Boat to Shell Isle', 'map.boatHome': 'Boat home',
     'map.dive': 'Diving boat', 'map.stones': 'Skipping stones', 'map.kite': 'Kite stand', 'map.trail': 'Hop trail: {name}',
     'map.home.hazel': "Aunt Hazel's cottage", 'map.home.pip': "Pip's rocket", 'map.home.mumble': "Mumble's den", 'map.home.shelby': "Shelby's shell house",
     'map.new': 'not tried yet', 'map.talk': 'wants to talk to you', 'map.asleep': 'asleep at home', 'map.atHome': 'at home',
@@ -56,12 +55,12 @@ addStrings({
     'map.hintKb': 'Pinne eller mus: flytt · [OK] eller klikk: vis veien · [MAP] eller [BACK]: lukk',
     'map.idle': 'Flytt ringen til et bilde', 'map.main': 'Øya di', 'map.isle': 'Skjelløya',
     'map.pick': '[OK]: vis veien dit', 'map.unpick': '[OK]: pila av', 'map.isTarget': 'Pila peker hit',
-    'map.lg.you': 'Deg', 'map.lg.game': 'Spill', 'map.lg.new': 'Ikke prøvd ennå', 'map.lg.suggest': 'Treneren foreslår', 'map.lg.place': 'Butikker og hjem',
+    'map.lg.you': 'Deg', 'map.lg.game': 'Spill', 'map.lg.new': 'Ikke prøvd ennå', 'map.lg.place': 'Butikker og hjem',
     'map.lg.npc': 'Venner', 'map.lg.talk': 'Vil snakke med deg', 'map.lg.sleep': 'Sover hjemme', 'map.lg.today': 'I dag', 'map.lg.target': 'Pila peker hit',
     'map.today': 'I dag', 'map.nothing': 'En rolig dag. Gå rundt og si hei!',
     'map.home': 'Hjemmet ditt', 'map.store': 'Butikken til Rosa', 'map.cafe': 'Drivvedkafeen', 'map.cafeClosed': 'må fikses',
     'map.museum': 'Museet', 'map.barn': 'Låven og dyrene', 'map.greenhouse': 'Drivhuset', 
-    'map.ferry': 'Festbrygga-ferja', 'map.ferrySub': 'spill sammen', 'map.boat': 'Båten til Skjelløya', 'map.boatHome': 'Båten hjem',
+    'map.boat': 'Båten til Skjelløya', 'map.boatHome': 'Båten hjem',
     'map.dive': 'Dykkerbåten', 'map.stones': 'Kast smutt', 'map.kite': 'Dragestativet', 'map.trail': 'Hoppeløype: {name}',
     'map.home.hazel': 'Huset til tante Hazel', 'map.home.pip': 'Raketten til Pip', 'map.home.mumble': 'Hiet til Mumle', 'map.home.shelby': 'Skjellhuset til Shelby',
     'map.new': 'ikke prøvd ennå', 'map.talk': 'vil snakke med deg', 'map.asleep': 'sover hjemme', 'map.atHome': 'er hjemme',
@@ -85,7 +84,7 @@ const CURSOR_SPEED = 0.55; // of the map's width per second
 const SNAP = 4.2; // world units: the cursor picks the nearest marker this close
 const READ_AFTER = 0.45; // seconds the cursor rests on a marker before its name is read
 
-const PLACE_ICON = { lighthouse: '🗼', ship: '🏴‍☠️', tent: '🎪', balloon: '🎈', mine: '⛏️', keep: '🏰', castle: '🏯', burrow: '🕳️', garage: '🤖', school: '🏫' };
+const PLACE_ICON = { lighthouse: '🗼', ship: '🏴‍☠️', camp: '⛺', hill: '🔭', mine: '⛏️', keep: '🗼', castle: '🏯', burrow: '🍄', garage: '🔧', school: '🏫' };
 const NPC_FACE = { hazel: '👵', rosa: '🌸', bram: '🧔', grumbleton: '🏴‍☠️', pip: '🔧', mumble: '🐾', hoot: '🦉', shelby: '🐚', coach: '📣' };
 
 const CSS = `
@@ -243,21 +242,15 @@ export class IslandAtlas {
   markers(region = this.region) {
     const host = this.host, S = this.S, out = [];
     const add = (m) => { if (isIsle(m.z) === (region === 'isle')) out.push({ tx: m.x, tz: m.z, r: 3, ...m }); };
-    const visited = (id) => !!S.visited?.[id] || !!S.visited?.[`at-${id}`]; // (at-: older saves, when the guest games also had places all over the island)
     if (region === 'main') {
-      // the games
+      // the landmarks, and the Game Hall
       for (const pl of host.map.places) {
-        if (pl.cabinet !== undefined) continue;
-        if (pl.id === 'burrow' && !S.unlocks.burrow) continue; // hidden until Mumble shows it
-        const open = host.placeOpen(pl);
-        add({ key: `place:${pl.id}`, kind: 'game', icon: PLACE_ICON[pl.id] || '🎮', name: t(`game.${pl.key}`), x: pl.x, z: pl.z, tx: pl.door.x, tz: pl.door.z,
-          isNew: open && !visited(pl.id), locked: !open, sub: !open ? t(`isl.locked.${pl.lock}`) : !visited(pl.id) ? t('map.new') : host.placeInfo(pl) });
+        if (pl.cabinet !== undefined || (pl.id === 'burrow' && !S.unlocks.burrow)) continue; // (hidden until Mumble shows it)
+        add({ key: `place:${pl.id}`, kind: 'place', icon: PLACE_ICON[pl.id], name: host.placeName(pl), x: pl.x, z: pl.z, tx: pl.door.x, tz: pl.door.z, locked: !host.placeOpen(pl), sub: host.placeInfo(pl) });
       }
-      for (const [room, icon, B, tz] of [['hall', '🕹️', HALL, 1.6], ['fair', '🎡', FAIRGROUND, 0.4]]) {
-        const cabs = host.map.places.filter((p) => p.room === room);
-        add({ key: `place:${room}`, kind: 'game', icon, name: t(`isl.${room}`), x: B.x, z: B.z, tx: B.x, tz: B.z + tz, isNew: cabs.some((p) => !visited(p.id)),
-          sub: cabs.map((p) => t(`game.${p.key}`)).join(', ') });
-      }
+      const cabs = host.map.places.filter((p) => p.cabinet !== undefined), on = host.placeOpen(cabs[0]);
+      add({ key: 'place:hall', kind: on ? 'game' : 'place', icon: '🕹️', name: t('isl.hall'), x: HALL.x, z: HALL.z, tx: HALL.x, tz: HALL.z + 1.6, isNew: on && cabs.some((p) => !S.visited?.[p.id]), locked: !on,
+        sub: on ? cabs.map((p) => t(`game.${p.key}`)).join(', ') : t('town.noPower') });
       // the island's mini-games and the hop trails
       add({ key: 'game:stones', kind: 'game', icon: '🪨', name: t('map.stones'), x: PILE.x, z: PILE.z });
       add({ key: 'game:kite', kind: 'game', icon: '🪁', name: t('map.kite'), x: KITE.x, z: KITE.z + 0.6 });
@@ -269,17 +262,16 @@ export class IslandAtlas {
       const wb = host.builder?.bench;
       if (wb) add({ key: 'bench', kind: 'place', icon: '🔨', name: t('deco.bench.sign'), sub: t('deco.map.sub'), x: wb.x - 1.2, z: wb.z, tx: wb.x + 1.3, tz: wb.z });
       add({ key: 'store', kind: 'place', icon: '🛒', name: t('map.store'), x: STORE.x, z: STORE.z, tx: STORE.x, tz: STORE.z + 3.4 });
-      add({ key: 'museum', kind: 'place', icon: '🏛️', name: t('map.museum'), x: MUSEUM.x, z: MUSEUM.z, tx: 26, tz: 1.4 });
+      add({ key: 'museum', kind: 'place', icon: '🏛️', name: t('map.museum'), sub: host.town.lives('hoot') ? '' : t('town.closed'), x: MUSEUM.x, z: MUSEUM.z, tx: 26, tz: 1.4 });
       add({ key: 'cafe', kind: 'place', icon: '☕', name: t('map.cafe'), x: CAFE.x, z: CAFE.z, tx: -7.1, tz: 42.8, sub: S.cafe?.repaired ? '' : t('map.cafeClosed') });
-      add({ key: 'ferry', kind: 'place', icon: '⛴️', name: t('map.ferry'), sub: t('map.ferrySub'), x: FERRY.x, z: FERRY.z, tx: FERRY.jetty.x1 - 0.8, tz: FERRY.jetty.z });
       if (S.isle2?.chart) add({ key: 'boat', kind: 'place', icon: '⛵', name: t('map.boat'), x: PIER.x, z: PIER.z0 + PIER.len + 1.5, tx: MAIN_BOARD.x, tz: MAIN_BOARD.z });
       if (S.unlocks.barn) add({ key: 'barn', kind: 'place', icon: '🐄', name: t('map.barn'), x: -14, z: 12.6, tx: (PADDOCK.x0 + PADDOCK.x1) / 2, tz: PADDOCK.z1 + 0.6 });
       if (S.unlocks.greenhouse) add({ key: 'greenhouse', kind: 'place', icon: '🌿', name: t('map.greenhouse'), x: GREENHOUSE.x, z: GREENHOUSE.z, tz: GREENHOUSE.z + GREENHOUSE.d / 2 + 0.6 });
       // the broken greenhouse, from 3 hearts with Aunt Hazel: what it takes (greenhouse.js)
       else if (heartsOf(npcState(S, 'hazel')) >= 3 && host.greenhouse) add({ key: 'greenhouse', kind: 'place', icon: '🌱', name: t('map.greenhouse'), sub: host.greenhouse.mapHint(), x: GREENHOUSE.x, z: GREENHOUSE.z, tz: GREENHOUSE.z + GREENHOUSE.d / 2 + 0.6 });
       add({ key: 'home:hazel', kind: 'place', icon: '🏡', name: t('map.home.hazel'), x: HAZEL_HOME.x, z: HAZEL_HOME.z, tx: HOME_DOORS.hazel.spot.x, tz: HOME_DOORS.hazel.spot.z });
-      add({ key: 'home:pip', kind: 'place', icon: '🚀', name: t('map.home.pip'), x: 40, z: -16, tx: HOME_DOORS.pip.spot.x, tz: HOME_DOORS.pip.spot.z });
-      if (npcState(S, 'mumble').met) add({ key: 'home:mumble', kind: 'place', icon: '🪵', name: t('map.home.mumble'), x: DEN.x, z: DEN.z, tx: HOME_DOORS.mumble.spot.x, tz: HOME_DOORS.mumble.spot.z });
+      if (host.town.lives('pip')) add({ key: 'home:pip', kind: 'place', icon: '🚀', name: t('map.home.pip'), x: 40, z: -16, tx: HOME_DOORS.pip.spot.x, tz: HOME_DOORS.pip.spot.z });
+      if (host.town.lives('mumble')) add({ key: 'home:mumble', kind: 'place', icon: '🪵', name: t('map.home.mumble'), x: DEN.x, z: DEN.z, tx: HOME_DOORS.mumble.spot.x, tz: HOME_DOORS.mumble.spot.z });
     } else {
       add({ key: 'boat', kind: 'place', icon: '⛵', name: t('map.boatHome'), x: ISLE2_DOCK.x, z: ISLE2_DOCK.z0 + 2, tx: ISLE2_DOCK.x, tz: ISLE2_DOCK.z0 + 2 });
       add({ key: 'home:shelby', kind: 'place', icon: '🐚', name: t('map.home.shelby'), x: HUT.x, z: HUT.z, tx: HOME_DOORS.shelby.spot.x, tz: HOME_DOORS.shelby.spot.z });
@@ -290,7 +282,7 @@ export class IslandAtlas {
     // the villagers: where they are now ("!" wants to talk; asleep or in: at their home)
     for (const n of host.npcs || []) {
       if (n.away) continue;
-      const home = HOME_DOORS[n.id]?.spot;
+      const home = host.homes.home(n.id)?.spot;
       const at = n.inside && home ? home : n;
       const talk = !n.sleep && !n.inside && host.hasNews(n.id);
       const name = t(`isl.npc.${n.id}`);
@@ -299,10 +291,6 @@ export class IslandAtlas {
     }
     // today's activities
     for (const a of this.today(region)) if (a.x !== undefined) add({ kind: 'today', r: 2.6, ...a });
-    // what Coach suggests trying next (a star; never a lock: everything stays open)
-    const sug = host.coach?.suggestion?.();
-    const sm = sug?.marker && out.find((m) => m.key === sug.marker || (sug.marker === 'trail:' && m.key.startsWith('trail:')));
-    if (sm) { sm.suggest = true; sm.sub = [t('pp.map.suggest'), sm.sub].filter(Boolean).join(' · '); }
     return out;
   }
 

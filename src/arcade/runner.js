@@ -3,7 +3,6 @@ import { t, tFor } from '../core/i18n.js';
 import { esc } from '../core/ui.js';
 import { timingScale, aimLevel, calmOn, shakeScale, struggle, overcame, markSkipped, screenSettings } from '../core/assist.js';
 import { StepTeacher } from '../core/tutorial.js';
-import { report as passportReport } from '../core/passport.js';
 import { say } from '../core/voice.js';
 import { seeded } from '../core/world.js';
 import { Particles } from '../core/particles.js';
@@ -12,7 +11,7 @@ import { arcadeDef } from './defs.js';
 import { paintScreen } from './screens.js';
 import { recordScore, bestOf, familyBests, arcadeOf } from './scores.js';
 import { answerChallenges } from '../core/post.js';
-import { nameList } from '../core/coop.js';
+import { nameList } from '../core/names.js';
 import { GAME_CLASSES } from './games/index.js';
 import './strings.js';
 
@@ -471,10 +470,6 @@ export class ArcadeRunner {
 
   // ---------- the end of a game, a level, a puzzle ----------
 
-  report(stats) {
-    passportReport(this.host, 'finish', { key: this.key, n: 1, ...stats });
-  }
-
   over() {
     const G = this.g;
     if (this.puzzle) {
@@ -483,11 +478,9 @@ export class ArcadeRunner {
       this.panel({ title: t('arc.again.title'), sub: G.overText?.() || t('arc.again.sub'), items: ['retry', 'leave'] });
       return;
     }
-    const st = G.stats?.() || {};
     const score = G.score || 0;
     const rec = recordScore(this.game, this.key, score);
     this.answerDares(score);
-    this.report({ proper: G.proper ? G.proper() : score > 0, mastery: st.mastery || [], trials: st.trials || [] });
     if (G.poorGame ? G.poorGame() : score < 3) this.fail(G.failKind || 'timing');
     else overcame(this.host, this.part);
     if (G.won) this.confettiBurst();
@@ -502,11 +495,9 @@ export class ArcadeRunner {
 
   levelDone() {
     const G = this.g;
-    const st = G.stats?.() || {};
     overcame(this.host, this.part);
     const rec = recordScore(this.game, this.key, G.level + 1);
     this.answerDares(G.level + 1);
-    this.report({ proper: true, mastery: st.mastery || [], trials: st.trials || [] });
     this.confettiBurst();
     const last = G.level + 1 >= (G.levelCount ?? Infinity);
     this.panel({ title: t('arc.levelDone', { n: G.level + 1 }), sub: G.levelText?.() || '', best: rec, items: last ? ['replay', 'back'] : ['next', 'replay', 'back'] });
@@ -514,8 +505,6 @@ export class ArcadeRunner {
 
   solved() {
     const G = this.g;
-    const st = G.stats?.() || {};
-    this.report({ proper: true, mastery: st.mastery || [], trials: st.trials || [] });
     overcame(this.host, this.part);
     this.confettiBurst();
     this.panel({ title: t('arc.solved'), sub: this.puzzle.rewardText || '', items: ['collect'] });

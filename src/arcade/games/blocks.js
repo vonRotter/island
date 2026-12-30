@@ -316,9 +316,4 @@ export class BlocksGame {
       { key: 'arc.blocks.t4', time: 5 },
     ];
   }
-
-  stats() {
-    const L = this.lines;
-    return { mastery: [10, 25, 50].filter((n) => L >= n).map((n) => `l${n}`), trials: L >= 10 ? ['blocks.ten'] : [] };
-  }
 }

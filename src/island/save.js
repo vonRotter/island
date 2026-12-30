@@ -4,6 +4,8 @@
 // window.__islandTimeOffset (milliseconds). Everything that compares times is robust to the clock
 // going backwards: elapsed time is never negative and "once per hour" limits simply reset.
 
+import { TOWN_V, freshTown } from './residents.js';
+
 export const MIN = 60 * 1000;
 export const HOUR = 60 * MIN;
 
@@ -28,11 +30,11 @@ export function since(then, ms, at = now()) {
 export function freshIsland() {
   return {
     v: 1,
-    intro: false, // the welcome: Pip gives the Zip-Zap, Aunt Hazel the seeds
+    intro: false, // the arrival: Bram meets the ferry, Aunt Hazel shows you the cottage (town.js)
+    town: freshTown(), // who lives here, the camp, what is broken, the jobs (residents.js)
     tut: 0, // tutorial step (see TUTORIAL in island.js)
     coins: 30,
     inv: [], // stacks in the bag: { id, n, slot } (slots 0-8 are the hotbar, then the bag rows; see below)
-    invV: 2, // inventory layout version (2: slots, bag rows and the cottage chest)
     bagRows: 2, // bag rows above the hotbar (Rosa sells a 3rd and a 4th)
     chest: [], // the storage chest in the cottage: { id, n, slot }
     sel: 0, // the selected hotbar slot (0-8)
@@ -44,8 +46,7 @@ export function freshIsland() {
     unlocks: { bridgeWood: 0, bridge: false, mineHits: 0, mine: false, burrow: false, rockBuster: false },
     branches: {}, // branch spot index: taken-at ms
     found: {}, // quest items picked up
-    rewards: {}, // game rewards already sent by mail
-    fair: true, // the guest games are at the fairground (older saves: Coach Bo writes about it once, loadIsland)
+    rewards: {}, // one-time rewards already given
     mail: [], // unread letters: { from, key, vars, items: [{ id, n }], deco: [] }
     deco: {}, // decorations shown around the house
     stats: { harvested: 0, shipped: 0, earned: 0 },
@@ -57,14 +58,15 @@ export function freshIsland() {
 }
 
 
-/** Load (or create) the island save of the active profile, filling in fields a newer version added. */
+/**
+ * Load (or create) the island save of the active profile, filling in fields a newer version added. An island from before
+ * the town (no save.town) starts over: you arrive with the ferry (the owner's decision).
+ */
 export function loadIsland(roster) {
   const p = roster.progress;
-  if (!p.island || typeof p.island !== 'object') p.island = freshIsland();
+  if (!p.island || typeof p.island !== 'object' || p.island.town?.v !== TOWN_V) p.island = freshIsland();
   const s = p.island;
   const f = freshIsland();
-  const noFair = s.fair === undefined && s.intro;
-  const oldInv = s.invV !== 2; // (checked before the new fields are filled in)
   for (const k of Object.keys(f)) if (s[k] === undefined) s[k] = f[k];
   for (const k of Object.keys(f.unlocks)) if (s.unlocks[k] === undefined) s.unlocks[k] = f.unlocks[k];
   for (const k of Object.keys(f.stats)) if (s.stats[k] === undefined) s.stats[k] = f.stats[k];
@@ -72,14 +74,6 @@ export function loadIsland(roster) {
     if (!s[part] || typeof s[part] !== 'object') s[part] = f[part];
     for (const k of Object.keys(f[part])) if (s[part][k] === undefined) s[part][k] = f[part][k];
   }
-  // old saves: one list of things becomes the hotbar, the bag rows and the cottage chest; the old tools
-  // become Pip's Zip-Zap. (A save made before this kept invV undefined.)
-  if (oldInv) migrateInventory(s);
-  if (noFair) {
-    // the guest games moved to the fairground: one letter about it, in place of unread ones about where they were before
-    s.mail = s.mail.filter((m) => m.id !== 'guesthouse' && m.id !== 'sites'); s.mail.push({ id: 'fair', from: 'coach' });
-  }
-  if (s.last?.place?.startsWith?.('at-')) s.last.place = s.last.place.slice(3); // (a place of its own that is gone: you come out at the fairground)
   fixSlots(s);
   return s;
 }
@@ -92,8 +86,6 @@ export function loadIsland(roster) {
 export const HOTBAR = 9;
 export const ROW = 9;
 export const CHEST_ROWS = 4;
-/** The old tools: they all became Pip's Zip-Zap (the pickaxe also switched on its rock buster). */
-export const OLD_TOOLS = ['hoe', 'can', 'scythe', 'pickaxe'];
 
 export const bagSize = (S) => HOTBAR + ROW * Math.max(0, S.bagRows ?? 2);
 export const chestSize = (S) => ROW * Math.max(CHEST_ROWS, Math.ceil(Math.max(0, ...(S.chest || []).map((it) => (it.slot ?? 0) + 1)) / ROW));
@@ -143,33 +135,6 @@ export function fixSlots(S) {
   return moved;
 }
 
-/** Old saves (before the slots): tools become the Zip-Zap, the list fills hotbar, bag, then the chest. */
-export function migrateInventory(S) {
-  const old = Array.isArray(S.inv) ? S.inv.filter((it) => it && it.id && it.n > 0) : [];
-  const selId = old[S.sel]?.id;
-  const hadTools = old.some((it) => OLD_TOOLS.includes(it.id));
-  if (old.some((it) => it.id === 'pickaxe') || (S.npcs?.bram?.q || 0) >= 1) S.unlocks.rockBuster = true;
-  const list = [];
-  for (const it of old) {
-    if (OLD_TOOLS.includes(it.id)) { if (!list.some((x) => x.id === 'zipzap')) list.push({ id: 'zipzap', n: 1 }); continue; }
-    const same = list.find((x) => x.id === it.id);
-    if (same) same.n += it.n; else list.push({ id: it.id, n: it.n });
-  }
-  if (S.intro && !list.some((x) => x.id === 'zipzap')) list.unshift({ id: 'zipzap', n: 1 }); // the welcome was done
-  S.inv = [];
-  S.chest = Array.isArray(S.chest) ? S.chest : [];
-  if (!S.bagRows) S.bagRows = 2;
-  const size = bagSize(S);
-  let over = 0;
-  list.forEach((it, i) => { if (i < size) S.inv.push({ ...it, slot: i }); else { toChest(S, it.id, it.n); over++; } });
-  const sel = S.inv.find((it) => it.id === (OLD_TOOLS.includes(selId) ? 'zipzap' : selId));
-  S.sel = sel && sel.slot < HOTBAR ? sel.slot : 0;
-  if (over) S.toChest = (S.toChest || 0) + over;
-  // Pip writes a letter about the new gadget (only to friends who had the old tools)
-  if (hadTools && S.intro) S.mail.push({ id: 'zipzap', from: 'pip' });
-  S.invV = 2;
-}
-
 /** The stack in the selected hotbar slot, or null (empty hands). */
 export function held(S) {
   return S.inv.find((it) => it.slot === S.sel) || null;
@@ -202,17 +167,12 @@ export function owns(save, id) {
 
 /**
  * Add n of an item: onto a stack already in the bag, else into the first free slot (hotbar first). A full
- * bag sends it to the cottage chest (S.toChest counts these for a toast). The old tools become the Zip-Zap.
+ * bag sends it to the cottage chest (S.toChest counts these for a toast).
  */
 /** Tools the child is told to hold as soon as they get them: they always go to the hotbar (give). */
 export const HAND_TOOLS = new Set(['wand', 'rod', 'magicBall']);
 
 export function give(save, id, n = 1) {
-  if (OLD_TOOLS.includes(id)) {
-    if (id === 'pickaxe') save.unlocks.rockBuster = true;
-    if (count(save, 'zipzap')) return 'bag';
-    id = 'zipzap'; n = 1;
-  }
   const it = save.inv.find((x) => x.id === id);
   if (it) { it.n += n; return 'bag'; }
   // a tool the child is told to hold right away (a lesson's wand, Grumbleton's rod, Tinka's magic ball) always goes to

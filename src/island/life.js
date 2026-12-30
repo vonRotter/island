@@ -7,7 +7,7 @@ import { heightAt, SEA_Y, RIVER, STORE, HAZEL_HOME, PIER } from './map.js';
 
 // Ambient life on the solo island: gulls over the dock, butterflies by day, fireflies at night, ducks on
 // the river, Hazel's chickens, Mitten the cat napping at the store, chimney smoke, jumping fish, and the
-// little animations of the landmarks (balloon, lighthouse beam, tent ducks, fountain, flags...).
+// little animations of the landmarks (lighthouse beam, fountain, flags...).
 
 export class Life {
   constructor(host, map) {
@@ -192,14 +192,7 @@ export class Life {
       s.scale.setScalar(0.3 + k);
     }
     // landmarks
-    if (map.balloon) {
-      const b = map.balloon.userData.balloon;
-      b.position.y = 4.4 + Math.sin(t * 0.8) * 0.25;
-      b.rotation.y = Math.sin(t * 0.3) * 0.2;
-    }
     if (map.lighthouse) map.lighthouse.userData.beam.rotation.y += dt * 0.7;
-    if (map.garage) { const G = map.garage.userData; G.radar.rotation.y += dt * 1.5; G.flag.rotation.y = Math.sin(t * 2) * 0.3; G.bug.position.y = 0.12 + Math.abs(Math.sin(t * 3)) * 0.08; }
-    if (map.tent) map.tent.userData.ducks.children.forEach((d, i) => { d.position.x = -1.8 + ((i * 0.8 + t * 0.6) % 4); d.rotation.z = Math.sin(t * 4 + i) * 0.1; });
     if (map.fountain) map.fountain.userData.spout.scale.setScalar(1 + Math.sin(t * 5) * 0.15);
     if (map.hall) for (const c of map.hall.userData.cabinets) c.icon.rotation.y += dt * 0.8;
     if (map.boat) { map.boat.position.y = SEA_Y + 0.05 + Math.sin(t * 1.4) * 0.05; map.boat.rotation.z = Math.sin(t * 1.1) * 0.05; }

@@ -59,26 +59,24 @@ export class Actions {
       if (!out.a) out.a = { text: '', fn: () => this.doTool(held?.id, null) };
       return out;
     }
-    // game places (the nearest: the Game Hall's cabinets and the fairground's attractions stand side by side)
+    // places (the nearest: the Game Hall's cabinets stand side by side)
     let door = null, nd = Infinity;
     for (const pl of this.map.places) {
       if (pl.id === 'burrow' && !S.unlocks.burrow) continue;
       const d = Math.hypot(P.x - pl.door.x, P.z - pl.door.z);
-      if (d > (pl.cabinet !== undefined && pl.room !== 'fair' ? CAB_R : DOOR_R) || d >= nd) continue;
+      if (d > (pl.cabinet !== undefined ? CAB_R : DOOR_R) || d >= nd) continue;
       if (pl.lock === 'mine' && !S.unlocks.mine) continue; // the rockfall below says what to do
       door = pl; nd = d;
     }
-    for (const pl of door ? [door] : []) {
-      if (this.placeOpen(pl)) {
-        const fn = () => this.enterPlace(pl);
-        out.a = { text: `${nm('isl.enter')} · ${t(`game.${pl.key}`)}`, fn };
-        out.b = { text: '', fn };
-      } else out.a = { text: t(`isl.locked.${pl.lock}`), fn: () => this.game.audio.play('bump') };
-      return out;
+    if (door?.cabinet !== undefined) {
+      if (this.placeOpen(door)) out.b = { text: `${nm('isl.enter')} · ${this.placeName(door)}`, fn: () => this.enterPlace(door) };
+      else out.b = { text: t('town.noPower'), fn: () => this.game.audio.play('bump') };
+      return this.fillDefaults(out, held);
     }
     // knocking on the door of someone who is at home (homes.js)
     if (this.puzzles.interactions(P, out, nm)) return this.fillDefaults(out, held); // a puzzle door (puzzles.js)
     if (this.homes.interactions(P, out, nm)) return this.fillDefaults(out, held);
+    if (this.town.first(P, out, nm)) return this.fillDefaults(out, held); // something broken, a job's thing to find, a home to build (town.js)
     // a crab right at your feet that needs a hand wins over a villager standing by (crabs.js)
     if (this.crabs.interactions(P, out, nm, 1.25)) return this.fillDefaults(out, held);
     // townsfolk
@@ -99,11 +97,10 @@ export class Actions {
     // the egg basket or the mystery pot stands a step from the shipping bin: at the basket, the basket wins
     // (play-test: walking up to the egg said "Shipping bin: hold a crop")
     if (!out.b) this.todayBoard.interactions(P, out, nm);
-    // (an empty mailbox gives way to the Cinderpup, who lives next to it)
     // (turned to the mailbox with somebody to write to: the mailbox)
     const write = !S.mail.length && S.intro && this.post.others.length > 0, mbx = MAILBOX.x - P.x, mbz = MAILBOX.z - P.z;
     const toBox = write && (mbx * P.fx + mbz * P.fz) / (Math.hypot(mbx, mbz) || 1) > 0.8;
-    if (!out.b && !S.mail.length && !toBox && this.worlds.has('soulspire')) this.worlds.pup.interactions(P, out, nm);
+    if (!out.b && !toBox) this.town.camp.pup.interactions(P, out, nm); // the ember pup by the camp fire
     if (!out.b && near(MAILBOX.x, MAILBOX.z)) out.b = S.mail.length ? { text: nm('isl.h.mail'), fn: () => this.openLetter() } : write ? { text: nm('post.h.write'), fn: () => this.post.open() } : S.photos?.length ? { text: nm('isl.h.album'), fn: () => this.photo.openAlbum() } : { text: t('isl.h.mailNone'), fn: () => this.game.audio.play('bump') };
     if (!out.b && near(BIN.x, BIN.z, 1.9)) {
       out.b = held && SELLABLE.has(ITEMS[held.id]?.kind) ? { text: nm('isl.h.ship', { item: itemName(held.id) }), fn: () => this.ship(held.id) } : { text: nm('isl.h.shipNone'), fn: () => this.game.audio.play('bump') };
@@ -131,8 +128,6 @@ export class Actions {
     if (!out.b) this.events.interactions(P, out, nm); // a storm's finds, the ghost captain, the rainbow, the mystery // the egg basket or the mystery pot (today.js)
     if (!out.b) this.games.interactions(P, out, nm); // island mini-games (games.js)
     if (!out.b) this.play.interactions(P, out, nm); // villagers at play (play.js)
-    // the Party Pier: the ferry to play together, and the badge board (ferry.js)
-    if (!out.b) this.ferry.interactions(P, out, nm);
     // Shell Isle: the boat trip, and the palms, pools and treasure there
     if (!out.b) this.isle2.boatAction(P, out, nm);
     this.isle2.interactions(P, out, nm);
@@ -142,6 +137,7 @@ export class Actions {
     }
     // the café (repair, stove, counter)
     if (!out.b) this.cafe.interactions(P, out, nm);
+    if (!out.b && door) this.town.place(door, P, out, nm); // a landmark's own thing, or its sign (town.js)
     // the bridge
     const bx = BRIDGE.x + BRIDGE.len / 2 + 0.4;
     if (!out.b && !S.unlocks.bridge && Math.hypot(P.x - bx, P.z - BRIDGE.z) < 2.4) {
@@ -311,7 +307,7 @@ export class Actions {
     let n = this.play.onEmote(kind);
     n += this.ranch.onEmote(kind, P);
     n += this.crabs.onEmote(kind, P);
-    n += this.worlds.onEmote(kind, P);
+    n += this.town.camp.pup.onEmote(kind, P);
     const cat = this.life?.cat?.group;
     if (cat?.visible && Math.hypot(cat.position.x - P.x, cat.position.z - P.z) < 6) {
       const top = cat.position.clone().setY(cat.position.y + 0.9);
@@ -346,7 +342,7 @@ export class Actions {
     P.peak = P.fy;
     P.ch.squash(0.72);
     this.game.audio.play('jump');
-    this.worlds?.onJump(P); // the Cinderpup hops along
+    this.town?.camp.pup.onJump(P); // the ember pup hops along
     this.crabs?.onJump(); // a crab friend dances when you jump
     this.play?.onJump(); // villagers nearby wave (play.js)
     this.odd?.modes.onJump();
@@ -387,7 +383,7 @@ export class Actions {
       P.coyote = Math.max(0, (P.coyote || 0) - dt);
       P.buffer = Math.max(0, (P.buffer || 0) - dt);
       const prev = P.fy;
-      P.vy -= GRAVITY * (this.fair?.gravity(P) ?? 1) * dt; // (light on the moon bounce)
+      P.vy -= GRAVITY * dt;
       P.fy += P.vy * dt;
       P.peak = Math.max(P.peak ?? P.fy, P.fy);
       const s = map.supportAt(P.x, P.z, Math.max(prev, P.fy), st);

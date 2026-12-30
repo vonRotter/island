@@ -242,14 +242,6 @@ export class SimonGame {
     ];
   }
 
-  stats() {
-    const s = this.score;
-    const trials = [];
-    if (s >= 8) trials.push('simon.eight');
-    if (s >= 12) trials.push('simon.twelve');
-    return { mastery: [5, 8, 12].filter((n) => s >= n).map((n) => `s${n}`), trials };
-  }
-
   dispose() { for (const b of this.bells) b.mat.dispose(); this.disposePlace(); }
 }
 Object.defineProperties(SimonGame.prototype, Object.getOwnPropertyDescriptors(SimonFinale));

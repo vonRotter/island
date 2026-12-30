@@ -2,7 +2,6 @@ import * as THREE from 'three';
 import { t, addStrings } from '../core/i18n.js';
 import { esc } from '../core/ui.js';
 import { say as speak } from '../core/voice.js';
-import { report } from '../core/passport.js';
 import { basic } from '../core/palette.js';
 import { dayKey } from './calendar.js';
 import { heightAt } from './map.js';
@@ -201,7 +200,6 @@ export class BankShots {
     if (n && G.day !== dayKey()) { G.day = dayKey(); host.grant({ coins: Math.min(80, n * 8) }); }
     host.game.audio.play(record ? 'fanfare' : 'select');
     host.game.ui.toast(t(record ? 'bk.best' : n === 1 ? 'bk.over1' : n ? 'bk.over' : 'bk.over0', { n }), 3000);
-    if (n) report(host, 'island', { key: 'magicball', what: 'bank' });
     host.markDirty();
   }
 

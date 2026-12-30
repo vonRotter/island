@@ -122,7 +122,7 @@ export class RocksGame {
     this.shots = [];
     this.gifts = []; this.giftG.clear();
     this.triple = 0; this.shield = false;
-    this.chain = 0; this.kings = 0;
+    this.chain = 0;
     this.saucer = null; this.saucerT = 9;
     this.extraAt = 3000;
     this.rockG.clear();
@@ -360,7 +360,6 @@ export class RocksGame {
     this.kit.puff(r.x, r.z, 0xd8ccf0, { count: 8 + r.size * 4, speed: 3 + r.size, size: 0.25 });
     this.kit.tone(60 - r.size * 5, 0.15, { type: 'triangle', vol: 0.14, slide: 0.6 });
     if (r.kind === 'king') {
-      this.kings++;
       this.kit.shake(0.8);
       this.kit.sfx('fanfare');
       this.kit.puff(r.x, r.z, 0xffd23f, { count: 44, speed: 9 });
@@ -439,10 +438,5 @@ export class RocksGame {
       { key: 'arc.rocks.t4', time: 5 },
       ...(this.puzzle ? [] : [{ key: 'arc.rocks.t5', time: 5 }]),
     ];
-  }
-
-  stats() {
-    const w = this.waves;
-    return { mastery: [...[1, 2, 3].filter((n) => w >= n).map((n) => `wave${n}`), ...(this.kings ? ['king'] : [])], trials: w >= 2 ? ['rocks.wave'] : [] };
   }
 }

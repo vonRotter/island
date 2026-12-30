@@ -9,8 +9,7 @@ import { mesh, box, cone, makeDeco, makeSign } from './models/island.js';
 import { makeCraft, makeDeco2, makeRoom, makePorch } from './models/yard.js';
 import { makeDeco3, DECO3, makeSprinkler, makeScarecrow } from './models/seasons.js';
 import { makeDeco4, DECO4 } from './models/lighthouse.js';
-import { makeDeco5, DECO5 } from './models/brigade.js';
-import { makeDeco6, DECO6 } from './models/pillowkeep.js';
+import { makeDeco5, DECO5 } from './models/workshop.js';
 import { makeDeco7, DECO7, makeShell } from './models/crabs.js';
 import { SHELLS, CRAFT_SHELLS, isShell } from './crabdata.js';
 import { isTrophy } from './shelf.js';
@@ -151,8 +150,6 @@ export class Builder {
     this.hl = mesh(box(0.96, 0.05, 0.96), toon(0x9ff07a, { transparent: true, opacity: 0.5 }), 0, 0, 0, false);
     this.hl.visible = false;
     host.scene.add(this.hl);
-    this.migrate();
-    this.migrateTrophies();
     if (S.decoUsed === undefined) S.decoUsed = S.yard.some((p) => CRAFTS[p.id]); // (old saves: they found decorate mode already)
     this.renderYard();
     this.refreshHome();
@@ -238,7 +235,6 @@ export class Builder {
     if (DECO3.has(id)) return makeDeco3(id, this.host.M);
     if (DECO4.has(id)) return makeDeco4(id, this.host.M);
     if (DECO5.has(id)) return makeDeco5(id);
-    if (DECO6.has(id)) return makeDeco6(id);
     if (DECO9.has(id)) return makeDeco9(id); // (hidden-area and surprise keepsakes: they showed as a plain gem)
     if (DECO10.has(id)) return makeDeco10(id); // the puzzle prizes and the puzzle trophy (puzzles.js)
     if (DECO11.has(id)) return makeDeco11(id); // the odd-adventure round's keepsakes (odd.js and its parts)
@@ -248,51 +244,6 @@ export class Builder {
   }
 
   solid(id) { return CRAFTS[id] ? !!CRAFTS[id].solid : !FLAT.has(id); }
-
-  /** Old saves had decorations on fixed spots: they become yard pieces where they were. */
-  migrate() {
-    const S = this.S;
-    if (S.yardInit) return;
-    S.yardInit = true;
-    for (const id of Object.keys(S.deco)) {
-      if (id === 'flag' || isTrophy(id)) continue; // (trophies stand on the shelf: shelf.js)
-      const spot = this.freeCellNear(NEW_SPOT.x, NEW_SPOT.z);
-      if (spot) this.addPiece(id, spot.x, spot.z, 0);
-      else S.store[id] = (S.store[id] || 0) + 1;
-    }
-  }
-
-  /**
-   * Playtest round 3: game trophies left the yard for the trophy shelf in the cottage (shelf.js), and the
-   * greenhouse is kept clear. Once per save: trophies in the yard or in storage go onto the shelf (they are
-   * no longer yard pieces), and anything standing in the greenhouse or on the way to its door moves to a free
-   * spot in the yard by the cottage (or into storage). A letter from Aunt Hazel tells about the shelf when
-   * trophies were standing in the yard.
-   */
-  migrateTrophies() {
-    const S = this.S;
-    if (S.shelfInit) return;
-    S.shelfInit = true;
-    let moved = 0;
-    S.yard = S.yard.filter((p) => {
-      if (!isTrophy(p.id)) return true;
-      S.deco[p.id] = true;
-      moved++;
-      return false;
-    });
-    for (const id of Object.keys(S.store)) if (isTrophy(id)) { S.deco[id] = true; delete S.store[id]; }
-    // in the greenhouse or before its door, or now under a prop that moved to open a walkway (the well, its
-    // barrel, the flower bed, the lamp by the cottage): to a free spot on the lawn
-    const map = this.host.map, st = this.host.walkState, b = this.roomBounds();
-    const indoors = (q) => q.x > b.x0 - 1 && q.x < b.x1 + 1 && q.z > b.z0 - 1 && q.z < b.z1 + 1;
-    for (const p of S.yard.filter((q) => !indoors(q) && (nearGreenhouse(q.x, q.z) || !map.walkable(q.x, q.z, 0.3, st)))) {
-      S.yard = S.yard.filter((q) => q !== p);
-      const spot = this.freeCellNear(NEW_SPOT.x, NEW_SPOT.z);
-      if (spot) this.addPiece(p.id, spot.x, spot.z, p.r || 0);
-      else S.store[p.id] = (S.store[p.id] || 0) + 1;
-    }
-    if (moved) S.mail.push({ id: 'shelfMoved', from: 'hazel' });
-  }
 
   addPiece(id, x, z, r) {
     const S = this.S;
@@ -518,7 +469,6 @@ export class Builder {
     if (Math.hypot(x - HOME_DOOR.x, z - HOME_DOOR.z) < 1.4) return false;
     if (this.host.map.pathDist(x, z) < 1.3) return false;
     if (this.occupied(x, z)) return false;
-    if (this.host.worlds?.blocks(x, z)) return false; // the Cinderpup's bed, the star tree (worlds.js)
     const map = this.host.map;
     const yardObs = map.obstacles.filter((o) => o.yard);
     map.obstacles = map.obstacles.filter((o) => !o.yard);

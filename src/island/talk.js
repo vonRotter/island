@@ -204,7 +204,7 @@ export class Talk {
     const def = NPCS[id];
     if (!st.met && S.intro) return true;
     if (this.odd?.hasNews(id)) return true; // a lesson or a happening of the odd-adventure round (odd.js)
-    if (id === 'coach') return this.coach.hasNews(); // stamps to hand out, trials to cheer for
+    if (id === 'coach') return false;
     if (this.story?.hasNews(id)) return true;
     if (this.play?.hasNews(id)) return true; // today's little task
     if (this.village?.hasNews(id)) return true; // a drama's news (village.js)
@@ -235,7 +235,7 @@ export class Talk {
     if (this.odd.talk(n, () => { n.talking = false; this.markDirty(); })) { st.met = true; return; }
     // Coach Bo: while he builds his obstacle course, his first chat of the day asks for wood (village.js)
     if (id === 'coach' && st.met && this.village.talk(n, () => { n.talking = false; this.markDirty(); })) return;
-    if (id === 'coach') { this.coach.talk(n); return; } // Coach Bo: stamps, suggestions, trials (coach.js)
+    if (id === 'coach') { this.coach.talk(n); return; } // Coach Bo: a cabinet to try (coach.js)
     // the lighthouse story first (milestone B4)
     if (this.story.talk(n, () => { n.talking = false; this.markDirty(); })) {
       st.met = true;

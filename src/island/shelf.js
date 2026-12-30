@@ -5,93 +5,67 @@ import { toon, COLORS } from '../core/palette.js';
 import { mesh, box, cyl, sph, WOOD, WOOD_DARK } from './models/island.js';
 import { SHELF } from './build.js';
 
-// The trophy shelf in the cottage (playtest round 3). Game trophies and the prizes games send by mail used to
-// stand in a "trophy garden" in the yard, right where the greenhouse was built later, and looked messy. Now
-// every trophy goes on a tall display shelf against the cottage's back wall (no longer a yard piece): walk up
-// to it and press [B] for a close-up of each trophy with its name and where it came from (read aloud as
-// help), browsed with the stick or the D-pad. Trophies you have not won yet wait as a "?" on their spot, with
-// how to win them. Old saves: trophies in the yard or in storage move onto the shelf (Builder.shelfMigrate),
-// with a letter from Aunt Hazel when some stood in the yard.
+// The shelf in the cottage: keepsakes from the people of the island (each newcomer brings one when they settle, the town
+// gives some for what you build together) and the cups you win. A tall display shelf against the back wall: walk up to it
+// and press [B] for a close-up of each one with its name and where it came from (read aloud as help), browsed with the
+// stick or the D-pad. What you do not have yet waits as a "?" on its spot, with how to get it.
 
-/** Every trophy, in shelf order (four to a row, top row first). legacy: never handed out any more (shown if owned). */
+/** Everything on the shelf, in order (four to a row, top row first). */
 export const TROPHIES = [
-  'lhLamp', 'lhTrophy', 'kite', 'hopTrophy',
-  'duckTrophy', 'duckGold', 'banner', 'statue',
-  'bugPlush', 'mechStatue', 'pillowFort', 'featherTrophy',
-  'fishTrophy', 'derbyTrophy', 'coopPennants', 'coopTrophy',
-  'castleTrophy', 'guidesTrophy', 'puzzleTrophy', 'bigPudding',
+  'lhLamp', 'banner', 'kite', 'bugPlush',
+  'statue', 'coachCup', 'pillowFort', 'townCup',
+  'fishTrophy', 'derbyTrophy', 'puzzleTrophy', 'mineCup',
 ];
-const LEGACY = new Set(['castleTrophy', 'guidesTrophy']);
 const TROPHY_SET = new Set(TROPHIES);
 export const isTrophy = (id) => TROPHY_SET.has(id);
 const COLS = 4;
-const ROW_Y = [2.06, 1.56, 1.06, 0.56, 0.1]; // the tops of the five boards (top row first)
+const ROW_Y = [1.86, 1.12, 0.38]; // the tops of the boards (top row first)
 const SLOT_W = 0.4;
 
 addStrings({
   en: {
-    'shelf.name': 'Trophy shelf',
-    'shelf.h.look': '[B] look at your trophies',
-    'shelf.keys': 'Stick or D-pad: next trophy · [OK]: read it again · [BACK]: back',
-    'shelf.none': 'No trophies yet. Play the games on the island: their prizes come here by mail.',
-    'shelf.count': 'Trophy {n} of {m}',
-    'shelf.notYet': 'Not won yet',
-    'shelf.still': 'Still to win: {how}',
-    'shelf.t.new': 'New trophy on your shelf: {item}',
-    'isl.mail.shelfMoved': 'Dear {name}, I made you a trophy shelf! All your game trophies and prizes stand on it now, inside your cottage by the back wall, so the yard by the greenhouse is tidy again. Walk up to the shelf and press [B] to look at each one up close. New trophies will go straight onto it.',
-    'isl.d.guidesTrophy': 'Grumble Guides trophy',
-    'shelf.from.lhLamp': 'Lighthouse Caves, for finding your first crystal.',
-    'shelf.from.lhTrophy': 'Lighthouse Caves, for finishing the whole adventure!',
-    'shelf.from.kite': 'Sky Hop, for clearing your first level.',
-    'shelf.from.hopTrophy': 'Sky Hop, for clearing every level!',
-    'shelf.from.bigPudding': 'Pudding Island, for finding out the secret.',
-    'shelf.from.duckTrophy': 'Laser Ducks, for your first score.',
-    'shelf.from.duckGold': 'Laser Ducks, for reaching round 5.',
-    'shelf.from.banner': 'Knights & Builders, for winning a castle battle in the campaign.',
-    'shelf.from.statue': 'Grumble Guides, for earning 3 stars.',
-    'shelf.from.bugPlush': 'Bean Brigade, for keeping Clover Isle safe.',
-    'shelf.from.mechStatue': 'Bean Brigade, for finishing the whole campaign!',
-    'shelf.from.pillowFort': 'Pillow Keep, for putting Big Teddy to sleep.',
-    'shelf.from.featherTrophy': 'Pillow Keep, for putting the Sleepy Sheep to sleep!',
+    'shelf.name': 'Keepsake shelf',
+    'shelf.h.look': '[B] look at your keepsakes',
+    'shelf.keys': 'Stick or D-pad: next one · [OK]: read it again · [BACK]: back',
+    'shelf.none': 'Nothing here yet. What your neighbours give you to remember them by goes here.',
+    'shelf.count': '{n} of {m}',
+    'shelf.notYet': 'Not yet',
+    'shelf.still': 'Still to come: {how}',
+    'shelf.t.new': 'New on your shelf: {item}',
+    'shelf.from.lhLamp': 'Keeper Bram, for lighting the path lamps again.',
+    'shelf.from.banner': 'The welcome dinner on the square: the day you became a neighbour.',
+    'shelf.from.kite': 'Pip, for the launch pad.',
+    'shelf.from.bugPlush': 'Curator Hoot, for opening the museum again.',
+    'shelf.from.statue': 'Mumble, for the burrow. It looks grumpy. That means he likes you.',
+    'shelf.from.coachCup': 'Coach Bo, for the power in the Game Hall.',
+    'shelf.from.pillowFort': 'The community house, for the great hall.',
+    'shelf.from.townCup': 'Four big jobs of the week from the notice board.',
     'shelf.from.fishTrophy': 'The fishing tournament, for beating Grumbleton.',
     'shelf.from.derbyTrophy': 'The Fishing Derby, for catching 5 fish in one day.',
-    'shelf.from.coopPennants': 'Playing together on the Party Island, for 3 badges.',
-    'shelf.from.coopTrophy': 'Playing together on the Party Island, for 10 badges!',
-    'shelf.from.castleTrophy': 'Knights & Builders, for the Golden Bean.',
-    'shelf.from.guidesTrophy': 'Grumble Guides, a prize from Mumble.',
     'shelf.from.puzzleTrophy': 'The puzzle locks around your island, for opening every one!',
+    'shelf.from.mineCup': 'The old mine, for reaching the bottom.',
   },
   no: {
-    'shelf.name': 'Trofehylle',
-    'shelf.h.look': '[B] se på trofeene dine',
-    'shelf.keys': 'Pinne eller D-pad: neste trofé · [OK]: les igjen · [BACK]: tilbake',
-    'shelf.none': 'Ingen trofeer ennå. Spill spillene på øya: premiene kommer hit i posten.',
-    'shelf.count': 'Trofé {n} av {m}',
-    'shelf.notYet': 'Ikke vunnet ennå',
-    'shelf.still': 'Ikke vunnet ennå: {how}',
-    'shelf.t.new': 'Nytt trofé i hylla di: {item}',
-    'isl.mail.shelfMoved': 'Kjære {name}, jeg har laget en trofehylle til deg! Alle trofeene og premiene fra spillene står i den nå, inne i hytta di ved bakveggen, så hagen ved drivhuset er ryddig igjen. Gå bort til hylla og trykk [B] for å se på hvert trofé helt nært. Nye trofeer havner rett i hylla.',
-    'isl.d.guidesTrophy': 'Krypefører-pokal',
-    'shelf.from.lhLamp': 'Fyrtårnhulene, for å finne din første krystall.',
-    'shelf.from.lhTrophy': 'Fyrtårnhulene, for å klare hele eventyret!',
-    'shelf.from.kite': 'Skyhopp, for å klare ditt første brett.',
-    'shelf.from.hopTrophy': 'Skyhopp, for å klare alle brettene!',
-    'shelf.from.bigPudding': 'Puddingøya, for å ha funnet ut av hemmeligheten.',
-    'shelf.from.duckTrophy': 'Laserender, for dine første poeng.',
-    'shelf.from.duckGold': 'Laserender, for å nå runde 5.',
-    'shelf.from.banner': 'Riddere og byggere, for å vinne et slag om borgen i kampanjen.',
-    'shelf.from.statue': 'Krypeførerne, for å få 3 stjerner.',
-    'shelf.from.bugPlush': 'Bønnebrigaden, for å holde Kløverøya trygg.',
-    'shelf.from.mechStatue': 'Bønnebrigaden, for å klare hele kampanjen!',
-    'shelf.from.pillowFort': 'Puteborgen, for å få Store Bamse til å sove.',
-    'shelf.from.featherTrophy': 'Puteborgen, for å få Søvnige Sau til å sove!',
+    'shelf.name': 'Minnehylla',
+    'shelf.h.look': '[B] se på minnene dine',
+    'shelf.keys': 'Pinne eller D-pad: neste · [OK]: les igjen · [BACK]: tilbake',
+    'shelf.none': 'Ingenting her ennå. Det naboene gir deg å huske dem med, havner her.',
+    'shelf.count': '{n} av {m}',
+    'shelf.notYet': 'Ikke ennå',
+    'shelf.still': 'Kommer kanskje: {how}',
+    'shelf.t.new': 'Nytt i hylla di: {item}',
+    'shelf.from.lhLamp': 'Fyrvokter Bram, for å ha tent lyktene langs veien igjen.',
+    'shelf.from.banner': 'Velkomstmiddagen på torget: dagen du ble en nabo.',
+    'shelf.from.kite': 'Pip, for oppskytningsrampa.',
+    'shelf.from.bugPlush': 'Kurator Hu, for å ha åpnet museet igjen.',
+    'shelf.from.statue': 'Mumle, for hiet. Den ser sur ut. Det betyr at han liker deg.',
+    'shelf.from.coachCup': 'Trener Bo, for strømmen i Spillhallen.',
+    'shelf.from.pillowFort': 'Samfunnshuset, for storsalen.',
+    'shelf.from.townCup': 'Fire store ukesoppdrag fra oppslagstavla.',
     'shelf.from.fishTrophy': 'Fiskekonkurransen, for å slå Grumbleton.',
     'shelf.from.derbyTrophy': 'Fiskederbyet, for å fange 5 fisker på én dag.',
-    'shelf.from.coopPennants': 'Spill sammen på Festøya, for 3 merker.',
-    'shelf.from.coopTrophy': 'Spill sammen på Festøya, for 10 merker!',
-    'shelf.from.castleTrophy': 'Riddere og byggere, for Gullbønna.',
-    'shelf.from.guidesTrophy': 'Krypeførerne, en premie fra Mumle.',
     'shelf.from.puzzleTrophy': 'Gåtelåsene rundt på øya di, for å ha åpnet hver eneste en!',
+    'shelf.from.mineCup': 'Den gamle gruva, for å ha nådd bunnen.',
   },
 });
 
@@ -99,7 +73,7 @@ export class TrophyShelf {
   constructor(host) {
     this.host = host;
     const map = host.map;
-    // a tall wooden cabinet with five boards, a gold star on top
+    // a tall wooden cabinet with three boards, a gold star on top
     const g = new THREE.Group();
     const W = SHELF.w, D = SHELF.d, H = 2.6;
     g.add(mesh(box(W, H, 0.06), WOOD_DARK, 0, H / 2, -D / 2 + 0.03));
@@ -128,8 +102,7 @@ export class TrophyShelf {
 
   owned(id) { return !!this.S.deco[id]; }
 
-  /** The trophies with a spot on the shelf: every trophy you can win, and old ones you already have. */
-  slots() { return TROPHIES.filter((id) => !LEGACY.has(id) || this.owned(id)); }
+  slots() { return TROPHIES; }
 
   slotPos(i) { return { x: -SHELF.w / 2 + 0.25 + (i % COLS) * ((SHELF.w - 0.5) / (COLS - 1)), y: ROW_Y[Math.floor(i / COLS)] ?? 0.1 }; }
 
@@ -230,7 +203,7 @@ export class TrophyShelf {
     const name = has ? t(`isl.d.${id}`) : t('shelf.notYet');
     const from = has ? t(`shelf.from.${id}`) : t('shelf.still', { how: t(`shelf.from.${id}`) });
     const text = has ? `${from} (${t('shelf.count', { n: owned.indexOf(id) + 1, m: owned.length })})` : owned.length ? from : `${from} ${t('shelf.none')}`;
-    host.hud.setDialog({ who: `🏆 ${name}`, text, css: has ? '#c08a10' : '#7a7490' });
+    host.hud.setDialog({ who: `${name}`, text, css: has ? '#c08a10' : '#7a7490' });
     host.hud.setPrompt(tFor(host.player?.p, 'shelf.keys'));
     if (read) speak(`${name}. ${text}`, 'narrator');
   }

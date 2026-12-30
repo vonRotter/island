@@ -454,9 +454,4 @@ export class BonkGame {
       { key: 'arc.bonk.t3', on: 'edge' },
     ];
   }
-
-  stats() {
-    const w = this.walls;
-    return { mastery: [...[1, 2, 3].filter((n) => w >= n).map((n) => `wall${n}`), ...(this.beaten ? ['boss'] : [])], trials: w >= 1 ? ['bonk.wall'] : [] };
-  }
 }

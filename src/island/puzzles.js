@@ -302,24 +302,27 @@ export class Puzzles {
   get holds() { return this.runner ? arcadeDef(this.runner.key)?.holds || [] : []; }
 
   start(id) {
-    const host = this.host;
-    if (this.runner || host.mode !== 'walk') return;
     const replay = !!this.Z.done[id] && this.Z.cur !== id;
     const p = harder(puzzleById(id), replay ? Math.min(TOP, this.step(id) + 1) : 0);
-    this.playing = { id, replay };
+    this.play(p, { seed: 1000 + PUZZLE_IDS.indexOf(id) * 97, rewardText: replay ? '' : t('pz.reward', { prize: t(`isl.d.${p.reward.deco}`) }), onDone: (r) => this.finish(id, replay, r) });
+  }
+
+  /**
+   * Play a puzzle over the island: one of the locks above, or a job in the town (town.js: a pipe to clear, lamps to
+   * light). spec: { id, game, and the game's goal }. onDone({ solved, skipped }) once you are back; neither: left for now.
+   */
+  play(spec, { seed = 1, rewardText = '', onDone }) {
+    const host = this.host;
+    if (this.runner || host.mode !== 'walk') return false;
     host.mode = 'puzzle';
     host.hud.setCinema(true);
     host.hud.setPrompt?.('');
     host.game.audio.play('select');
     const stand = { game: host.game, key: 'puzzle', get players() { return host.players; }, state: 'play' };
-    const prize = t(`isl.d.${p.reward.deco}`);
-    this.runner = new ArcadeRunner(stand, {
-      key: p.game, embedded: true, seed: 1000 + PUZZLE_IDS.indexOf(id) * 97,
-      puzzle: { ...p, rewardText: replay ? '' : t('pz.reward', { prize }) },
-      onExit: (r) => this.later(() => this.finish(id, r)),
-    });
+    this.runner = new ArcadeRunner(stand, { key: spec.game, embedded: true, seed, puzzle: { ...spec, rewardText }, onExit: (r) => this.later(() => this.close(r, onDone)) });
     stand.camera = this.runner.camera;
     this.runner.start();
+    return true;
   }
 
   later(fn) { this.host.later(0, fn); }
@@ -329,18 +332,20 @@ export class Puzzles {
   }
 
   /** The runner closed: solved, skipped, or left for now. */
-  finish(id, r = {}) {
+  close(r, onDone) {
     const host = this.host;
     this.runner?.dispose();
     this.runner = null;
-    const replay = this.playing?.replay;
-    this.playing = null;
     host.mode = 'walk';
     host.hud.setCinema(false);
     host.game.input.clearLatches?.();
-    if (!r.solved && !r.skipped) return;
-    if (replay) { if (r.solved) this.again(id); return; }
-    this.reward(id, { skipped: !!r.skipped });
+    onDone({ solved: !!r?.solved, skipped: !!r?.skipped });
+  }
+
+  finish(id, replay, { solved, skipped }) {
+    if (!solved && !skipped) return;
+    if (replay) { if (solved) this.again(id); return; }
+    this.reward(id, { skipped });
   }
 
   /** Solved again: the next step, a few coins, and at last the top. */

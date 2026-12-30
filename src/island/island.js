@@ -11,19 +11,18 @@ import './texts/sea.js';
 import './texts/yard.js';
 import './texts/seasons.js';
 import './texts/lighthouse.js';
-import './texts/brigade.js';
-import './texts/pillowkeep.js';
+import './texts/town.js';
 import './texts/homes.js';
 import { Ranch } from './animals.js';
 import { Builder } from './build.js';
 import { Seasons } from './seasons.js';
-import { now, hourOf, since, loadIsland, owns, give, fixSlots, HOTBAR, MIN, HOUR } from './save.js';
+import { now, hourOf, since, loadIsland, give, fixSlots, HOTBAR, MIN, HOUR } from './save.js';
 import { ITEMS, TOOLS, setPictures } from './items.js';
 import { FISH, RECIPES, seaModel, makeDish, hasSeaModel } from './sea.js';
 import { thumb } from './thumbs.js';
 import { Fishing } from './fishing.js';
 import { Cafe } from './cafe.js';
-import { IslandMap, heightAt, slopeAt, SEA_Y, DIVE_BOAT, HOME, HALL, BRIDGE, ROCKFALL, BRANCHES, FINDS, FERRY } from './map.js';
+import { IslandMap, heightAt, slopeAt, SEA_Y, DIVE_BOAT, HOME, HALL, BRIDGE, ROCKFALL, BRANCHES, FINDS } from './map.js';
 import { Farm, stageOf } from './farm.js';
 import { Homes, makeHomeMats } from './homes.js';
 import { FriendsBook } from './friends.js';
@@ -37,7 +36,7 @@ import { makeZipZap } from './models/zipzap.js';
 import { NPCS, NPC_IDS, scheduleNow, makeNpcModel } from './npcs.js';
 import { IslandHud } from './hud.js';
 import { Life } from './life.js';
-import { SEASON_ICON, dayKey, dayRand, dayIndex } from './calendar.js';
+import { SEASON_ICON, dayIndex } from './calendar.js';
 import { ToastQueue } from './toasts.js';
 import { Greenhouse } from './greenhouse.js';
 import { TrophyShelf, isTrophy } from './shelf.js';
@@ -56,8 +55,6 @@ import { Surprises } from './surprise.js';
 import { TodayBoard } from './today.js';
 import './texts/village.js';
 import { Village } from './village.js';
-import { Fair } from './fair.js';
-import { OtherWorlds } from './worlds.js';
 import { IslandEvents } from './events.js';
 import { musicFor, ambienceFor } from './soundscape.js';
 import { Robot } from './robot.js';
@@ -67,16 +64,11 @@ import { IslandGames } from './games.js';
 import { Play } from './play.js';
 import { FestGame } from './festgame.js';
 import { SeeThrough } from './seethrough.js';
-import { Ferry, deliverCoopMail } from './ferry.js';
 import { Post } from './post.js';
 import { SmallTalk } from './smalltalk.js';
-import { School } from './school.js';
+import { Town } from './town.js';
 import { IslandAtlas } from './atlas.js';
-import { PassportBook } from './passport.js';
 import { Coach } from './coach.js';
-import { syncProfile } from '../core/passport.js';
-import { OUTSIDE, guestDone } from '../core/guestlink.js';
-import { MOVED, BREACH_ISLES, secondsOn } from '../core/moved.js';
 import { IslandLook } from './gfxlook.js';
 import { PARTY, itemName } from './common.js';
 import { Talk } from './talk.js';
@@ -84,9 +76,9 @@ import { Tasks } from './tasks.js';
 import { Actions } from './actions.js';
 import { Panels } from './panels.js';
 
-// The solo island: a little farming town that is also the menu to the solo games.
-// One player (with the profile's name, color and hat). Games are PLACES you walk to; some open through
-// island play (fix the bridge, clear the rockfall, befriend Mumble). Crops grow in real time, the light
+// The solo island: a quiet little town that you bring back to life.
+// One player (with the profile's name, color and hat). You arrive with the ferry, make the old cottage yours and get to
+// know the four who stayed; then newcomers arrive, one at a time (town.js). Crops grow in real time, the light
 // follows the real clock, and the townsfolk keep their own daily routines. Saved per profile in
 // roster.progress.island (see save.js). Tests can shift the clock with window.__islandTimeOffset (ms).
 
@@ -99,7 +91,7 @@ const ROOMS = [
   { id: 'hall', name: 'isl.hall', x: HALL.x, z: HALL.z, hw: 5.4, z0: HALL.z + 2.6 - HALL.d, z1: HALL.z + 2.6, tag: [5.6, 2.8] },
 ];
 // panels where Esc closes (it arrives as their [C]); anywhere else that is not walking it pauses (freezePause)
-const ESC_BACK = new Set(['bag', 'zzbench', 'shop', 'letter', 'cook', 'bench', 'shelf', 'deco', 'museum', 'album', 'board', 'journal', 'crabs', 'today', 'mystery', 'school', 'pier', 'photo', 'scope', 'post']);
+const ESC_BACK = new Set(['bag', 'zzbench', 'shop', 'letter', 'cook', 'bench', 'shelf', 'deco', 'museum', 'album', 'board', 'journal', 'crabs', 'today', 'mystery', 'jobs', 'photo', 'scope', 'post']);
 const BRANCH_RESPAWN = 15 * MIN;
 const ZZ_SCALE = 0.8; // the Zip-Zap in the hand: about half the bean's height (it was 1.55, longer than the bean)
 const SLIDE = 1.6, SLIDE_V = 5; // ground steeper than this (a cliff face) has no foothold: you slide down it, this fast
@@ -128,38 +120,6 @@ function skyAt(h) {
   return { hemi: col('hemi'), ground: col('ground'), sun: col('sun'), fog: col('fog'), water: col('water'), hi: a.hi + (b.hi - a.hi) * k, si: a.si + (b.si - a.si) * k, night: a.night + (b.night - a.night) * k };
 }
 
-const SKYHOP_LEVELS = 6; // Sky Hop (in Couch)
-const BATTLE_COUNT = BREACH_ISLES.reduce((a, b) => a + b, 0);
-
-/** Rewards the games send by mail, from the profile's game progress. */
-function gameRewards(p) {
-  const out = [];
-  const lh = p.lighthouse || {};
-  if (lh.crystals > 0) out.push({ id: 'lh1', from: 'lh', items: [['pumpkinSeed', 2]], deco: 'lhLamp' });
-  if (lh.flags?.finale) out.push({ id: 'lh2', from: 'lh', items: [['starfruitSeed', 1]], deco: 'lhTrophy' });
-  if (lh.crystals > 0) out.push({ id: 'lhc1', from: 'lh', items: [['lampCrystal', 1]] }); // milestone B3: for the museum
-  const adv = p.adventure || {};
-  if (adv.done) out.push({ id: 'adv1', from: 'adv', items: [['strawberrySeed', 3]], deco: 'flag' });
-  if (adv.done2) out.push({ id: 'adv2', from: 'adv', items: [['tomatoSeed', 3]], coins: 100 });
-  if (adv.done3) out.push({ id: 'adv3', from: 'adv', items: [['strawberrySeed', 3]], deco: 'bigPudding' }); // the whole story
-  const dh = p.duckhunt || {};
-  if (dh.best > 0) out.push({ id: 'duck1', from: 'duck', deco: 'duckTrophy', coins: 20 });
-  if (dh.bestRound >= 5) out.push({ id: 'duck2', from: 'duck', deco: 'duckGold' });
-  const hop = p.skyhop || 0;
-  if (hop >= 1) out.push({ id: 'hop1', from: 'hop', items: [['cornSeed', 2]], deco: 'kite' });
-  if (hop >= SKYHOP_LEVELS) out.push({ id: 'hop2', from: 'hop', deco: 'hopTrophy' });
-  if (p.castleCampaign?.won?.some(Boolean)) out.push({ id: 'castle1', from: 'castle', items: [['pumpkinSeed', 1]], deco: 'banner' });
-  const gs = (p.guides?.stars || []).reduce((a, b) => a + (b || 0), 0);
-  if (gs >= 3) out.push({ id: 'guides1', from: 'guides', items: [['radishSeed', 5]], deco: 'statue' });
-  const br = p.breach || {};
-  if (br.bestBattles >= BREACH_ISLES[0]) out.push({ id: 'breach1', from: 'breach', deco: 'bugPlush', coins: 30 });
-  if (br.done) out.push({ id: 'breach2', from: 'breach', items: [['starfruitSeed', 1]], deco: 'mechStatue', coins: 100 });
-  const ks = p.keepSolo || {};
-  if (ks.act1) out.push({ id: 'ks1', from: 'keepsolo', deco: 'pillowFort', coins: 40 }); // Pillow Keep Solo: Big Teddy (Act 1) asleep
-  if (ks.final) out.push({ id: 'ks2', from: 'keepsolo', items: [['starfruitSeed', 1]], deco: 'featherTrophy', coins: 120 }); // the Sleepy Sheep (Act 4)
-  return out;
-}
-
 const _sv = new THREE.Vector3();
 const _bean = new THREE.Vector3();
 /** Screen pixels of a world point (the same math as UI.place). */
@@ -167,8 +127,6 @@ function screenAt(pos, cam) {
   _sv.copy(pos).project(cam);
   return { x: ((_sv.x + 1) / 2) * window.innerWidth, y: ((1 - _sv.y) / 2) * window.innerHeight };
 }
-
-const visited = (save, id) => !!save.visited?.[id];
 
 export class SoloIslandScene extends BaseScene {
   // hold to toggle ("Help me play", input.js): decorating's "hold [A]: next thing" (a tap turns): a double tap holds
@@ -242,8 +200,6 @@ export class SoloIslandScene extends BaseScene {
     this.camTarget = new THREE.Vector3();
 
     this.buildDynamic();
-    this.ferry = new Ferry(this); // the Party Pier: the ferry to play together, and the badge board
-    this.school = new School(this); // the school house: the learning games, saved per profile
     this.ranch = new Ranch(this);
     this.builder = new Builder(this);
     this.shelf = new TrophyShelf(this); // game trophies on a shelf in the cottage, with a close-up view (shelf.js)
@@ -256,9 +212,8 @@ export class SoloIslandScene extends BaseScene {
     this.tour = new Tournament(this);
     this.homes = new Homes(this); // everyone's front door (milestone C)
     this.friends = new FriendsBook(this); // hearts, birthdays and favorite gifts (milestone C)
-    this.journal = new Journal(this); // Friends, Tasks, Calendar, Fish log, Museum and Passport in one book with tabs
-    this.coach = new Coach(this, { fromGame }); // Coach Bo in the Game Hall and the genre passport (core/passport.js)
-    this.passport = new PassportBook(this); // the journal's Passport tab
+    this.journal = new Journal(this); // Friends, Tasks, Calendar, Fish log, Museum and Town in one book with tabs
+    this.coach = new Coach(this); // Coach Bo, once the Game Hall is his (coach.js)
     this.crabs = new CrabCare(this); // crab friends: help crabs, Crab Cove, a crab who follows you (crabs.js)
     this.zipzap = new ZipZap(this); // Pip's Zip-Zap: rocks, grass and trees to zap, the beam, the scan, upgrades
     this.hops = new Hops(this); // jumping: stepping stones, hidden areas with chests, hop trails and races
@@ -273,8 +228,7 @@ export class SoloIslandScene extends BaseScene {
     this.events = new IslandEvents(this); // rare weather events and the seasonal mystery (events.js)
     this.robot = new Robot(this); // Bolt, Pip's chore robot after the greenhouse (robot.js)
     this.odd = new Odd(this); // the odd-adventure round: behaviour modes, the magic ball and what comes slowly after (odd.js)
-    this.fair = this.odd.add(new Fair(this)); // the fairground (fair.js)
-    this.worlds = this.odd.add(new OtherWorlds(this)); // what you did in the guest games shows on the island (worlds.js)
+    this.town = this.odd.add(new Town(this)); // who lives here, the camp, what is broken, the jobs and the community house (town.js)
     this.todayBoard = new TodayBoard(this); // the Today board and the tomorrow hooks (today.js)
     this.games = new IslandGames(this); // skipping stones, kites, hide-and-seek, snowballs, leaf piles
     this.festGame = new FestGame(this); // the festivals' catching games
@@ -292,7 +246,8 @@ export class SoloIslandScene extends BaseScene {
     const place = this.map.places.find((p) => p.key === fromGame) || (S.last.place && !since(S.last.at, 6 * HOUR) && this.map.places.find((p) => p.id === S.last.place));
     this.spawnAt = place ? (place.face ? { x: place.door.x + place.face.x * 0.7, z: place.door.z + place.face.z * 0.7 } : { x: place.door.x, z: place.door.z + 1.2 }) : { x: HOME.x + 0.8, z: HOME.z + 4.2 };
     if (fromGame === 'dive') this.spawnAt = { x: DIVE_BOAT.x - 1.0, z: DIVE_BOAT.z + 1.0 };
-    if (fromGame === 'ferry') this.spawnAt = { x: FERRY.jetty.x0 + 1.2, z: FERRY.jetty.z }; // home from playing together
+    const arrive = this.town.arrivalSpot();
+    if (arrive) this.spawnAt = arrive; // (the first day: off the ferry)
     if (this.players.length) this.spawn(this.players[0]);
     S.last.place = null;
     this.photo.check();
@@ -307,8 +262,7 @@ export class SoloIslandScene extends BaseScene {
       this.later(0.8, () => this.game.ui.toast(t('isl.t.got', { item: `${n} × ${t('dive.title')}` }), 1800));
       S.sea.haul = null;
     }
-    if (guestDone(this.profile?.id, MOVED.cave).includes('beaten') && secondsOn(this.profile.id, MOVED.cave, dayKey(Date.now()))) this.caveCrystal();
-    if (!S.intro) this.later(0.9, () => this.startIntro());
+    if (!S.intro) this.later(0.9, () => this.town.startIntro());
     else if (S.mail.length) this.later(1.2, () => this.mailToast());
     this.updateSound(0, true); // calm island music and ambience (soundscape.js)
     this.look = new IslandLook(this); // the graphics looks that are on (core/gfx.js): glow, wind, softer light, miniature
@@ -344,7 +298,6 @@ export class SoloIslandScene extends BaseScene {
     // place labels (game names on their signs)
     this.placeTags = this.map.places.map((pl) => {
       const el = this.game.ui.label('label isl-tag');
-      if (pl.room === 'fair') return { pl, el, pos: new THREE.Vector3(pl.door.x, heightAt(pl.door.x, pl.door.z), pl.door.z + 1.7) }; // (on the ground before it: the place itself stays in view)
       return { pl, el, pos: new THREE.Vector3(pl.door.x, heightAt(pl.door.x, pl.door.z) + (pl.cabinet !== undefined ? 3.8 : 2.6), pl.door.z) };
     });
     this.markEl = this.game.ui.label('label isl-mark');
@@ -383,7 +336,8 @@ export class SoloIslandScene extends BaseScene {
       const model = makeNpcModel(id);
       const at = now();
       const s = scheduleNow(id, at, this.save);
-      const n = { id, def: NPCS[id], model, x: s.spot.x, z: s.spot.z, y: 0, route: [], spotName: s.name, sleep: s.sleep, wantIn: s.inside, wantSpot: s.spot, inside: s.inside, moving: false, wanderT: 2, hop: 0 };
+      const n = { id, def: NPCS[id], model, gone: false, off: false, get away() { return this.off || this.gone; }, set away(v) { this.off = v; }, // (gone: does not live here yet, town.js)
+        x: s.spot.x, z: s.spot.z, y: 0, route: [], spotName: s.name, sleep: s.sleep, wantIn: s.inside, wantSpot: s.spot, inside: s.inside, moving: false, wanderT: 2, hop: 0 };
       model.group.position.set(n.x, heightAt(n.x, n.z), n.z);
       model.face?.(0, 1);
       this.scene.add(model.group);
@@ -453,8 +407,6 @@ export class SoloIslandScene extends BaseScene {
     for (const id of this.asks.seasonCheck()) this.game.ui.toast(t('isl.ask.season', { name: t(`isl.npc.${id}`), list: askList(this.asks.need(id, this.save.quests[id].n)) }), 5000);
     const at = now();
     this.lock.prepare(at); // (first: a locked event played late changes today's calendar)
-    // the genre passport: what island life shows (a first harvest, yard pieces, chests found, dishes served...)
-    if ((this.ppT = (this.ppT || 0) + 1) % 5 === 0) syncProfile(this.game, { quiet: false });
     fixSlots(this.save); // every stack keeps its own slot (a full bag sends extras to the chest)
     this.farm.tick(at);
     // tutorial: a crop became ripe
@@ -579,7 +531,7 @@ export class SoloIslandScene extends BaseScene {
 
   /** True while a full panel (or the bag) covers the screen: the toast queue waits. */
   get panelOpen() {
-    return this.hud.panel.style.display !== 'none' || ['bag', 'zzbench', 'shop', 'letter', 'cook', 'log', 'bench', 'cal', 'menu', 'photo', 'album', 'museum', 'sail', 'board', 'tourEnd', 'festival', 'journal', 'crabs', 'map', 'school', 'pier', 'shelf', 'today', 'mystery', 'post'].includes(this.mode) || !!this.helpEl || !!this.story?.fest;
+    return this.hud.panel.style.display !== 'none' || ['bag', 'zzbench', 'shop', 'letter', 'cook', 'log', 'bench', 'cal', 'menu', 'photo', 'album', 'museum', 'sail', 'board', 'tourEnd', 'festival', 'journal', 'crabs', 'map', 'jobs', 'shelf', 'today', 'mystery', 'post'].includes(this.mode) || !!this.helpEl || !!this.story?.fest;
   }
 
   picture3d(key, make) {
@@ -654,28 +606,10 @@ export class SoloIslandScene extends BaseScene {
     return { bridge: U.bridge, mine: U.mine, burrow: U.burrow, cafe: this.save.cafe.repaired };
   }
 
+  /** Letters and news that came while you were away. */
   checkRewards() {
-    const S = this.save;
-    for (const r of gameRewards(this.game.roster.progress)) {
-      if (S.rewards[r.id]) continue;
-      S.rewards[r.id] = true;
-      S.mail.push(r);
-    }
-    deliverCoopMail(this.profile?.id, S); // gifts for playing together on the shared island (core/coop.js)
     this.post.arrive(); // letters from the other children (core/post.js)
     this.smalltalk.arrive(); // news to tell the villagers
-    this.markDirty();
-  }
-
-  /** Crystal Caves won, and played today: once a day, Keeper Bram sends a crystal you found (new kinds first). */
-  caveCrystal() {
-    const S = this.save, today = dayKey();
-    if (!S.museum) S.museum = { got: {}, steps: 0 };
-    if (S.museum.caveDay === today) return;
-    S.museum.caveDay = today;
-    const kinds = ['roseQuartz', 'skyTopaz', 'sunCitrine'];
-    const id = kinds.find((k) => !S.museum.got[k] && !owns(S, k) && !S.mail.some((m) => m.items?.[0]?.[0] === k)) || kinds[Math.floor(dayRand(`cave:${today}`) * 3)];
-    S.mail.push({ id: 'cave', from: 'cave', items: [[id, 1]] });
     this.markDirty();
   }
 
@@ -714,43 +648,29 @@ export class SoloIslandScene extends BaseScene {
 
   // ---------- places ----------
 
+  /** The small line under a place's name: your best at a cabinet, what is going on at a landmark. */
   placeInfo(pl) {
-    const p = this.game.roster.progress;
-    if (OUTSIDE[pl.guest]) return t('isl.guestOut');
-    if (pl.guest) return t('isl.guest') + this.worlds.cabinetInfo(pl.guest);
-    if (pl.arcade) return this.arcade.info(pl.key); // a classic game's cabinet: your best (arcade.js)
-    switch (pl.key) {
-      case 'lighthouse': return p.lighthouse?.flags?.finale ? t('isl.best.lhDone') : p.lighthouse ? t('isl.best.lh', { n: p.lighthouse.crystals || 0 }) : t('isl.best.new');
-      case 'adventure': return p.adventure?.done3 ? t('isl.best.adv3') : p.adventure?.done2 ? t('isl.best.adv2') : p.adventure?.done ? t('isl.best.adv1') : p.adventure ? t('isl.best.adv', { n: p.adventure.scene || 1 }) : t('isl.best.new');
-      case 'duckhunt': return p.duckhunt?.best ? t('isl.best.duck', { n: p.duckhunt.best }) : t('isl.best.new');
-      case 'platformer': return p.skyhop ? t('isl.best.hop', { n: p.skyhop, m: SKYHOP_LEVELS }) : t('isl.best.new');
-      case 'castle': { const w = (p.castleCampaign?.won || []).filter(Boolean).length; return w ? t('isl.best.castle', { n: w }) : t('isl.best.new'); }
-      case 'guides': { const s = (p.guides?.stars || []).reduce((a, b) => a + (b || 0), 0); return s ? t('isl.best.guides', { n: s }) : t('isl.best.new'); }
-      case 'breach': return p.breach?.done ? t('isl.best.breachDone') : p.breach?.bestBattles ? t('isl.best.breach', { n: p.breach.bestBattles, m: BATTLE_COUNT }) : t('isl.best.new');
-      case 'school': return this.school.info();
-      case 'keepsolo': return p.keepSolo ? t('isl.best.ks', { n: p.keepSolo.acts }) : t('isl.best.new');
-      default: return visited(this.save, pl.id) ? '' : t('isl.best.new');
-    }
+    return pl.cabinet !== undefined ? (this.placeOpen(pl) ? this.arcade.info(pl.key) : t('town.noPower')) : this.town.placeInfo(pl);
   }
 
   placeOpen(pl) {
+    if (pl.cabinet !== undefined) return this.town.lives('coach'); // (the Game Hall has no power until Coach Bo moves in)
     return !pl.lock || !!this.save.unlocks[pl.lock];
   }
 
-  /** Go in: start the place's game (launch: { key, opts } instead, e.g. a game picked in the school house). */
-  enterPlace(pl, launch = null) {
+  /** What a place is called. */
+  placeName(pl) { return t(pl.cabinet !== undefined ? `game.${pl.key}` : `place.${pl.id}`); }
+
+  /** Play a Game Hall cabinet's classic game (you come back to it). */
+  enterPlace(pl) {
     if (this.launching) return;
-    if (pl.school && !launch) { this.school.open(); return; } // the school house: pick a learning game first
     this.launching = true;
     const S = this.save;
     S.last = { place: pl.id, at: now() };
     S.visited = { ...(S.visited || {}), [pl.id]: true };
     this.dirty = true;
     this.flush();
-    if (pl.guest) this.game.launchGuest(pl.guest);
-    else if (launch) this.game.startGame(launch.key, launch.opts || {});
-    else if (MOVED[pl.key]) this.game.launchGuest(MOVED[pl.key]);
-    else this.game.startGame(pl.key, pl.opts || {});
+    this.game.startGame(pl.key);
   }
 
   // ---------- frame ----------
@@ -953,12 +873,12 @@ export class SoloIslandScene extends BaseScene {
     const P = W && W.fy > this.map.floorAt(W.x, W.z, this.save.unlocks.bridge) + 1.0 ? null : W;
     const S = this.save;
     const cam = this.camera;
-    // cabinets and the fairground's attractions: only the nearest one gets a label (for the hall, else the building's own name)
+    // the cabinets: only the nearest one gets a label (else the hall's own name)
     let cab = null, cd = 3.2;
-    for (const tg of this.placeTags) if (tg.pl.cabinet !== undefined && P && (P.z > tg.pl.z || tg.pl.room === 'fair')) { // (not through the back wall)
+    for (const tg of this.placeTags) if (tg.pl.cabinet !== undefined && P && P.z > tg.pl.z) { // (not through the back wall)
       const d = Math.hypot(P.x - tg.pl.door.x, P.z - tg.pl.door.z); if (d < cd) { cd = d; cab = tg; } }
     for (const { R, el, pos } of this.roomTags) {
-      if (!P || cab?.pl.room === R.id || Math.hypot(P.x - R.x, P.z - R.z) >= 12) { el.style.display = 'none'; continue; }
+      if (!P || cab || Math.hypot(P.x - R.x, P.z - R.z) >= 12) { el.style.display = 'none'; continue; }
       const html = esc(t(R.name));
       if (el.innerHTML !== html) el.innerHTML = html;
       this.game.ui.place(el, pos, cam);
@@ -968,8 +888,8 @@ export class SoloIslandScene extends BaseScene {
       const pl = tg.pl;
       const vis = P && (pl.id !== 'burrow' || S.unlocks.burrow) && Math.hypot(P.x - pl.door.x, P.z - pl.door.z) < 11 && (pl.cabinet === undefined || tg === cab);
       if (!vis) { tg.el.style.display = 'none'; continue; }
-      const sub = this.placeOpen(pl) ? this.placeInfo(pl) : t(`isl.locked.${pl.lock}`);
-      const html = `${esc(t(`game.${pl.key}`))}${sub ? `<small>${esc(sub)}</small>` : ''}`;
+      const sub = this.placeInfo(pl);
+      const html = `${esc(this.placeName(pl))}${sub ? `<small>${esc(sub)}</small>` : ''}`;
       if (tg.el.innerHTML !== html) { tg.el.innerHTML = html; tg.size = null; }
       this.game.ui.place(tg.el, tg.pos, cam);
       if (tg.el.style.display === 'none') continue;
@@ -1124,9 +1044,8 @@ export class SoloIslandScene extends BaseScene {
         case 'map': break; // the treasure map from a bottle (surprise.js closes it)
         case 'game': this.games.updateMode(inp, dt); break; // a mini-game with its own controls (games.js)
         case 'puzzle': this.puzzles.update(dt); break; // a puzzle lock, played over the island (puzzles.js)
-        case 'school': this.school.update(panel, dt); break; // the school house's game picker (school.js)
+        case 'jobs': this.town.board.updatePanel(panel, dt); break; // the notice board (board.js)
         case 'post': this.post.update(panel, dt); break; // writing and reading letters (post.js)
-        case 'pier': this.ferry.updateBoard(inp, dt); break; // the Party Pier's badge board (ferry.js)
         case 'spell': case 'teleport': case 'tea': case 'watch': case 'oddgame': case 'glimpse': case 'paint': this.odd.updateMode(this.mode, inp, panel, dt); break; // the odd-adventure round's own modes (odd.js)
         default: {
           this.movePlayer(emo ? NO_INPUT : inp, dt);
@@ -1173,8 +1092,6 @@ export class SoloIslandScene extends BaseScene {
     this.bagUi.tick();
     this.tour.update(dt);
     this.story.update(dt);
-    this.ferry.update(dt);
-    this.school.update3d(dt);
     this.updatePlayerLook(dt);
     if (this.mode !== 'walk' && this.emotes.anyOpen()) this.emotes.closeAll(); // (a scene or a panel took over)
     this.emotes.update(dt); // after the beans' own update: the emote moves add to their pose

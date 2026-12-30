@@ -4,29 +4,32 @@ import { markA11y } from '../core/outline.js';
 import { hourOf, give } from './save.js';
 import { dayKey, dayIndex, dayRand } from './calendar.js';
 import { heightAt, FIELD } from './map.js';
-import { makePup, makeWarmStones, makeGlowDisc, freeFused } from './models/worlds.js';
+import { lives, NEWCOMERS } from './residents.js';
+import { makePup, makeWarmStones, makeGlowDisc, freeFused } from './models/pup.js';
 
-// The Cinderpup (from Soulspire, worlds.js): a little fire dog that lives by the cottage. It wanders about and naps, runs
-// up when you come home, likes being petted (the first time each day it likes you a little more), has a name you pick, and
+// The ember pup: a little fire dog that sleeps by the camp fire (camp.js). It wanders about and naps, runs up when it
+// sees you, likes being petted (the first time each day it likes you a little more), has a name you pick, and
 // comes for walks: it trots behind you, hops when you hop, and its tail lights the way after dark (a soft disc on the
 // ground, not a real light). Friends since three days, it digs something up on a walk, once a day. At night it sleeps in
 // its ring of warm stones.
-// What later wins add: a stone glows for each rival sent away and its light reaches further; the last fight: a golden
-// tail, a small hearth and two finds a day; level 10: it somersaults when you jump.
-// Save (S.from.pup): { name, pts, day (petted last), with (on a walk), find: { day, n } }.
+// It grows with the island: a stone of its bed glows for each newcomer who settles and its light reaches further; when all
+// four live here it gets a golden tail, a small hearth and two finds a day. A very good friend somersaults when you jump.
+// Save (S.pup): { name, pts, day (petted last), with (on a walk), find: { day, n } }.
 
 const NAMES = 4;
 const BEHIND = 2.0; // how far behind you it trots (behind a crab friend, if one comes too)
 const NIGHT = [21.5, 6.5];
-const FRIEND = 3; // days petted before it digs things up
+const FRIEND = 3, BEST = 10; // days petted before it digs things up; before it somersaults
+const STONES = ['mint', 'moon', 'amber'];
 const FINDS = [['wildBerry', 2], ['oldcoin', 1], ['wood', 2], ['seaShell', 1], ['coins', 15], ['stone', 2], ['goldenAcorn', 1], ['mysterySeed', 1]];
 
 const lerpAngle = (a, b, k) => a + Math.atan2(Math.sin(b - a), Math.cos(b - a)) * k;
 
 export class EmberPup {
-  constructor(host, worlds) {
+  /** bed: where its warm stones lie. */
+  constructor(host, bed) {
     this.host = host;
-    this.worlds = worlds;
+    this.bed = bed;
     this.g = null;
     this.t = 0;
     this.trail = [];
@@ -36,12 +39,11 @@ export class EmberPup {
     this.walkT = 0;
   }
 
-  get F() { return this.worlds.F; }
   /** Its save part (mended if needed). */
   get P() {
-    const F = this.F;
-    if (!F.pup || typeof F.pup !== 'object') F.pup = {};
-    const p = F.pup;
+    const S = this.host.save;
+    if (!S.pup || typeof S.pup !== 'object') S.pup = {};
+    const p = S.pup;
     if (!Number.isInteger(p.name) || p.name < 0 || p.name >= NAMES) p.name = -1;
     if (!(p.pts >= 0)) p.pts = 0;
     if (!p.find || typeof p.find !== 'object') p.find = { day: '', n: 0 };
@@ -49,9 +51,9 @@ export class EmberPup {
   }
 
   get name() { const n = this.P.name; return n < 0 ? t('pup.any') : t(`pup.name.${n}`); }
-  has(e) { return this.worlds.has('soulspire', e); }
-  /** Its bed. */
-  get bed() { return this.worlds.at('soulspire'); }
+  /** The stones that glow: one for each newcomer who settled (the last one brings the golden tail). */
+  get lit() { return STONES.slice(0, NEWCOMERS.filter((id) => lives(this.host.save, id)).length); }
+  get golden() { return NEWCOMERS.every((id) => lives(this.host.save, id)); }
   get friend() { return this.P.pts >= FRIEND; }
   night(h = this.host.forceHour ?? hourOf()) { return h >= NIGHT[0] || h < NIGHT[1]; }
 
@@ -59,13 +61,13 @@ export class EmberPup {
   build() {
     const host = this.host, B = this.bed;
     freeFused(this.stones); this.stones?.removeFromParent();
-    this.stones = makeWarmStones(['morrow', 'quill', 'tansy'].filter((id) => this.has(id)), this.has('spire'));
+    this.stones = makeWarmStones(this.lit, this.golden);
     this.stones.position.set(B.x, heightAt(B.x, B.z), B.z);
     markA11y(this.stones, 'item');
     host.scene.add(this.stones);
-    if (this.g && this.grown !== this.has('spire')) { freeFused(this.g); this.g.removeFromParent(); this.g = null; }
+    if (this.g && this.grown !== this.golden) { freeFused(this.g); this.g.removeFromParent(); this.g = null; }
     if (!this.g) {
-      this.grown = this.has('spire');
+      this.grown = this.golden;
       this.g = makePup(this.grown);
       this.g.scale.setScalar(1.3);
       markA11y(this.g, 'item');
@@ -162,10 +164,10 @@ export class EmberPup {
 
   // ---------- what it reacts to ----------
 
-  /** You jumped: it hops too, or somersaults (level 10). */
+  /** You jumped: it hops too, or somersaults (a very good friend). */
   onJump(P) {
     if (!this.g?.visible || this.state === 'sleep' || Math.hypot(P.x - this.x, P.z - this.z) > 6 || this.flip > 0) return;
-    if (this.has('lvl10')) this.flip = 0.75; else this.hop = Math.max(this.hop || 0, 1);
+    if (this.P.pts >= BEST) this.flip = 0.75; else this.hop = Math.max(this.hop || 0, 1);
   }
 
   /** An emote near it (island.reactToEmote): 1 when it answered. */
@@ -189,7 +191,7 @@ export class EmberPup {
       return;
     }
     if (p.find.day !== today) p.find = { day: today, n: 0 };
-    if (!this.friend || p.find.n >= (this.has('spire') ? 2 : 1)) return;
+    if (!this.friend || p.find.n >= (this.golden ? 2 : 1)) return;
     if (P.moving > 0.1) this.walkT += dt;
     if (this.walkT > 25 && P.moving < 0.1 && host.mode === 'walk' && Math.hypot(P.x - this.x, P.z - this.z) < 4 && host.map.pathDist(this.x, this.z) > 0.8 && !host.map.deckAt(this.x, this.z, true)) { this.walkT = 0; this.dig = 1.5; host.game.audio.play('land'); }
   }
@@ -317,7 +319,7 @@ export class EmberPup {
     // its light on the ground after dark
     const dark = this.host.night || 0;
     if (dark > 0.05) {
-      const D = this.disc, r = (asleep ? 1.6 : 2.1) + 0.45 * ['morrow', 'quill', 'tansy'].filter((id) => this.has(id)).length + (this.grown ? 0.5 : 0);
+      const D = this.disc, r = (asleep ? 1.6 : 2.1) + 0.45 * this.lit.length + (this.grown ? 0.5 : 0);
       D.visible = true;
       D.position.set(this.x, y + 0.05, this.z);
       D.scale.setScalar(r * (1 + Math.sin(T * 5) * 0.02));

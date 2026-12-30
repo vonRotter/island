@@ -4,16 +4,15 @@ import { toon } from '../core/palette.js';
 import { makeTree, makeRock, makeBush, makeMushroom, seeded } from '../core/world.js';
 import { makeShip } from './oldfriends.js';
 import {
-  mesh, box, cyl, ico, cone, WOOD, WOOD_DARK, makeCottage, makeStore, makeLighthouse, makeTent, makeBalloon, makeMine, makeRockfall,
+  mesh, box, cyl, ico, cone, WOOD, WOOD_DARK, makeCottage, makeStore, makeLighthouse, makeMine, makeRockfall,
   makeKeepTower, makeBurrow, makeCastleGate, makeHall, makeLaunchPad, makeBridge, makeFence, makeLamp, makeSign, makeBench, makeBarrel,
   makeCrate, makeMailbox, makeShippingBin, makeWell, makeFountain, makeNoticeBoard, makeBunting, makeCafe, makeBarn, makePier, makeBuoy, makeDiveBoat,
   makeRowboat, makeTelescope, makeCrop, sph, roofGeo, makeBoardwalk,
 } from './models/island.js';
 import { isle2Height, ISLE2_SPOTS } from './isle2geo.js';
-import { makeGarage } from './models/brigade.js';
+import { makeGarage } from './models/workshop.js';
 import { POND, inKeepClear, CLIFF_WALLS, WALL_R, PUZZLE_DOORS } from './hopdata.js';
-import { CLOTH, makeAttraction, makeFairSign, makeFairPost } from './models/fair.js';
-import { makeSchool } from './school.js';
+import { makeSchool } from './models/school.js';
 import { makeFerry } from './models/ferry.js';
 import { ARCADE } from '../arcade/defs.js';
 import { makeArcadeEmblem } from '../arcade/emblems.js';
@@ -21,12 +20,12 @@ import { screenMaterial } from '../arcade/screens.js';
 
 // The hand-made island town. North is -z (the cliffs), south is +z (the beach and the dock), the camera
 // looks north. A river runs from the waterfall in the cliffs down to the sea and cuts off the west bank
-// (castle and keep) until the old bridge is repaired.
+// (the community house and the weaver's tower) until the old bridge is repaired.
 //
-//   west bank (forest, castle gate, Pillow Keep) | river | home + farm, Aunt Hazel, kite hill (balloon),
-//   village square (store, fountain, game hall), Pip's launch pad, fairground tent, mine in the cliffs,
-//   grumble meadow (burrow), the mech garage on the east hill, lighthouse point, beach with the café,
-//   the dock and the pirate ship.
+//   west bank (forest, the community house, the weaver's tower) | river | home + farm, Aunt Hazel, kite hill,
+//   village square (store, fountain, game hall), the launch pad, the newcomers' camp, the mine in the cliffs,
+//   grumble meadow (burrow), the workshop on the east hill, lighthouse point, beach with the café,
+//   the ferry's jetty, the dock and Grumbleton's ship.
 
 const A = 60, B = 46; // island half size (super-ellipse)
 export const SEA_Y = -0.45;
@@ -54,8 +53,7 @@ export const WELL = { x: -6.35, z: -5.2 };
 export const HAZEL_HOME = { x: -2, z: -27 };
 export const PLAZA = { x: 12, z: -5, r: 7.5 };
 export const STORE = { x: 12, z: -16.4 };
-// The Game Hall: d deep (local z from 2.5 - d at the back wall to 2.5 at the open front; cz is the middle). It grew
-// 1.2 m at the back for a third guest cabinet on each side wall (Soulspire, and Beanopocene on the left).
+// The Game Hall: d deep (local z from 2.5 - d at the back wall to 2.5 at the open front; cz is the middle).
 export const HALL = { x: 27, z: -15, d: 6.2, cz: -0.6 };
 export const PAD = { x: 40, z: -16 };
 /**
@@ -63,60 +61,39 @@ export const PAD = { x: 40, z: -16 };
  * door: where you stand to play; face: from the cabinet toward you.
  */
 export const HALL_CABS = ARCADE.map((g, i) => ({ key: g.key, color: g.color, accent: g.accent, i, x: -4.4 + i * 1.1, z: -3.15, rot: 0, door: { x: -4.4 + i * 1.1, z: -2.05 }, face: { x: 0, z: 1 } }));
-/**
- * The fairground (fair.js, models/fair.js): the one place where the guest games start, an attraction for each, along the
- * road from the square to the Laser Ducks tent. key: the game; r: kept free of the random trees and spawns; dx, dz: where
- * you stand to go in (the two south of the road have their name boards, and their ways in, on the road's side).
- */
-export const FAIRGROUND = { x: 22.5, z: 12.2, sign: { x: 20.6, z: 5.3 } };
-export const FAIR = [
-  { key: 'beanopocene', x: 15.4, z: 7.2, r: 2.4, dz: 2.6 },
-  { key: 'starlite', x: 18.9, z: 7.9, r: 2.2, dz: 1.7 },
-  { key: 'foothold', x: 22.4, z: 8.3, r: 2.2, dz: 1.7 },
-  { key: 'tachyon', x: 26.0, z: 8.7, r: 2.5, dx: 0.5, dz: 2.6 },
-  { key: 'soulspire', x: 29.6, z: 9.2, r: 2.2, dz: 2.1 },
-  { key: 'tenning', x: 20.6, z: 19.2, r: 3.2, dz: -2.8 },
-  { key: 'starhop', x: 26.6, z: 20.6, r: 3.0, dx: -1.3, dz: -3.3 },
-];
-/** The striped posts the strings of flags hang from: [x, z] pairs, one on each side of the road. */
-const FAIR_POSTS = [[[12.9, 9.0], [11.9, 13.2]], [[27.9, 12.0], [28.6, 18.2]]];
-const inFair = (x, z) => FAIR.some((s) => Math.hypot(x - s.x, z - s.z) < s.r + 0.6 || Math.hypot(x - s.x - (s.dx || 0), z - s.z - s.dz) < 2.2); // (each one, and the ground before its way in)
-// where the guest games' cabinets stood in the Game Hall until they got a house: the random trees still keep clear of
-// these (buildNature), so every other tree on the island stays where it was
-const OLD_GUEST_AT = [[-1, 0.45], [-1, 1.85], [1, 0.45], [1, 1.85], [1, -0.95], [-1, -0.95]].map(([s, z]) => ({ x: HALL.x + s * 4.72, z: HALL.z + z, r: 5.5 }));
+/** The market meadow: a clean lawn along the road from the square to the camp: no random trees or bushes on it. */
+const LAWN = [[15.4, 7.2, 2.4, 0, 2.6], [18.9, 7.9, 2.2, 0, 1.7], [22.4, 8.3, 2.2, 0, 1.7], [26.0, 8.7, 2.5, 0.5, 2.6], [29.6, 9.2, 2.2, 0, 2.1], [20.6, 19.2, 3.2, 0, -2.8], [26.6, 20.6, 3.0, -1.3, -3.3]];
+const onLawn = (x, z) => LAWN.some(([a, b, r, dx, dz]) => Math.hypot(x - a, z - b) < r + 0.6 || Math.hypot(x - a - dx, z - b - dz) < 2.2);
+// ground by the Game Hall that the random trees keep clear of (changing this would move every other tree)
+const OLD_CLEAR = [[-1, 0.45], [-1, 1.85], [1, 0.45], [1, 1.85], [1, -0.95], [-1, -0.95]].map(([s, z]) => ({ x: HALL.x + s * 4.72, z: HALL.z + z, r: 5.5 }));
 export const BRIDGE = { x: -24.2, z: -19, len: 11.5 };
 export const ROCKFALL = { x: 26, z: -32.4 };
 export const PIER = { x: 4, z0: 40.5, len: 19 };
-// The Party Pier (ferry.js): a short jetty off the east side of the pier, near the beach, with the ferry to
-// the shared island at its end (clear of the dive boat on the west side, the pirate ship and its gangplank
-// further out, and Grumbleton's sailboat at the pier's end); the badge board stands on the beach by it.
-export const FERRY = { x: 10.9, z: 47.2, y: -0.72, jetty: { x0: PIER.x + 1.45, x1: 8.4, z: 47.2, hw: 0.7 }, board: { x: 8.9, z: 42.1 } };
+// The ferry's jetty: a short one off the east side of the pier, near the beach (clear of the dive boat on the west
+// side, the ship and its gangplank further out, and Grumbleton's sailboat at the pier's end). You came here with it,
+// and so does everyone who comes after you (town.js).
+export const FERRY = { x: 10.9, z: 47.2, y: -0.72, jetty: { x0: PIER.x + 1.45, x1: 8.4, z: 47.2, hw: 0.7 } };
 
 /**
- * Game places. door: where you stand to enter. lock: an unlock flag in save.unlocks (closed until set).
- * key: game key in GAMES (or guest: a guest game name).
+ * The island's landmarks. door: where you stand to use one (what a place does: town.js). lock: an unlock flag in
+ * save.unlocks (closed until set).
  */
 export const PLACES = [
-  { id: 'lighthouse', key: 'lighthouse', x: 44, z: 26.5, door: { x: 44, z: 30.2 } },
-  { id: 'ship', key: 'adventure', x: 11.5, z: 54, door: { x: 5.2, z: 54 } },
-  { id: 'tent', key: 'duckhunt', x: 34, z: 11.5, door: { x: 34, z: 15.4 } },
-  { id: 'balloon', key: 'platformer', x: 8, z: -26, door: { x: 8, z: -23.8 } },
-  { id: 'mine', key: 'cave', x: 26, z: cliffZ(26) - 0.2, door: { x: 26, z: -31.6 }, lock: 'mine' },
-  { id: 'keep', key: 'keepsolo', x: -45, z: 7.5, door: { x: -45, z: 11.4 }, lock: 'bridge' }, // Pillow Keep Solo (the co-op Pillow Keep stays on the shared island)
-  { id: 'castle', key: 'castle', opts: { mode: 'campaign' }, x: -44, z: -25, door: { x: -44, z: -22.6 }, lock: 'bridge' },
-  { id: 'burrow', key: 'guides', x: 47, z: -23, door: { x: 47, z: -19.6 }, lock: 'burrow' },
-  { id: 'garage', key: 'breach', x: 46, z: 3.2, door: { x: 46, z: 6.8 } }, // Bean Brigade's mech garage on the east hill
-  // the school house on the meadow south-west of the square: its door opens the learning games' picker (school.js)
-  { id: 'school', key: 'school', school: true, x: -1.5, z: 16.2, door: { x: -1.5, z: 19.6 } },
-  // the Game Hall's cabinets: the nine classic games (arcade: src/arcade), and the fairground's attractions: the guest
-  // games (their ids are the game names: saves remember the last place). cabinet: one of several side by side in a
-  // building (room: which one)
-  ...HALL_CABS.map((cb, i) => ({
-    id: `arc-${cb.key}`, key: cb.key, arcade: true, room: 'hall',
-    x: HALL.x + cb.x, z: HALL.z + cb.z, door: { x: HALL.x + cb.door.x, z: HALL.z + cb.door.z }, face: cb.face, cabinet: i,
-  })),
-  ...FAIR.map((s, i) => ({ id: s.key, key: s.key, guest: s.key, room: 'fair', x: s.x, z: s.z, door: { x: s.x + (s.dx || 0), z: s.z + s.dz }, cabinet: i })),
+  { id: 'lighthouse', x: 44, z: 26.5, door: { x: 44, z: 30.2 } },
+  { id: 'ship', x: 11.5, z: 54, door: { x: 5.2, z: 54 } }, // Grumbleton's ship
+  { id: 'camp', x: 34, z: 11.5, door: { x: 34, z: 15.4 } }, // where newcomers stay first (camp.js)
+  { id: 'hill', x: 8, z: -26, door: { x: 8, z: -23.8 } }, // kite hill
+  { id: 'mine', x: 26, z: cliffZ(26) - 0.2, door: { x: 26, z: -31.6 }, lock: 'mine' },
+  { id: 'keep', x: -45, z: 7.5, door: { x: -45, z: 11.4 }, lock: 'bridge' }, // the weaver's tower
+  { id: 'castle', x: -44, z: -25, door: { x: -44, z: -22.6 }, lock: 'bridge' }, // the community house
+  { id: 'burrow', x: 47, z: -23, door: { x: 47, z: -19.6 }, lock: 'burrow' },
+  { id: 'garage', x: 46, z: 3.2, door: { x: 46, z: 6.8 } }, // the workshop on the east hill
+  { id: 'school', x: -1.5, z: 16.2, door: { x: -1.5, z: 19.6 } },
 ];
+/** The Game Hall's cabinets as places to play at. key: the classic game; cabinet: which one in the row. */
+const CABINETS = HALL_CABS.map((cb, i) => ({
+  id: `arc-${cb.key}`, key: cb.key, x: HALL.x + cb.x, z: HALL.z + cb.z, door: { x: HALL.x + cb.door.x, z: HALL.z + cb.door.z }, face: cb.face, cabinet: i,
+}));
 
 // Paths (smoothed): dirt roads between the places. NPCs walk on these.
 const PATHS = [
@@ -135,13 +112,13 @@ const PATHS = [
   [[17.5, -9.5], [21, -20], [25, -26], [26, -31.6]],
   [[33, -10.5], [41, -14.5], [47, -19.6]],
   [[4.5, 38.5], [-4, 39], [-10, 39.4]],
-  [[34, 15.6], [39.5, 11.8], [44, 8.4], [46, 6.8]], // to the mech garage
+  [[34, 15.6], [39.5, 11.8], [44, 8.4], [46, 6.8]], // to the workshop
   [[-1.5, 19.8], [2.4, 20.9], [7.0, 20.4]], // to the school house
 ];
 
 // Where each villager lives (milestone C): the door they walk to at bedtime (`spot` is the doorstep
 // outside it). Homes are built and animated in homes.js; these numbers are shared with the schedules.
-export const DEN = { x: 50.3, z: -17.6 }; // Mumble's own little den at the meadow (the big burrow is the game)
+export const DEN = { x: 50.3, z: -17.6 }; // Mumble's own little den at the meadow (the big burrow is his mushroom garden)
 export const HOME_DOORS = {
   hazel: { spot: { x: -2, z: -24.0 } }, // her cottage on the hill
   rosa: { spot: { x: 12, z: -13.0 } }, // upstairs in the store
@@ -390,7 +367,7 @@ export class IslandMap {
     this.plats = []; // obstacles you can also stand on: they have a top (see platform() and hopdata.js)
     this.lampSpots = [];
     this.chimneys = [];
-    this.places = PLACES.map((p) => ({ ...p }));
+    this.places = [...PLACES, ...CABINETS].map((p) => ({ ...p }));
     this.pathPts = PATHS.map((pts) => new THREE.CatmullRomCurve3(pts.map(([x, z]) => new THREE.Vector3(x, 0, z)), false, 'centripetal').getSpacedPoints(Math.max(4, Math.round(this.lenOf(pts) / 0.6))).map((p) => ({ x: p.x, z: p.z })));
     this.statics = new THREE.Group();
     this.rand = seeded(2026);
@@ -915,21 +892,8 @@ export class IslandMap {
     this.longObs(48.5, 30.5, -0.5, 0.62, 0.32);
     this.sign(46.6, 31.2, 0x1f7f8f);
     this.lamp(41.4, 30.6);
-    // fairground tent
-    const tent = makeTent(M);
-    this.live(tent, P.tent.x, P.tent.z, 0, 0.02);
-    this.tent = tent;
-    this.circObs(P.tent.x, P.tent.z, 2.7); // the ring of panels (the open front is closed by the counter below)
-    this.boxObs(P.tent.x, P.tent.z + 2.4, 2.1, 0.35);
-    this.put(makeBunting({ x: 29, y: 3.6, z: 15 }, { x: 31.6, y: 5.0, z: 12.2 }), 0, 0, 0, 0);
-    this.put(makeBunting({ x: 39, y: 3.6, z: 15 }, { x: 36.4, y: 5.0, z: 12.2 }), 0, 0, 0, 0);
-    for (const x of [29, 39]) { this.put(mesh(cyl(0.07, 0.07, 3.8, 6), 0xffffff, 0, 1.9, 0), x, 15); this.circObs(x, 15, 0.2); }
-    this.sign(37.4, 16.6, 0x00d4e6);
-    // Sky Hop balloon on kite hill + Pip's telescope and a bench
-    const bal = makeBalloon();
-    this.live(bal, P.balloon.x, P.balloon.z);
-    this.balloon = bal;
-    this.circObs(P.balloon.x, P.balloon.z, 1.0);
+    // (the camp on the meadow west of the lighthouse road: camp.js)
+    // kite hill: Pip's telescope and a bench
     this.put(makeTelescope(), 11.2, -27.4, -0.6);
     this.circObs(11.2, -27.4, 0.4);
     this.put(makeBench(), 4.8, -27.4, 0.4);
@@ -946,7 +910,7 @@ export class IslandMap {
     this.rockfall = this.live(makeRockfall(), P.mine.x, P.mine.z, 0, 0);
     this.rockObs = this.boxObs(ROCKFALL.x, ROCKFALL.z - 0.8, 1.6, 0.8, { rockfall: true }); // (the size of the rock pile)
     this.sign(29.4, -30.6, 0x565c8c);
-    // west bank: castle gate and Pillow Keep
+    // west bank: the community house and the weaver's tower
     this.put(makeCastleGate(), P.castle.x, P.castle.z);
     this.boxObs(P.castle.x, P.castle.z, 3.6, 1.0); // the towers' faces; the door's stone frame fills the gaps beside the door
     this.sign(P.castle.x + 4.6, P.castle.z + 2.6, 0xd9a066);
@@ -954,16 +918,14 @@ export class IslandMap {
     this.circObs(P.keep.x, P.keep.z, 2.6);
     this.circObs(P.keep.x - 2.0, P.keep.z + 2.2, 0.8);
     this.sign(P.keep.x + 3.4, P.keep.z + 3.4, 0xb79fd6);
-    // Bean Brigade's mech garage with its lookout tower and practice board
+    // the workshop with its lookout tower
     const gar = makeGarage(M);
     this.live(gar, P.garage.x, P.garage.z, 0);
     this.garage = gar;
     this.boxObs(P.garage.x, P.garage.z - 0.1, 2.6, 2.4);
     this.circObs(P.garage.x + 3.4, P.garage.z - 0.6, 0.9);
-    // the practice board is a flat checker on the ground: you can walk onto it (it was a wall of air)
-    this.platform({ x: P.garage.x - 3.3, z: P.garage.z + 1.6, hw: 0.9, hd: 0.9, top: heightAt(P.garage.x - 3.3, P.garage.z + 1.6) + 0.12 });
     this.sign(P.garage.x + 2.6, P.garage.z + 3.9, 0xff5d73);
-    // the school house (school.js): live, so its bell can swing
+    // the school house: live, so its bell can swing
     this.school = this.live(makeSchool(this.M), P.school.x, P.school.z, 0);
     this.boxObs(P.school.x, P.school.z, 3.2, 2.3);
     this.circObs(P.school.x + 3.8, P.school.z + 1.8, 0.2); // the flag pole
@@ -1078,7 +1040,7 @@ export class IslandMap {
     this.circObs(27, 38.5, 0.6);
   }
 
-  /** The Party Pier: the jetty, the ferry at its end and the badge board on the beach (ferry.js). */
+  /** The ferry's jetty, and the ferry at its end (town.js sails it). */
   buildFerry() {
     const J = FERRY.jetty, len = J.x1 - J.x0;
     const jetty = new THREE.Group();
@@ -1089,24 +1051,6 @@ export class IslandMap {
     this.put(jetty, J.x0, J.z, 0, 0.05);
     this.decks.push({ x0: J.x0 - 0.1, x1: J.x1, z0: J.z - J.hw, z1: J.z + J.hw, y: 0.12 });
     this.ferry = this.live(makeFerry(), FERRY.x, FERRY.z, 0, FERRY.y);
-    // the badge board: a notice board with room for a colored disc per badge (ferry.js shows them)
-    const board = new THREE.Group();
-    for (const sx of [-0.88, 0.88]) board.add(mesh(box(0.14, 2.1, 0.14), WOOD_DARK, sx, 1.05, 0));
-    board.add(mesh(box(1.9, 1.2, 0.1), 0x4c8bd6, 0, 1.45, 0.03), mesh(box(1.76, 1.06, 0.04), 0xfff3dc, 0, 1.45, 0.09, false));
-    board.add(mesh(roofGeo(2.2, 0.6, 0.35), 0xff5d73, 0, 2.08, 0));
-    const mats = new Map();
-    board.userData.mat = (c) => { if (!mats.has(c)) mats.set(c, toon(c)); return mats.get(c); };
-    board.userData.discs = [];
-    for (let i = 0; i < 28; i++) {
-      const m = mesh(cyl(0.09, 0.09, 0.04, 12), 0xffffff, -0.75 + (i % 7) * 0.25, 1.81 - Math.floor(i / 7) * 0.24, 0.12, false);
-      m.rotation.x = Math.PI / 2;
-      m.visible = false;
-      board.add(m);
-      board.userData.discs.push(m);
-    }
-    this.ferryBoard = this.live(board, FERRY.board.x, FERRY.board.z, -0.25);
-    // its two posts (turned with the board: they were mirrored, an invisible stop beside each post)
-    for (const sx of [-0.88, 0.88]) this.circObs(FERRY.board.x + sx * Math.cos(-0.25), FERRY.board.z - sx * Math.sin(-0.25), 0.15);
     this.put(makeBunting({ x: J.x0 + 0.2, y: 1.6, z: J.z - 0.8 }, { x: J.x1 - 0.2, y: 1.9, z: J.z - 0.8 }, 0.25), 0, 0, 0, 0);
   }
 
@@ -1116,8 +1060,8 @@ export class IslandMap {
       { x: HOME.x, z: HOME.z + 2, r: 7 }, { x: FIELD.x0 + 5, z: FIELD.z0 + 3.75, r: 8 }, { x: PLAZA.x, z: PLAZA.z, r: PLAZA.r + 2 },
       { x: STORE.x, z: STORE.z, r: 6.5 }, { x: HALL.x, z: HALL.z, r: 8 }, { x: PAD.x, z: PAD.z, r: 5 }, { x: HAZEL_HOME.x + 2, z: HAZEL_HOME.z + 1, r: 7.5 },
       { x: 8, z: -25.5, r: 5 }, { x: -14, z: 7, r: 8 }, { x: -10, z: 38, r: 6 },
-      ...this.places.filter((p) => !p.guest).map((p) => ({ x: p.x, z: p.z, r: 5.5 })), ...OLD_GUEST_AT,
-      ...this.places.filter((p) => p.school).map((p) => ({ x: p.door.x, z: p.door.z + 3, r: 4 })), // a clear view of the school's door
+      ...this.places.map((p) => ({ x: p.x, z: p.z, r: 5.5 })), ...OLD_CLEAR,
+      ...this.places.filter((p) => p.id === 'school').map((p) => ({ x: p.door.x, z: p.door.z + 3, r: 4 })), // a clear view of the school's door
     ];
     const ok = (x, z, pad = 0) => {
       const h = baseHeight(x, z);
@@ -1135,7 +1079,7 @@ export class IslandMap {
       const tr = makeTree(r, s, leaf);
       const rot = r() * 6;
       trees.push({ x, z });
-      if (inKeepClear(x, z) || inFair(x, z)) return; // (made all the same, so the random trees after it stay where they were)
+      if (inKeepClear(x, z) || onLawn(x, z)) return; // (made all the same, so the random trees after it stay where they were)
       this.put(tr, x, z, rot);
       this.circObs(x, z, 0.45 * s); // (the trees on the cliff tops too: scenery round the grove and the lookout)
     };
@@ -1161,7 +1105,7 @@ export class IslandMap {
       const k = r();
       // spots kept clear for the jumping content: the same random numbers are used, nothing is placed
       // (and fewer bushes and rocks on the village's side of the river: open lawns between the places, the wild things in the wood)
-      if (inKeepClear(x, z) || inFair(x, z) || (x > -27 && z > cliffZ(x) && ((k > 0.45 && k < 0.6) || (k > 0.7 && k < 0.8)))) { const keep = this.statics; this.statics = new THREE.Group(); this.undergrowth(r, k, x, z); this.statics = keep; continue; }
+      if (inKeepClear(x, z) || onLawn(x, z) || (x > -27 && z > cliffZ(x) && ((k > 0.45 && k < 0.6) || (k > 0.7 && k < 0.8)))) { const keep = this.statics; this.statics = new THREE.Group(); this.undergrowth(r, k, x, z); this.statics = keep; continue; }
       this.undergrowth(r, k, x, z);
     }
     // reeds along the river
@@ -1176,32 +1120,8 @@ export class IslandMap {
       this.put(g, x, z, r() * 3, heightAt(x, z) - 0.2);
     }
     this.buildSpread();
-    this.buildFair();
   }
 
-  /** The fairground: what stands still here, what moves is fair.js's (this.fair[key] = the model). */
-  buildFair() {
-    this.fair = {};
-    for (const s of FAIR) {
-      const m = this.fair[s.key] = makeAttraction(s.key, this.M.lamp), y = heightAt(s.x, s.z);
-      this.put(m.props, s.x, s.z, 0, y);
-      this.live(m.live, s.x, s.z, 0, y);
-      const at = (o) => { const q = { ...o }; for (const k of ['x', 'ax', 'bx']) if (k in q) q[k] += s.x; for (const k of ['z', 'az', 'bz']) if (k in q) q[k] += s.z; for (const k of ['top', 'bottom']) if (k in q) q[k] += y; return q; };
-      m.props.userData.feet = m.obs.map(at).map((o) => (o.ax !== undefined ? { x: (o.ax + o.bx) / 2, z: (o.az + o.bz) / 2, w: Math.abs(o.bx - o.ax) + o.r * 2, d: Math.abs(o.bz - o.az) + o.r * 2 } : { x: o.x, z: o.z, w: (o.hw || o.r) * 2, d: (o.hd || o.r) * 2 })).filter((q) => Math.max(q.w, q.d) >= 0.6);
-      for (const o of m.obs) this.obstacles.push(at(o));
-      m.plats = (m.plats || []).map((o) => this.platform(at(o)));
-      this.addKeepOut(s.x, s.z, s.r, `fair:${s.key}`);
-    }
-    // its name board, and flags over the road
-    const S = FAIRGROUND.sign, q = this.fairSign = makeFairSign(this.M.lamp), y = heightAt(S.x, S.z);
-    this.put(q.props, S.x, S.z, 0, y); this.live(q.live, S.x, S.z, 0, y);
-    for (const s of [-1, 1]) this.circObs(S.x + s * 2.35, S.z - 0.1, 0.2);
-    for (const [x, z] of [[20.6, 10.2], [27.6, 11.6]]) this.lampSpots.push({ x, y: heightAt(x, z) + 2.9, z }); // (its small lamps light the ground after dark)
-    for (const [a, b] of FAIR_POSTS) {
-      for (const [x, z] of [a, b]) { this.put(makeFairPost(3.2), x, z); this.circObs(x, z, 0.16); }
-      this.put(makeBunting({ x: a[0], y: heightAt(...a) + 3.2, z: a[1] }, { x: b[0], y: heightAt(...b) + 3.2, z: b[1] }, 0.7, CLOTH), 0, 0, 0, 0);
-    }
-  }
 
   /**
    * Little spots for the emptier parts of the island (the owner's playtest: some parts were crowded, some empty;
@@ -1452,7 +1372,6 @@ export class IslandMap {
     add(CRAB_COVE.x, CRAB_COVE.z, 2.5, 'crab cove');
     add(PIER.x, PIER.z0, 2.0, 'pier');
     add(FERRY.jetty.x1 - 0.8, FERRY.jetty.z, 1.6, 'ferry');
-    add(FERRY.board.x, FERRY.board.z + 0.9, 1.4, 'ferry board');
     for (const [id, d] of Object.entries(PUZZLE_DOORS)) add(d.x, d.z, 3.4, `puzzle door:${id}`); // (puzzles.js)
   }
 

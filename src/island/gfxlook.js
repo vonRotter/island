@@ -3,7 +3,7 @@ import { calmOn } from '../core/assist.js';
 import { GLOW, markGlow, glowBlend } from '../core/gfx.js';
 import { heightAt } from './map.js';
 import { toon } from '../core/palette.js';
-import { WORLD_GLOW } from './models/worlds.js';
+import { WORLD_GLOW } from './models/pup.js';
 
 /** The cottage fire (models/yard.js makeRoom: a shared toon material, the same one every time). */
 const FIRE = () => toon(0xff8c42, { emissive: 0x883300 });

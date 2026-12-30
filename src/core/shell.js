@@ -16,18 +16,15 @@ import { AssistMenu, OfferCard, schemeKeys } from './assistmenu.js';
 import { refreshOutlines } from './outline.js';
 import { TutorialCard, wantsTutorial } from './tutorial.js';
 import { Gfx } from './gfx.js';
-import * as passport from './passport.js';
-import { tickPlayTime, flushPlayTime } from './passport.js';
+import { tickPlayTime, flushPlayTime, logAssist } from './playlog.js';
 import { getProfile, setProfileVoice, saveKey } from './profiles.js';
-import { couch, couchUrl, homeUrl, hereUrl, gameUrl, setSessionLang, couchProgress } from './couch.js';
-import { OUTSIDE } from './guestlink.js';
-import { movedProgress, oldKey } from './moved.js';
+import { couch, couchUrl, homeUrl, setSessionLang } from './couch.js';
 import { SoloIslandScene } from '../island/island.js';
 import { ArcadeScene } from '../arcade/scene.js';
 import { ARCADE_KEYS } from '../arcade/defs.js';
 
-// What stands round the island: drawing, input, sound, the pause menu, "Help me play", saving, and the ways to the other
-// games. The scenes are the island (island/island.js) and the Game Hall's nine games (src/arcade).
+// What stands round the island: drawing, input, sound, the pause menu, "Help me play", saving, and the way home to Couch.
+// The scenes are the island (island/island.js) and the Game Hall's nine games (src/arcade).
 
 const SETTINGS_KEY = 'couch-games.device'; // this device's choices, the same in every game: { lang, muted }
 // (chars is a setting that switches in place)
@@ -67,7 +64,6 @@ export class Game {
     this.lastActivity = performance.now();
     this.input.onActivity = () => { this.audio.ensure(); this.lastActivity = performance.now(); };
 
-    this.passport = passport; // (tests)
     this.assist = assist;
     this.voiceLog = voiceLog;
     this.stringKeys = stringKeys;
@@ -84,26 +80,25 @@ export class Game {
     // whose island? The child Couch sent, or who played last; without either there is no island: Couch asks who plays
     const prof = couch && (getProfile(couch.profile) || { id: couch.profile, name: couch.name, colorIndex: 0, hat: 1, voice: false, babble: false });
     if (!prof) { location.replace(couchUrl()); return; }
-    this.playAs(prof, { from: couch.from, play: couch.play });
+    this.playAs(prof, { play: couch.play });
     this.ui.open();
     this.loop();
   }
 
-  /** Play as a child: their island, or (play) one of the Game Hall's games. from: where to come ashore ('ferry'). */
-  playAs(profile, { from = null, play = null } = {}) {
+  /** Play as a child: their island, or (play) one of the Game Hall's games. */
+  playAs(profile, { play = null } = {}) {
     this.current?.dispose(); // (it saves: into the save it was opened with)
     this.current = null;
     this.solo = { profile };
     this.visit = ARCADE_KEYS.includes(play) ? play : null;
     this.anyDevice = !!this.visit;
     this.roster.useSave(saveKey(profile.id));
-    this.roster.lend({ ...couchProgress(profile.id), ...movedProgress(profile.id) });
     const device = this.roster.players[0]?.deviceId || 'kb0';
     this.roster.players = [];
     this.roster.join(this.input.get(device), profile);
     setVoice(profile.voice === true);
     setBabble(profile.babble === true);
-    this.setScene(() => (this.visit ? new ArcadeScene(this, { key: this.visit }) : new SoloIslandScene(this, { fromGame: from })));
+    this.setScene(() => (this.visit ? new ArcadeScene(this, { key: this.visit }) : new SoloIslandScene(this)));
   }
 
   resize() {
@@ -133,7 +128,7 @@ export class Game {
     this.ui.wipe(() => this.setScene(make)).then(() => { this.switching = false; });
   }
 
-  // ---------- to other games, and home ----------
+  // ---------- the Game Hall's games, and home ----------
 
   /** A Game Hall game is over: back to its cabinet, or to the television it was started from. */
   goHub(fromGame = null) {
@@ -151,24 +146,12 @@ export class Game {
     this.ui.wipe(() => { location.href = url; });
   }
 
-  /** Home to the living room; to who plays; to play together (the ferry). */
+  /** Home to the living room; to who plays. */
   goHome() { this.leaveTo(homeUrl()); }
   changePlayer() { this.leaveTo(couchUrl()); }
-  goTogether() { this.leaveTo(couchUrl({ together: this.solo.profile.id })); }
 
-  /** Start a game: one of the Game Hall's here, the others where they live, in Couch. */
-  startGame(key, opts = {}) {
-    if (ARCADE_KEYS.includes(key)) { this.transition(() => new ArcadeScene(this, { ...opts, key })); return; }
-    const p = this.solo.profile;
-    this.leaveTo(couchUrl({ play: key, opts: JSON.stringify(opts), profile: p.id, return: hereUrl(p, getLang()) }));
-  }
-
-  /** A game with an address of its own; another maker's opens inside Couch's page for those, and is told nothing. */
-  launchGuest(name) {
-    passport.report(this, 'launch', { key: oldKey(name) }, { quiet: true }); // (the launch is all the passport sees)
-    const p = this.solo.profile, lang = getLang();
-    this.leaveTo(OUTSIDE[name] ? `${couchUrl()}visit.html?${new URLSearchParams({ game: name, lang, return: hereUrl(p, lang) })}` : gameUrl(name, p, lang));
-  }
+  /** Start one of the Game Hall's games. */
+  startGame(key, opts = {}) { this.transition(() => new ArcadeScene(this, { ...opts, key })); }
 
   /** Straight to one game (from the television): whichever controller is pressed first plays it. */
   takeOver() {
@@ -257,7 +240,7 @@ export class Game {
   onGfxStepDown() { this.ui.toast(t('gfx.stepped'), 6000); }
 
   /** A help offer was taken (assistmenu.js): the parents' page in Couch lists them. */
-  passportAssist(profileId, kind) { passport.logAssist(profileId, kind, this.playKey); }
+  logHelp(profileId, kind) { logAssist(profileId, kind, this.playKey); }
 
   /** The game noticed repeated tries (assist.js struggle()): offer the matching help, unless a menu is up. */
   offerAssist({ kind, player, skip = null }) {
@@ -432,7 +415,7 @@ export class Game {
   get playKey() { return this.current?.key || (this.current ? 'island' : null); }
 
   tick(dt) {
-    tickPlayTime(this, dt, { key: this.playKey, idle: (performance.now() - this.lastActivity) / 1000 }); // (real seconds, not while idle)
+    if (this.playKey) tickPlayTime(this.solo?.profile.id, dt, this.playKey, (performance.now() - this.lastActivity) / 1000); // (real seconds, not while idle)
     setPadLayout(this.current?.padLayout || 'default');
     this.applyDeviceSettings();
     this.input.update();

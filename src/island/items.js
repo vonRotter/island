@@ -37,11 +37,6 @@ export const WET_MS = 6 * HOUR;
 export const ITEMS = {
   // Pip's Zip-Zap: the one gadget for the field, rocks, grass and trees (zipzap.js)
   zipzap: { kind: 'tool' },
-  // the old tools (only in old saves: save.js turns them into the Zip-Zap)
-  hoe: { kind: 'tool' },
-  can: { kind: 'tool' },
-  scythe: { kind: 'tool' },
-  pickaxe: { kind: 'tool' },
   // Rosa's backpacks: one more bag row each (bought in the store, never in the bag)
   backpack1: { kind: 'pack', buy: 250, rows: 3 },
   backpack2: { kind: 'pack', buy: 750, rows: 4 },
@@ -122,10 +117,6 @@ const SVG = {
   backpack1: `<path d="M6 8 Q6 4 12 4 Q18 4 18 8 V20 Q18 21 17 21 H7 Q6 21 6 20Z" fill="#ff9f4a" stroke="${INK}" stroke-width="1.3"/><rect x="8.5" y="12" width="7" height="5" rx="1.5" fill="#ffc98a" stroke="${INK}" stroke-width="1"/><path d="M9 4.5 Q12 1.5 15 4.5" fill="none" stroke="${INK}" stroke-width="1.3"/><path d="M19.5 3 V7 M17.5 5 H21.5" stroke="#3ddc97" stroke-width="1.8" stroke-linecap="round"/>`,
   backpack2: `<path d="M5 8 Q5 3.5 12 3.5 Q19 3.5 19 8 V20 Q19 21.5 17.5 21.5 H6.5 Q5 21.5 5 20Z" fill="#4c8bd6" stroke="${INK}" stroke-width="1.3"/><rect x="7.5" y="11" width="9" height="6.5" rx="1.5" fill="#8fc0ff" stroke="${INK}" stroke-width="1"/><path d="M9 4 Q12 1 15 4" fill="none" stroke="${INK}" stroke-width="1.3"/><path d="M20 2.5 V6.5 M18 4.5 H22" stroke="#ffd23f" stroke-width="1.8" stroke-linecap="round"/>`,
   chest: `<rect x="3" y="9" width="18" height="11" rx="2" fill="#c68a52" stroke="${INK}" stroke-width="1.3"/><path d="M3 11 Q3 4 12 4 Q21 4 21 11Z" fill="#d99a5e" stroke="${INK}" stroke-width="1.3"/><rect x="10.5" y="9.5" width="3" height="4" rx="1" fill="#ffd23f" stroke="${INK}" stroke-width="1"/><path d="M3 11 H21" stroke="${INK}" stroke-width="1.1"/>`,
-  hoe: `<path d="M5 20 L16 6" stroke="#a0704a" stroke-width="2.6" stroke-linecap="round"/><path d="M13 4 L20 4 L20 8 L15 8 Z" fill="#bdb8cf" stroke="${INK}" stroke-width="1.2" stroke-linejoin="round"/>`,
-  can: `<path d="M5 9 H15 V19 Q15 21 13 21 H7 Q5 21 5 19Z" fill="#4cc9f0" stroke="${INK}" stroke-width="1.2"/><path d="M15 12 L21 7" stroke="${INK}" stroke-width="2.4" stroke-linecap="round"/><path d="M7 9 Q10 4 13 9" fill="none" stroke="${INK}" stroke-width="1.4"/><circle cx="21" cy="12" r="1" fill="#4cc9f0"/><circle cx="20" cy="15" r="1" fill="#4cc9f0"/>`,
-  scythe: `<path d="M8 21 L12 5" stroke="#a0704a" stroke-width="2.6" stroke-linecap="round"/><path d="M12 5 Q20 4 21 11 Q17 7 12 8 Z" fill="#e8e8f2" stroke="${INK}" stroke-width="1.2" stroke-linejoin="round"/>`,
-  pickaxe: `<path d="M12 9 L7 21" stroke="#a0704a" stroke-width="2.6" stroke-linecap="round"/><path d="M3 9 Q12 1 21 9 Q12 5 3 9Z" fill="#9a94b2" stroke="${INK}" stroke-width="1.2" stroke-linejoin="round"/>`,
   wood: `<rect x="3" y="9" width="18" height="7" rx="3.5" fill="#c68a52" stroke="${INK}" stroke-width="1.2"/><ellipse cx="19" cy="12.5" rx="2.4" ry="3.2" fill="#f0c890" stroke="${INK}" stroke-width="1"/><path d="M8 10 v5 M12 10 v5" stroke="#9a6440" stroke-width="1"/>`,
   bouquet: `<path d="M9 13 L12 22 L15 13Z" fill="#8ac926" stroke="${INK}" stroke-width="1"/><circle cx="9" cy="9" r="3" fill="#ff7eb6" stroke="${INK}" stroke-width="1"/><circle cx="15" cy="9" r="3" fill="#ffd23f" stroke="${INK}" stroke-width="1"/><circle cx="12" cy="6" r="3" fill="#b08bff" stroke="${INK}" stroke-width="1"/>`,
   feather: `<path d="M6 20 Q8 8 19 4 Q16 14 6 20Z" fill="#ff9fd0" stroke="${INK}" stroke-width="1.2"/><path d="M6 20 L16 8" stroke="#ff6fae" stroke-width="1.2"/>`,

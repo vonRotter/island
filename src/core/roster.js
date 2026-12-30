@@ -34,11 +34,6 @@ export class Roster {
     store(key, p);
   }
 
-  /** Put what other games know beside the island's own progress: read like the rest, never written into the save. */
-  lend(more) {
-    for (const [k, value] of Object.entries(more)) Object.defineProperty(this.progress, k, { value, enumerable: false, configurable: true, writable: true });
-  }
-
   has(deviceId) { return this.players.some((p) => p.deviceId === deviceId); }
 
   join(device, prof) {

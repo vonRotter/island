@@ -327,9 +327,5 @@ export class LightsGame {
     ];
   }
 
-  stats() {
-    return { bonus: this.moves <= this.L.par ? 1 : 0, mastery: [2, 5, 8].filter((n) => this.level >= n).map((n) => `lv${n + 1}`), trials: this.n === 5 && this.moves <= this.L.par && !this.kit.puzzle ? ['lights.par'] : [] };
-  }
-
   dispose() { for (const l of this.lamps) if (l) { l.mat.dispose(); l.body.geometry.dispose(); } }
 }

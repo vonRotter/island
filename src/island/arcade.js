@@ -1,7 +1,6 @@
 import * as THREE from 'three';
 import { t, addStrings } from '../core/i18n.js';
 import { say as speak } from '../core/voice.js';
-import { GAMES, SKILL_IDS, loadPassport, skillLevel, openTrials } from '../core/passport.js';
 import { ARCADE, ARCADE_KEYS, arcadeDef } from '../arcade/defs.js';
 import { bestOf, familyBests } from '../arcade/scores.js';
 import { dayRand, dayKey } from './calendar.js';
@@ -12,7 +11,7 @@ import '../arcade/strings.js';
 // wall over the row (your best at each game, and the best of the other children on this device when it is
 // higher), gives each cabinet's sign its "Best" line, and has Coach Bo say one line about a game the first time
 // you walk up to its cabinet (his voice; once per game). Coach's talk has "Which arcade game?": he suggests one
-// (one you have not played that trains your weakest skill, else one with a trial open) with its line.
+// (one you have not played, else the day's pick) with its line.
 
 addStrings({
   en: {
@@ -152,18 +151,10 @@ export class HallArcade {
     }
   }
 
-  /** Coach suggests one classic game: { key, line }. */
+  /** Coach suggests one classic game: one you have not tried, else the day's pick. */
   suggestion() {
-    const P = loadPassport(this.host.game.solo?.profile?.id);
-    if (!P) return { key: ARCADE_KEYS[0] };
-    const levels = Object.fromEntries(SKILL_IDS.map((s) => [s, skillLevel(P, s)]));
-    const fresh = ARCADE_KEYS.filter((k) => !P.games[k]?.proper);
-    if (fresh.length) {
-      const score = (k) => Math.min(...GAMES[k].skills.map((s) => levels[s])) * 10 + ARCADE_KEYS.indexOf(k) * 0.1;
-      return { key: fresh.sort((a, b) => score(a) - score(b))[0] };
-    }
-    const tr = openTrials(P, 20).find((x) => ARCADE_KEYS.includes(x.game));
-    if (tr) return { key: tr.game, trial: tr.id };
-    return { key: ARCADE_KEYS[Math.floor(dayRand(`arc:${dayKey()}`) * ARCADE_KEYS.length)] };
+    const plays = this.progress.arcade?.plays || {}, fresh = ARCADE_KEYS.filter((k) => !plays[k]);
+    const from = fresh.length ? fresh : ARCADE_KEYS;
+    return from[Math.floor(dayRand(`arc:${dayKey()}`) * from.length)];
   }
 }

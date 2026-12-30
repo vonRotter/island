@@ -134,16 +134,15 @@ export class SeasonLook {
     this.ghSnow = new THREE.Group();
     gable(this.ghSnow, G.x, heightAt(G.x, G.z) + 2.22, G.z, (G.d + 0.5) / 2, 1.4, G.w + 0.2, false);
     this.winter.add(this.ghSnow);
-    // pointy roofs: the lighthouse, Pillow Keep, the fairground tent
+    // pointy roofs: the lighthouse, the weaver's tower
     const P = Object.fromEntries(PLACES.map((p) => [p.id, p]));
     hat(P.lighthouse, 0.1 + 13.05, 0.85, 0.85);
     hat(P.keep, heightAt(P.keep.x, P.keep.z) + 8.4, 1.5, 1.42);
-    hat(P.tent, 0.02 + 5.0, 1.6, 1.08);
     // the castle gate's two blue tower roofs
     for (const sx of [-1, 1]) hat({ x: P.castle.x + sx * 2.6, z: P.castle.z }, heightAt(P.castle.x, P.castle.z) + 7.1, 0.85, 0.97, 4);
     // the beam over the mine's entrance
     this.winter.add(mesh(box(4.7, 0.1, 0.7), snow, P.mine.x, 3.98, P.mine.z + 0.2, false));
-    // Bean Brigade's mech garage: a snowy blanket on top of the round roof (the yellow ribs peek
+    // the workshop: a snowy blanket on top of the round roof (the yellow ribs peek
     // through) and a little snow on the lookout tower's platform (models/brigade.js makeGarage)
     const gy = heightAt(P.garage.x, P.garage.z);
     const blanket = new THREE.CylinderGeometry(2.37, 2.37, 4.56, 18, 1, true, Math.PI / 2 - 0.95, 1.9).rotateZ(Math.PI / 2).rotateY(Math.PI / 2);

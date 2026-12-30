@@ -11,16 +11,14 @@ import { POND } from './hopdata.js';
 import { NPCS } from './npcs.js';
 import { SEASON_ICON } from './calendar.js';
 import { rv } from './today.js';
-import { OtherWorlds } from './worlds.js';
 import { Odd } from './odd.js';
-import { coopMailVars, coopBadgeGifts } from './ferry.js';
 import { itemName } from './common.js';
 
 // The panels over the island (part of SoloIslandScene): bag, shop, letters, fish log, and the menu.
 
 // the menu ([MENU]: Esc or Start, Q too): keep playing, the other ways to play, and the settings a gamepad has no key for
 // 'island' is "Play together" (the shared island, like the Party Pier ferry); the story is a place there now
-const MENU = ['resume', 'deco', 'room', 'island', 'solo', 'assist', 'voice', 'chars', 'sound', 'music', 'amb', 'lang', 'help']; // assist: Help me play // (sound: M is the map here)
+const MENU = ['resume', 'deco', 'room', 'solo', 'assist', 'voice', 'chars', 'sound', 'music', 'amb', 'lang', 'help']; // assist: Help me play // (sound: M is the map here)
 // The fish log: every fish, then the night-only dive finds. A moon marks what only comes out at night.
 const LOG_IDS = [...FISH_IDS, ...NIGHT_FINDS];
 const nightOnly = (id) => !!SEA[id]?.night || (!!FISH[id] && FISH[id].hours[0] >= 18 && FISH[id].hours[1] <= 6);
@@ -103,14 +101,13 @@ export class Panels {
     this.mode = 'letter';
     this.letterT = 0;
     const gifts = [...(r.items || []).map(([id, n]) => `<div>${icon(id)}${esc(cap((n > 1 ? `${n} ` : '') + itemName(id)))}</div>`),
-      ...(r.deco ? [`<div>${icon('deco')}${esc(t(`isl.d.${r.deco}`))}</div>`] : []), ...(r.coins ? [`<div>${icon('coin')}${r.coins}</div>`] : [])].join('') + coopBadgeGifts(r);
-    const body = t(`isl.mail.${r.id}`, { name: this.playerName, ...(r.games || r.badges ? coopMailVars(r) : {}), ...(r.news ? OtherWorlds.letterVars(r) : {}), ...(rv(r.vars) || {}) });
+      ...(r.deco ? [`<div>${icon('deco')}${esc(t(`isl.d.${r.deco}`))}</div>`] : []), ...(r.coins ? [`<div>${icon('coin')}${r.coins}</div>`] : [])].join('');
+    const body = t(`isl.mail.${r.id}`, { name: this.playerName, ...(rv(r.vars) || {}) });
     const card = r.id === 'postcard' ? this.photo.letterHtml(r) : '';
     this.hud.setPanel(`<h2>${esc(t(r.id === 'postcard' ? 'isl.photo.title' : 'isl.mail.title', { name: this.playerName }))}</h2>
       ${card}<div class="isl-letter">${esc(body)}<div class="from">${esc(t('isl.mail.from', { name: t(`isl.from.${r.from}`) }))}</div></div>
       <div class="isl-gifts">${gifts}</div><div class="isl-foot">${esc(tFor(this.player?.p, r.id === 'postcard' || !gifts ? 'isl.ok' : 'isl.mail.hint'))}</div>`);
-    // a letter is read in its writer's voice (games' letters: the villager who runs that game)
-    const from = r.from === 'lh' || r.from === 'cave' ? 'bram' : r.from === 'adv' ? 'grumbleton' : r.from === 'hop' ? 'pip' : r.from;
+    const from = r.from; // a letter is read in its writer's voice
     speak(body, NPCS[from] ? `isl.${from}` : from === 'merchant' || from === 'skye' || Odd.speaks(from) ? `isl.${from}` : 'narrator');
     this.game.audio.play('select');
     const mb = this.map.mailbox.userData;
@@ -239,7 +236,7 @@ export class Panels {
   }
 
   // ---------- the menu ([MENU]: Esc or Q on a keyboard, Start on a gamepad) ----------
-  // Keep playing, the other ways to play (play together on the shared island, another player) and the
+  // Keep playing, the way home, another player and the
   // settings a gamepad has no key for (read-aloud, characters, language, help). [OK] or [B] picks
   // (A or X on a gamepad, E or Space on a keyboard), [C] or Start closes it: a gamepad's B never picks.
 
@@ -300,7 +297,6 @@ export class Panels {
     this.game.audio.play('join');
     this.flush();
     if (k === 'room') { this.launching = true; this.game.goHome(); return; } // home to the living room (in Couch)
-    if (k === 'island') { this.launching = true; this.game.goTogether(); return; } // play together (as the ferry)
     if (k === 'solo') { this.launching = true; this.game.changePlayer(); } // (Couch asks who plays)
   }
 

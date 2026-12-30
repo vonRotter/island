@@ -1,6 +1,5 @@
 import * as THREE from 'three';
 import { t, addStrings } from '../core/i18n.js';
-import { report } from '../core/passport.js';
 import { dayIndex, dayRand } from './calendar.js';
 import { npcState, heartsOf } from './npcs.js';
 import { heightAt } from './map.js';
@@ -350,7 +349,6 @@ export const SOCIAL = {
       const host = V.host;
       if ((host.odd?.modes?.mode || 'normal') !== 'sneaky') { D.woke = dayIndex(); host.game.ui.toast(t('cl.guard.wake'), 2600); host.markDirty(); return; }
       D.note = true;
-      report(host, 'island', { key: 'sneak', what: 'guard' });
       host.say([{ name: t('map.a.club'), css: '#2e3b6b', key: 'cl.note', vars: { word: t(`cl.word.${SOCIAL.club.word(D)}`) } }]);
       host.markDirty();
     },
@@ -406,7 +404,7 @@ export const SOCIAL = {
     },
     outcome: (D) => (!D.delivered ? 'small' : D.noticed === 0 ? 'surprised' : D.noticed === 1 ? 'almost' : 'guessed'),
     part: (D) => D.delivered,
-    reward(D, seen, V) { if (D.delivered && seen) V.host.grant({ coins: D.noticed === 0 ? 50 : 30 }); if (D.delivered && D.noticed === 0) report(V.host, 'island', { key: 'sneak', what: 'party' }); },
+    reward(D, seen, V) { if (D.delivered && seen) V.host.grant({ coins: D.noticed === 0 ? 50 : 30 }); },
     props(V, Vs) {
       const D = Vs.drama, on = D?.id === 'party' && D.climax === dayIndex();
       let g = V.props.get('s:party');

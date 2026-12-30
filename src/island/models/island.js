@@ -1037,34 +1037,18 @@ export function makeDeco(id, M) {
       g.add(mesh(cone(0.22, 0.25, 10), 0xff5d73, 0, 1.8, 0));
       break;
     }
-    case 'lhTrophy': case 'duckTrophy': case 'duckGold': case 'hopTrophy': case 'castleTrophy': case 'guidesTrophy': case 'coopTrophy': {
-      const col = { lhTrophy: 0x8ff0ff, duckTrophy: 0xc0c0d0, duckGold: COLORS.gold, hopTrophy: 0x4cc9f0, castleTrophy: COLORS.gold, guidesTrophy: 0x9a6a44, coopTrophy: 0xff7eb6 }[id];
+    case 'coachCup': case 'townCup': case 'mineCup': { // a cup with a crystal on top
+      const col = { coachCup: 0x4cc9f0, townCup: COLORS.gold, mineCup: 0xff9fd0 }[id];
       g.add(mesh(box(0.7, 0.5, 0.7), 0x5a4d7a, 0, 0.25, 0));
       g.add(mesh(cyl(0.08, 0.15, 0.3, 8), COLORS.gold, 0, 0.65, 0));
       g.add(mesh(cyl(0.3, 0.12, 0.45, 12), COLORS.gold, 0, 1.0, 0));
       for (const s of [-1, 1]) g.add(mesh(tor(0.12, 0.03), COLORS.gold, s * 0.32, 1.05, 0, false));
-      const top = id === 'duckTrophy' || id === 'duckGold' ? mesh(sph(0.16, 10, 8), 0xffd23f, 0, 1.4, 0) : mesh(sharedGeo('isl-crys', () => new THREE.OctahedronGeometry(0.22, 0)), toon(col, { emissive: 0x222222 }), 0, 1.45, 0);
+      const top = mesh(sharedGeo('isl-crys', () => new THREE.OctahedronGeometry(0.22, 0)), toon(col, { emissive: 0x222222 }), 0, 1.45, 0);
       g.add(top);
-      if (id !== 'duckTrophy' && id !== 'duckGold') g.userData.spin = top;
+      g.userData.spin = top;
       break;
     }
-    case 'bigPudding': { // Pudding Island as it really is, for the trophy shelf (the whole story finished)
-      g.add(mesh(cyl(0.62, 0.68, 0.12, 20), 0xffffff, 0, 0.06, 0), mesh(cyl(0.4, 0.56, 0.85, 24), 0xf7c6a0, 0, 0.54, 0), mesh(cyl(0.41, 0.46, 0.12, 24), 0xc9782a, 0, 1.0, 0));
-      for (let i = 0; i < 9; i++) { const a = (i / 9) * Math.PI * 2; const d = mesh(sph(0.09, 8, 6), 0xc9782a, Math.cos(a) * 0.43, 0.93, Math.sin(a) * 0.43, false); d.scale.y = 1.2 + (i % 3) * 0.5; g.add(d); }
-      for (const s of [-1, 1]) g.add(mesh(sph(0.1, 10, 8), 0xffffff, s * 0.17, 0.68, 0.42, false), mesh(sph(0.045, 8, 6), 0x2b2340, s * 0.16, 0.67, 0.51, false), mesh(sph(0.07, 8, 6), 0xff9fb0, s * 0.3, 0.5, 0.39, false));
-      g.add(mesh(sph(0.08, 8, 6), 0xf7c6a0, 0, 0.54, 0.5, false));
-      const grin = mesh(sharedGeo('isl-pudGrin', () => new THREE.TorusGeometry(0.17, 0.018, 5, 14, Math.PI * 0.7)), 0x8a4a3a, 0, 0.5, 0.5, false);
-      grin.rotation.z = Math.PI * 1.15;
-      g.add(grin);
-      [0xff8fab, 0xffe6a3, 0xa9b8ff].forEach((c, i) => g.add(mesh(cyl(0.07, 0.09, 0.2, 10), c, -0.18 + i * 0.18, 1.15, 0), mesh(sph(0.045, 8, 6), 0xffffff, -0.18 + i * 0.18, 1.27, 0, false)));
-      break;
-    }
-    case 'coopPennants': { // party pennants between two poles (playing together on the Party Island)
-      for (const x of [-0.9, 0.9]) g.add(mesh(cyl(0.05, 0.05, 2.0, 6), 0xffffff, x, 1.0, 0), mesh(sph(0.09, 8, 6), COLORS.gold, x, 2.05, 0, false));
-      g.add(makeBunting({ x: -0.9, y: 1.95, z: 0 }, { x: 0.9, y: 1.95, z: 0 }, 0.3));
-      break;
-    }
-    case 'flag': { // pirate flag on a pole (Pudding Island)
+    case 'flag': { // pirate flag on a pole
       g.add(mesh(cyl(0.05, 0.05, 3.2, 6), WOOD_DARK, 0, 1.6, 0));
       // the cloth, the skull and the crossed bones are ONE mesh (vertex colors), so the skull waves with the
       // cloth: every frame g.userData.cloth(t) bends each vertex by the same wave along x (life.js)
@@ -1082,7 +1066,7 @@ export function makeDeco(id, M) {
       g.add(b, mesh(box(0.3, 0.08, 0.1), 0x9a6440, 0, 0.92, 0, false), mesh(box(0.02, 0.2, 0.15), 0xffffff, 0, 1.03, 0, false));
       break;
     }
-    case 'kite': { // a kite on a pole (Sky Hop)
+    case 'kite': { // a kite on a pole
       g.add(mesh(cyl(0.04, 0.04, 2.6, 5), WOOD_DARK, 0, 1.3, 0));
       const k = mesh(sharedGeo('isl-kite', () => new THREE.OctahedronGeometry(0.5, 0)), 0x4cc9f0, 0, 2.9, 0);
       k.scale.set(0.8, 1.2, 0.08);
@@ -1090,7 +1074,7 @@ export function makeDeco(id, M) {
       g.userData.wave = k;
       break;
     }
-    case 'banner': { // castle banner
+    case 'banner': { // the island's banner
       g.add(mesh(cyl(0.05, 0.05, 2.8, 6), 0x9a94b2, 0, 1.4, 0));
       g.add(mesh(box(0.7, 1.1, 0.03), 0x4c6fd6, 0.38, 2.2, 0));
       const bean = mesh(sharedGeo('isl-bean', () => new THREE.CapsuleGeometry(0.3, 0.3, 6, 12)), COLORS.gold, 0.38, 2.25, 0.05, false);

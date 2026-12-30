@@ -3,7 +3,6 @@ import { t, tFor, addStrings } from '../core/i18n.js';
 import { esc } from '../core/ui.js';
 import { say as speak } from '../core/voice.js';
 import { timingScale } from '../core/assist.js';
-import { report } from '../core/passport.js';
 import { markA11y } from '../core/outline.js';
 import { now, hourOf } from './save.js';
 import { dayKey, dayIndex, dayRand, surpriseOn, setSurpriseSwap } from './calendar.js';
@@ -331,9 +330,6 @@ export class Creatures {
     if (A.ctx && !A.muted) A.tone(880, 0.12, { type: 'sine', vol: 0.08, slide: 1.4 });
     if (M.visits.includes(di)) { host.game.ui.toast(t(M.friend ? 'cr.m.visitFriend' : 'cr.m.again'), 2000); return; }
     M.visits = [...M.visits, di].slice(-20);
-    const first = M.visits.length === 1;
-    report(host, 'island', { key: 'sneak', what: 'moss' });
-    if (first) report(host, 'trial', { id: 'sneak.moss' });
     const n = new Set(M.visits).size;
     if (!M.friend && n >= MOSS_FRIEND) { M.friend = true; host.game.ui.toast(t('cr.m.friend'), 3000); host.grant({ deco: 'mossCharm' }); }
     else host.game.ui.toast(t(M.friend ? 'cr.m.visitFriend' : 'cr.m.visit', { n, m: MOSS_FRIEND }), 2400);

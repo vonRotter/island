@@ -78,7 +78,6 @@ export class CratesGame {
     this.hist = [];
     this.moves = 0;
     this.undos = 0;
-    this.restarts = this.restarts || 0;
     this.k = 1;
     this.state = 'play';
     this.tryT = 0;
@@ -140,7 +139,7 @@ export class CratesGame {
     if (this.again > 0) this.again -= dt;
     if (I.aPressed) this.undo();
     else if (I.bPressed) {
-      if (this.again > 0) { this.restarts++; this.kit.fail('any'); this.reset(); this.kit.sfx('whoosh'); this.kit.did('restart'); return; }
+      if (this.again > 0) { this.kit.fail('any'); this.reset(); this.kit.sfx('whoosh'); this.kit.did('restart'); return; }
       this.again = 2;
       this.kit.sfx('select');
     } else if (this.k >= 1) {
@@ -190,10 +189,5 @@ export class CratesGame {
       { key: 'arc.crates.t2', on: 'undo' },
       { key: 'arc.crates.t3', time: 5 },
     ];
-  }
-
-  stats() {
-    const clean = this.undos === 0 && this.restarts === 0;
-    return { bonus: this.moves <= CRATE_PAR[this.level] ? 1 : 0, mastery: [2, 5, 8].filter((n) => this.level >= n).map((n) => `lv${n + 1}`), trials: this.level >= 3 && clean && !this.kit.puzzle ? ['crates.noundo'] : [] };
   }
 }

@@ -299,8 +299,6 @@ export class PongGame {
     return this.pals < PALS.length ? t('arc.pong.next', { name: t(`isl.npc.${PALS[this.pals].id}`) }) : t('arc.pong.all');
   }
   poorGame() { return this.mine < 2; }
-  proper() { return this.mine + this.theirs > 0; } // a match played (the high score is the longest rally)
-
   steps() {
     return [
       { key: 'arc.pong.t1', on: 'move' },
@@ -308,13 +306,5 @@ export class PongGame {
       { key: 'arc.pong.t3', on: 'edge' },
       { key: 'arc.pong.t4', on: 'spin' },
     ];
-  }
-
-  stats() {
-    const r = this.score;
-    const mastery = [5, 10, 20].filter((n) => r >= n).map((n) => `rally${n}`);
-    const won = !this.two && this.mine >= PONG_TO;
-    if (won) mastery.push('win', ...(this.who > 0 ? [`win.${this.pal.id}`] : []));
-    return { mastery, trials: won ? ['pong.win'] : [] };
   }
 }

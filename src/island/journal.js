@@ -3,16 +3,16 @@ import { esc } from '../core/ui.js';
 import { say as speak } from '../core/voice.js';
 
 // The journal: one book with tabs for the Map (atlas.js), Friends (villagers, crab friends, the farm animals:
-// friends.js), Tasks, the Passport (genre stamps, skills and Coach's trials: passport.js), the Calendar (seasons.js), the Fish log (island.js) and the Museum list (museum.js, to
+// friends.js), Tasks, the Town (who lives here and what it needs: townpage.js), the Calendar (seasons.js), the Fish log (island.js) and the Museum list (museum.js, to
 // look at; donating stays at Curator Hoot's board). F or the D-pad down opens it (at the last tab, Friends at
 // first); M or a gamepad's View opens it at the Map (and closes the Map again); LB/RB on a gamepad or 1-7
 // (also [ and ]) on a keyboard switch tabs; [C] (Q / gamepad B) closes it (F and Tab too; on a keyboard Space
 // and E as before, except on the Map, where they pick). The calendar board and the fish log book open it at
 // their tab.
-// Read-aloud: the Friends pages (a book you open), the Tasks and the Passport pages (help) are read; the lists are not.
+// Read-aloud: the Friends pages (a book you open), the Tasks and the Town page (help) are read; the lists are not.
 
-export const TABS = ['map', 'friends', 'tasks', 'cal', 'fish', 'museum', 'passport', 'coming']; // (new tabs go last, so the keys of the old ones stay)
-const ICONS = { map: '🗺️', friends: '💛', tasks: '📝', passport: '🏷️', cal: '📅', fish: '🐟', museum: '🏛️', coming: '🔒' };
+export const TABS = ['map', 'friends', 'tasks', 'cal', 'fish', 'museum', 'town', 'coming']; // (new tabs go last, so the keys of the old ones stay)
+const ICONS = { map: '🗺️', friends: '💛', tasks: '📝', town: '🏘️', cal: '📅', fish: '🐟', museum: '🏛️', coming: '🔒' };
 
 addStrings({
   en: {
@@ -101,7 +101,7 @@ export class Journal {
       case 'map': host.atlas.render(); break;
       case 'friends': host.friends.render(read); break;
       case 'tasks': this.renderTasks(read); break;
-      case 'passport': host.passport.render(read); break;
+      case 'town': host.town.page.render(read); break;
       case 'cal': host.seasons.renderCalendar(); break;
       case 'fish': host.log ||= { i: 0, t: 0 }; host.renderLog(); break;
       case 'museum': host.museum.renderList(); break;
@@ -138,7 +138,6 @@ export class Journal {
     switch (this.tab) {
       case 'map': if (this.t > 0.25) host.atlas.update(inp, dt); break;
       case 'friends': host.friends.flip(inp); break;
-      case 'passport': host.passport.flip(inp); break;
       case 'fish': host.logStep(inp); break;
       case 'museum': host.museum.listStep(inp); break;
       case 'coming': if (this.t > 0.25) host.lock.update(inp); break;

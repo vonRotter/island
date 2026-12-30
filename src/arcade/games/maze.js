@@ -304,10 +304,5 @@ export class MazeGame {
     ];
   }
 
-  stats() {
-    const mastery = [2, 5, 8].filter((n) => this.level >= n).map((n) => `lv${n + 1}`);
-    return { bonus: this.crystals.length && this.got === this.crystals.length ? 1 : 0, mastery, trials: this.level >= 2 && this.bumps === 0 && !this.kit.puzzle ? ['maze.clean'] : [] };
-  }
-
   dispose() { this.light.dispose?.(); }
 }

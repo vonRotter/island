@@ -385,9 +385,4 @@ export class SnakeGame {
       ...(this.kit.puzzle ? [] : [{ key: 'arc.snake.t4', on: 'dash' }]),
     ];
   }
-
-  stats() {
-    const s = this.eaten;
-    return { mastery: [10, 20, 30].filter((n) => s >= n).map((n) => `b${n}`), trials: s >= 20 ? ['snake.twenty'] : [] };
-  }
 }
