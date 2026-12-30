@@ -16,7 +16,8 @@ export class Talk {
 
   scheduleNpc(n, at) {
     if (n.talking || n.intro || n.busy || n.doorAnim) return;
-    const s = this.village?.schedule(n.id, at) || scheduleNow(n.id, at, this.save); // (a drama's big moment, a building site)
+    if (n.gone) return; // (does not live here yet: town.js)
+    const s = this.town?.schedule(n.id, at) || this.village?.schedule(n.id, at) || scheduleNow(n.id, at, this.save); // (a drama's big moment, a building site)
     n.sleep = s.sleep;
     n.wantIn = s.inside; // at home (homes.js): updateNpcs walks them in through the door
     n.wantSpot = s.spot;
@@ -35,7 +36,7 @@ export class Talk {
       n.route = n.def.wander || n.def.isle ? [{ x: tx, z: tz }] : this.map.route(n.x, n.z, tx, tz);
       return;
     }
-    if (n.def.wander && !s.inside) {
+    if (n.def.wander && !s.inside && !s.still) {
       n.wanderT -= 1;
       if (n.wanderT <= 0 || !n.wanderAt) {
         n.wanderT = 3 + Math.random() * 4;
@@ -307,7 +308,7 @@ export class Talk {
     const gk = n.def.game?.(p);
     const L = (k, vars) => ({ who: id, key: `isl.${id}.${k}`, vars });
     n.chatI = (n.chatI || 0) + 1;
-    if (gk && n.chatI % 2 === 1) return L(gk, { n: id === 'bram' ? p.lighthouse?.crystals || 0 : p.skyhop || 0 });
+    if (gk && n.chatI % 2 === 1) return L(gk);
     if (id === 'shelby' && n.chatI % 2 === 1) return this.crabs.shelbyLine(); // Shelby looks after Crab Cove
     if (n.chatI % 3 === 2) { const hint = this.hops.hintLine(n); if (hint) return hint; } // a hidden spot you have not found
     const pool = heartsOf(st) >= 2 ? [1, 2, 3, 4, 5] : [1, 2, 3];
@@ -320,7 +321,7 @@ export class Talk {
     if (this.mode !== 'walk') { n.talking = false; return; } // (a game started from the chat: games.js)
     const held = this.held;
     const st = npcState(S, n.id);
-    const shop = () => { n.talking = false; if (n.id === 'rosa') this.openShop(); if (n.id === 'hoot' && !n.sleep) this.museum.open(); };
+    const shop = () => { n.talking = false; if (n.id === 'rosa') { if (this.town.upkeep.is('roof')) this.game.ui.toast(t('up.roof.closed'), 3600); else this.openShop(); } if (n.id === 'hoot' && !n.sleep && this.town.lives('hoot')) this.museum.open(); };
     if (held && isGift(held.id)) {
       this.say([{ who: n.id, key: 'isl.giftAsk', vars: { name: t(`isl.npc.${n.id}`), item: itemName(held.id) }, choices: ['isl.yes', 'isl.no'], onChoice: (i) => {
         if (i !== 0) { shop(); return; }

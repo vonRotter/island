@@ -127,7 +127,8 @@ export class Homes {
     const den = makeDen(M.home.mumble);
     den.position.set(DEN.x, heightAt(DEN.x, DEN.z), DEN.z);
     scene.add(den);
-    map.circObs(DEN.x, DEN.z, 1.35);
+    this.denObs = map.circObs(DEN.x, DEN.z, 1.35);
+    this.denObs.x0 = DEN.x; // (hidden until Mumble has picked the spot: camp.js)
     this.den = den;
     add('mumble', placeRig(makeDoorRig(0.62, 0.78, 0x8a5a32), den, 0, 0.1, 1.22), { zzz: new THREE.Vector3(DEN.x + 0.4, 2.4, DEN.z) });
     // Hoot: the museum (its door and display windows)

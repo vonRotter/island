@@ -25,7 +25,7 @@ export const GIFT_PTS = { love: 10, like: 6, neutral: 3, dislike: 0 };
  *   the door is locked and a knock gets a sleepy answer). Home spots (<id>Home) are their doorsteps (map.js).
  * quests: { need: [[item, n]] } or { find: item }, reward: { items: [[id, n]], coins, deco, unlock }.
  * events: at hearts; lines = number of dialog lines (isl.<id>.ev<k>.<i>).
- * game(progress) -> 'game0' | 'game1' | 'game2' | 'game3' | null: a line about the npc's own game.
+ * game(progress) -> 'game0' | 'game1' | 'game2': a line about how your farm or your sales are doing.
  */
 export const NPCS = {
   hazel: {
@@ -68,7 +68,6 @@ export const NPCS = {
     ],
     events: [{ at: 2, lines: 4, reward: { items: [['pumpkinSeed', 2]] } }, { at: 4, lines: 4, reward: { deco: 'lantern' } },
       { at: 6, lines: 4, reward: { deco: 'shipWheel' } }, { at: 8, lines: 4, reward: { deco: 'scope' } }],
-    game: (p) => (p.lighthouse?.flags?.finale ? 'game2' : p.lighthouse?.crystals > 0 ? 'game1' : 'game0'),
   },
   grumbleton: {
     voice: { css: '#5a4dc0' },
@@ -80,7 +79,6 @@ export const NPCS = {
     ],
     events: [{ at: 2, lines: 4, reward: { coins: 50 } }, { at: 4, lines: 4, reward: { deco: 'spyglass' } },
       { at: 6, lines: 4, reward: { unlock: 'goldRod' } }, { at: 8, lines: 4, reward: { deco: 'anchor' } }],
-    game: (p) => (p.adventure?.done3 ? 'game3' : p.adventure?.done2 ? 'game2' : p.adventure?.done ? 'game1' : 'game0'),
   },
   pip: {
     voice: { css: '#4a3fc0' },
@@ -93,7 +91,6 @@ export const NPCS = {
     ],
     events: [{ at: 2, lines: 4, reward: { items: [['starfruitSeed', 1]] } }, { at: 4, lines: 4, reward: { deco: 'moonrock' } },
       { at: 6, lines: 5, fx: 'rocket', reward: { deco: 'starLamp' } }, { at: 8, lines: 4, reward: { deco: 'photo' } }],
-    game: (p) => ((p.skyhop || 0) >= 5 ? 'game2' : (p.skyhop || 0) >= 1 ? 'game1' : 'game0'),
   },
   mumble: {
     voice: { css: '#3f9a32' },
@@ -102,7 +99,6 @@ export const NPCS = {
     loves: ['radish', 'radishSalad'], likes: ['carrot', 'strawberry'], dislikes: ['bouquet'],
     quests: [{ need: [['radish', 3]], reward: { unlock: 'burrow' } }],
     events: [],
-    game: (p) => ((p.guides?.stars || []).some((s) => s > 0) ? 'game1' : null),
   },
   // milestone B3: the museum's curator, and Shelby from Shell Isle (who visits the beach on weekends)
   hoot: {
@@ -110,7 +106,6 @@ export const NPCS = {
     sched: [[0, 'hootHome', true], [7, 'museumDoor'], [21, 'hootHome', 'in'], [22, 'hootHome', true]],
     loves: ['pearl', 'moonfish'], likes: ['seaGlass', 'starfish', 'cocoa', 'pumpkinPie'], dislikes: ['hay'],
     quests: [], events: [],
-    game: () => null,
   },
   // development step 3: Coach Bo, the game coach (coach.js): lives in the Game Hall (a door on its west wall),
   // warms up on kite hill in the morning, explains kinds of games, suggests what to try next, hands out stamps
@@ -119,7 +114,6 @@ export const NPCS = {
     sched: [[0, 'coachHome', true], [7, 'hillTop'], [8, 'hallCoach'], [20, 'coachHome', 'in'], [21.5, 'coachHome', true]],
     loves: ['starfruit', 'fishStew'], likes: ['corn', 'tomato', 'cocoa', 'strawberryShake'], dislikes: ['hay'],
     quests: [], events: [],
-    game: () => null,
   },
   shelby: {
     voice: { css: '#e0557a' },
@@ -132,7 +126,6 @@ export const NPCS = {
     loves: ['coconut', 'seaGlass'], likes: ['wildBerry', 'seaShell', 'blueberry', 'sushi'], dislikes: ['wood'],
     quests: [{ need: [['seaGlass', 2]], reward: { deco: 'shellChime', coins: 40 } }],
     events: [],
-    game: () => null,
   },
 };
 export const NPC_IDS = Object.keys(NPCS);

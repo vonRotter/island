@@ -5,6 +5,8 @@ import { say as speak } from '../core/voice.js';
 import { count, take, now, needList } from './save.js';
 import { dayKey } from './calendar.js';
 import { npcState, heartsOf } from './npcs.js';
+import { isOpen, lives } from './residents.js';
+import { puzzleSpec, puzzleSeed } from './work.js';
 import { PLACES, heightAt } from './map.js';
 import { makeStairsDoor, makeCrumb, makeNightCrystal, makeSkyLantern } from './models/lighthouse.js';
 
@@ -13,19 +15,18 @@ import { makeStairsDoor, makeCrumb, makeNightCrystal, makeSkyLantern } from './m
 // you, the view slides over to them or to the lighthouse, speakers hop), a small quest, and a closing
 // scene with a reward. Then a letter says who to see next. Goals are one of:
 //   talk  a villager tells you something          bring  items for a villager
-//   game  a point reached in a solo game          find   glowing crumbs to pick up on the island
-// Game goals read the games' own saves (roster.progress) and never block: a step that was already done
-// in earlier play counts at once. The story starts after the tutorial once Bram has 2 hearts or the
-// Lighthouse Caves have been visited. From then the lamp is dark at night, until the Lamp Festival at the
+//   puzzle  a puzzle at a place on the island     find   glowing crumbs to pick up on the island
+// The story starts once you are a neighbour (town.js) and Bram has 2 hearts. A chapter that needs somebody who does not live
+// here yet waits until they do (NEEDS). From then the lamp is dark at night, until the Lamp Festival at the
 // end lights it again (a long beam sweeps every night from then on) and opens the lighthouse top
 // (lighttop.js). Saved in roster.progress.island.story.
 //
 // Chapters and their goals:
 //   1 The lamp went dark   talk to Hazel, Rosa and Grumbleton about that night
-//   2 Down in the caves    Lighthouse Caves: bring back a crystal                 (game)
+//   2 Down in the cellar   find the way through the cellar under the lighthouse to the spare crystals  (puzzle)
 //   3 The moon lens        bring Shelby on Shell Isle two coconuts for her lens
-//   4 The pudding gear     The Secret of Pudding Island: finish the first part    (game)
-//   5 The green glow       Sky Hop: fly one level with Pip (game), then follow the glowing crumbs to Mumble
+//   4 The brass gear       the gear is behind the crates in the hold of Grumbleton's ship              (puzzle)
+//   5 The green glow       blink back at it from the telescope on kite hill (puzzle), then follow the crumbs to Mumble
 //   6 The Lamp Festival    wood and stone to fix the stairs, invite four friends, then the night festival
 
 export const CHAPTERS = 6;
@@ -38,11 +39,6 @@ const PARTY = [0xff5d73, 0xffc93c, 0x3ddc97, 0x4cc9f0, 0x9b5de5, 0xffffff];
 
 // Lines are [who, fx]; their text keys are story.c<n>.<part>.<i> (who null = the narrator).
 // fx: hop (the speaker hops), lh (the view slides to the lighthouse), back (the view returns), fix (stairs).
-const GAMES = {
-  lighthouse: (p) => (p.lighthouse?.crystals || 0) >= 1,
-  adventure: (p) => !!(p.adventure?.done || p.adventure?.done2),
-  platformer: (p) => (p.skyhop || 0) >= 1,
-};
 const CH = [
   null,
   { // 1 The lamp went dark
@@ -52,12 +48,12 @@ const CH = [
     closer: 'bram', close: [['bram'], ['bram', 'hop']], wait: 'bram',
     reward: { coins: 30 },
   },
-  { // 2 Down in the caves
+  { // 2 Down in the cellar
     opener: 'bram', cast: [],
     open: [['bram'], ['bram', 'lh'], ['bram', 'back']],
-    stages: [[{ id: 'caves', game: 'lighthouse' }]],
+    stages: [[{ id: 'cellar', puzzle: 'maze', lv: 3, at: LH.door }]],
     closer: 'bram', close: [['bram', 'hop'], ['bram'], ['bram']], wait: 'bram',
-    reward: { coins: 50, items: [['pumpkinSeed', 2]] },
+    reward: { coins: 50, items: [['lampCrystal', 1], ['pumpkinSeed', 2]] },
   },
   { // 3 The moon lens
     opener: 'hoot', cast: [],
@@ -66,17 +62,17 @@ const CH = [
     closer: 'bram', close: [['bram', 'hop'], ['bram']], wait: 'hoot',
     reward: { coins: 60 },
   },
-  { // 4 The pudding gear
+  { // 4 The brass gear
     opener: 'grumbleton', cast: ['bram'],
     open: [['grumbleton'], ['bram', 'hop'], ['grumbleton'], ['bram', 'hop'], ['grumbleton']],
-    stages: [[{ id: 'pudding', game: 'adventure' }]],
+    stages: [[{ id: 'gear', puzzle: 'crates', lv: 3, at: PLACES.find((p) => p.id === 'ship').door }]],
     closer: 'grumbleton', closeCast: ['bram'], close: [['grumbleton', 'hop'], ['bram']], wait: 'grumbleton',
     reward: { coins: 60, items: [['strawberrySeed', 3]] },
   },
   { // 5 The green glow
     opener: 'pip', cast: [],
     open: [['pip', 'hop'], ['pip'], ['pip']],
-    stages: [[{ id: 'skyhop', game: 'platformer' }], [{ id: 'crumbs', find: CRUMBS }]],
+    stages: [[{ id: 'glow', puzzle: 'simon', lv: 3, at: { x: 11.2, z: -26.2 } }], [{ id: 'crumbs', find: CRUMBS }]],
     closer: 'mumble', closeCast: ['bram'], close: [['mumble'], ['mumble'], ['bram', 'hop'], ['mumble', 'hop'], ['bram'], ['mumble', 'hop']], wait: 'pip',
     reward: { coins: 40, items: [['radishSeed', 5]] },
   },
@@ -89,6 +85,9 @@ const CH = [
     reward: { coins: 200, deco: 'miniLighthouse' },
   },
 ];
+
+/** Who must live here before a chapter can begin. */
+const NEEDS = { 3: ['hoot'], 5: ['pip', 'mumble'], 6: ['pip', 'hoot', 'mumble'] };
 
 // The festival crowd: everyone in an arc south of the lighthouse door, Bram at the door.
 const FEST_SPOT = { x: LH.x, z: LH.z + 4.9 };
@@ -157,14 +156,16 @@ export class Story {
 
   // ---------- state ----------
 
-  /** The story may start: tutorial done, and two hearts with Bram or a visit to Lighthouse Caves. */
+  /** The story may start: you are a neighbour, and Bram has two hearts for you. */
   gateOpen() {
-    const host = this.host, I = host.save;
-    if (!I.intro || I.tut < 8) return false;
-    return heartsOf(npcState(I, 'bram')) >= 2 || !!I.visited?.lighthouse || !!host.game.roster.progress.lighthouse;
+    const I = this.host.save;
+    return isOpen(I) && I.tut >= 8 && heartsOf(npcState(I, 'bram')) >= 2;
   }
 
-  /** Once a second: open the story, and see if game goals were reached. */
+  /** Does everybody the chapter needs live here? */
+  ready(ch) { return (NEEDS[ch] || []).every((id) => lives(this.host.save, id)); }
+
+  /** Once a second: open the story, or the next chapter when it is no longer waiting for somebody. */
   tick() {
     const S = this.S;
     if (S.phase === 'locked' && this.gateOpen()) {
@@ -173,6 +174,7 @@ export class Story {
       this.letter(1);
       this.host.markDirty();
     }
+    if (S.phase === 'wait' && this.ready(S.ch)) { S.phase = 'ready'; this.letter(S.ch); this.host.markDirty(); }
     if (S.phase === 'quest' && this.checkGoals()) this.host.markDirty();
     this.refresh();
   }
@@ -183,13 +185,13 @@ export class Story {
     return c && this.S.phase === 'quest' ? c.stages[this.S.stage] || [] : [];
   }
 
-  /** Mark game and find goals that are reached; move on when a stage is complete. True if anything changed. */
+  /** Mark find goals that are reached; move on when a stage is complete. True if anything changed. */
   checkGoals(quiet = false) {
-    const S = this.S, p = this.host.game.roster.progress;
+    const S = this.S;
     let changed = false;
     for (const g of this.stageGoals()) {
       if (S.goals[g.id]) continue;
-      if ((g.game && GAMES[g.game](p)) || (g.find && S.crumbs.filter(Boolean).length >= g.find.length)) { S.goals[g.id] = true; changed = true; }
+      if (g.find && S.crumbs.filter(Boolean).length >= g.find.length) { S.goals[g.id] = true; changed = true; }
     }
     if (changed || this.stageDone()) this.advance(quiet);
     return changed;
@@ -268,7 +270,7 @@ export class Story {
     if (!c) return false;
     const id = n.id;
     if (S.phase === 'ready' && id === c.opener) { this.opening(n, done); return true; }
-    if (S.phase === 'report' && id === c.closer) { this.closing(n, [], done); return true; }
+    if (S.phase === 'report' && id === c.closer) { this.closing(n, done); return true; }
     if (S.phase !== 'quest') return false;
     const g = this.stageGoals().find((x) => !S.goals[x.id] && (x.talk === id || x.bring === id));
     if (!g) return false;
@@ -300,7 +302,7 @@ export class Story {
     const S = this.S, c = this.chapter;
     this.advance();
     this.host.markDirty();
-    if (S.phase === 'report' && c.closer === n.id) { this.closing(n, [], done); return; }
+    if (S.phase === 'report' && c.closer === n.id) { this.closing(n, done); return; }
     done();
   }
 
@@ -347,32 +349,24 @@ export class Story {
       }
       this.host.game.ui.toast(t('isl.t.quest'));
       this.host.game.audio.play('beep');
-      // game steps done in earlier play count at once
-      const before = S.stage;
-      const was = this.stageGoals().map((g) => g.id);
-      this.checkGoals(true);
-      const already = S.stage > before || was.some((id) => S.goals[id]);
       this.host.markDirty();
-      if (!already) { done(); return; }
-      const more = [{ who: c.opener, key: `story.c${ch}.already`, fxName: 'hop', fx: () => this.fx('hop', n) }];
-      if (S.phase === 'report' && c.closer === c.opener) { this.closing(n, more, done); return; }
-      this.host.say(more, () => { if (S.phase === 'quest' && S.stage > before) this.news(t(`story.c${ch}.next${S.stage}`)); done(); });
+      done();
     });
   }
 
-  closing(n, pre, done) {
+  closing(n, done) {
     const S = this.S, ch = S.ch, c = this.chapter;
-    const lines = [...pre, ...this.lines(ch, 'close', c.close)];
+    const lines = this.lines(ch, 'close', c.close);
     this.scene(n, c.closeCast || [], lines, () => {
       if (ch === CHAPTERS) { this.startFestival(done); return; }
       this.host.game.ui.toast(t('story.t.chapterDone', { n: ch }), 2600);
       this.host.grant(c.reward);
       S.ch = ch + 1;
-      S.phase = 'ready';
+      S.phase = this.ready(S.ch) ? 'ready' : 'wait';
       S.stage = 0;
       S.goals = {};
       S.asked = {};
-      this.letter(S.ch);
+      if (S.phase === 'ready') this.letter(S.ch);
       this.refresh();
       this.host.markDirty();
       done();
@@ -443,10 +437,31 @@ export class Story {
 
   // ---------- the island's interactions ----------
 
-  /** [B] at the stairs door, and on the glowing crumbs. */
+  /** The puzzle a goal waits for: solved (or helped past), it is done. */
+  play(g) {
+    const S = this.S, key = `story:${S.ch}`;
+    this.host.puzzles.play(puzzleSpec('story', g.puzzle, g.lv, key), { seed: puzzleSeed(key), onDone: (r) => {
+      if (!r.solved && !r.skipped) return;
+      S.goals[g.id] = true;
+      this.advance();
+      this.host.markDirty();
+    } });
+  }
+
+  /** The places a goal waits at, for the map. */
+  mapItems() {
+    return this.stageGoals().filter((g) => g.puzzle && !this.S.goals[g.id]).map((g) => ({ key: `story:${g.id}`, icon: '📖', name: t(`story.c${this.S.ch}.title`), x: g.at.x, z: g.at.z }));
+  }
+
+  /** [B] where a goal's puzzle waits, at the stairs door, and on the glowing crumbs. */
   interactions(P, out, nm) {
     if (out.b) return;
     const S = this.S;
+    for (const g of this.stageGoals()) {
+      if (!g.puzzle || S.goals[g.id] || Math.hypot(P.x - g.at.x, P.z - g.at.z) > 1.7) continue;
+      out.b = { text: nm(`story.c${S.ch}.${g.id}.do`), fn: () => this.play(g) };
+      return;
+    }
     for (const c of this.crumbs) {
       if (!c.g.visible || Math.hypot(P.x - c.x, P.z - c.z) > 1.5) continue;
       out.b = { text: nm('isl.h.pick', { item: t('story.crumb') }), fn: () => this.pickCrumb(c) };
@@ -479,6 +494,7 @@ export class Story {
     const title = t(`story.c${S.ch}.title`);
     // someone you need is at home for the night: the line says when they come out (homes.js)
     const away = (id) => { const a = this.host.homes?.awayNote(id, now()); return a ? ` ${a}` : ''; };
+    if (S.phase === 'wait') return [`📖 ${t(`story.c${S.ch}.waitFor`)}`];
     if (S.phase === 'ready') return [`📖 ${t('story.task.ready', { name: t(`isl.npc.${c.opener}`), title })}${away(c.opener)}`];
     if (S.phase === 'report') {
       const own = `story.c${S.ch}.task.report`; // a chapter can say it its own way
@@ -531,8 +547,9 @@ export class Story {
     const bram = host.npc('bram');
     this.festCast = [bram];
     bram.x = LH.x; bram.z = LH.z + 4.3;
-    FEST_ORDER.forEach((id, i) => {
-      const a = Math.PI * (0.16 + (i / (FEST_ORDER.length - 1)) * 0.68);
+    const order = FEST_ORDER.filter((id) => !id || lives(host.save, id));
+    order.forEach((id, i) => {
+      const a = Math.PI * (0.16 + (i / (order.length - 1)) * 0.68);
       const x = FEST_SPOT.x - Math.cos(a) * 4.3, z = FEST_SPOT.z + Math.sin(a) * 2.6;
       if (!id) { P.x = x; P.z = z; P.fx = 0; P.fz = -1; P.ch.face(0, -1); return; }
       const m = host.npc(id);
@@ -552,7 +569,7 @@ export class Story {
 
   festLines() {
     const host = this.host, P = host.player;
-    const lines = FEST_LINES.map(([who, fx, key], i) => ({ who, key: key || `story.fest.${Math.min(i + 1, 10)}`, fx: () => {
+    const lines = FEST_LINES.map(([who, fx, key], i) => ({ who, key: key || `story.fest.${Math.min(i + 1, 10)}`, fx })).filter((l) => !l.who || lives(host.save, l.who)).map(({ who, key, fx }) => ({ who, key, fx: () => {
       // the speaker turns to us; everyone else looks at the light
       for (const m of this.festCast) m.model.face(m.id === 'bram' ? 0 : LH.x - m.x, m.id === 'bram' ? 1 : LH.z - m.z);
       const sp = who && this.festCast.find((m) => m.id === who);

@@ -1,62 +1,16 @@
-import * as THREE from 'three';
-import { wantsTutorial, markTutorial } from '../core/tutorial.js';
+import { markTutorial } from '../core/tutorial.js';
 import { t, tFor } from '../core/i18n.js';
 import { say as speak } from '../core/voice.js';
 import { now, count, owns, held as heldOf, freeSlot, fixSlots, HOTBAR, needList } from './save.js';
 import { CROPS, inSeason } from './items.js';
-import { NPCS, npcState } from './npcs.js';
+import { NPCS } from './npcs.js';
 import { greenhouseTask } from './greenhouse.js';
 import { BRIDGE_WOOD, itemName } from './common.js';
 
 // The first days on the island, the tasks on the list, and what opens when (part of SoloIslandScene).
 
 export class Tasks {
-  // ---------- intro and tutorial ----------
-
-  startIntro() {
-    const hz = this.npc('hazel'), pip = this.npc('pip');
-    const P = this.player;
-    if (!P) { this.later(0.5, () => this.startIntro()); return; }
-    // Aunt Hazel and Pip pop in to say hello (a new friend at night: they pop out to say hello)
-    const pop = (n, dx, dz) => {
-      n.intro = true;
-      n.route = [];
-      n.inside = false;
-      n.doorAnim = null;
-      n.x = P.x + dx;
-      n.z = P.z + dz;
-      n.sleep = false;
-      this.puffs.burst(new THREE.Vector3(n.x, 0.6, n.z), 0xffffff, { count: 10, speed: 3, size: 0.35 });
-      n.model.face(P.x - n.x, P.z - n.z);
-    };
-    pop(hz, 1.6, 1.2);
-    pop(pip, -1.6, 1.2);
-    P.ch.face(0, 1);
-    const H = (k, fx) => ({ who: 'hazel', key: `isl.hazel.${k}`, fx });
-    const Pp = (k, fx) => ({ who: 'pip', key: `zz.pip.${k}`, fx });
-    // Pip built the Zip-Zap from rocket parts; Aunt Hazel gives seeds and teaches farming with it
-    // the farming steps are a tutorial (core/tutorial.js): Hazel asks whether to show them, unless this profile
-    // turned tutorials off ("Help me play"); "I know how to play" skips them (nothing they give is held back)
-    const ask = wantsTutorial(this.game, [P.p], 'island');
-    let skipSteps = !ask;
-    const lines = [H('intro1'), Pp('intro', () => { pip.hop = 1; this.giveItems([['zipzap', 1]], true); this.selectItem('zipzap'); }),
-      H('intro3', () => this.giveItems([['radishSeed', 6], ['carrotSeed', 3]], true)), { ...H('intro4'), vars: { bagHow: this.bagKey(true) } },
-      // (her radish job and the question are one line, so the welcome is as long as before)
-      ask ? { ...H('q1.askTut'), choices: ['isl.tut.yes', 'isl.tut.no'], onChoice: (i) => { skipSteps = i === 1; } } : H('q1.ask')];
-    this.say(lines, () => {
-      const S = this.save;
-      S.intro = true;
-      npcState(S, 'hazel').met = true;
-      npcState(S, 'pip').met = true;
-      this.asks.give('hazel', 0); // (her radish job: the new island's first request of the day, asks.js)
-      this.selectItem('zipzap');
-      if (skipSteps) this.skipFarmSteps(ask);
-      else this.setTut(1);
-      for (const n of [hz, pip]) { n.intro = false; n.spotName = null; }
-      this.markDirty();
-      this.game.ui.toast(t('isl.t.quest'));
-    });
-  }
+  // ---------- the farming steps ----------
 
   /** Hold this item: select its hotbar slot (from the bag rows it first moves down to the hotbar). */
   selectItem(id) {
@@ -124,6 +78,7 @@ export class Tasks {
   allTasks() {
     const S = this.save;
     const out = [];
+    if (!S.intro) return [this.town.introTask()];
     if (S.intro && S.tut >= 1 && S.tut <= 7) out.push(t(`isl.tut.${S.tut}`));
     if (S.mail.length) out.push(t('isl.task.mail'));
     const dare = this.post?.task(); if (dare) out.push(dare); // a challenge from another child

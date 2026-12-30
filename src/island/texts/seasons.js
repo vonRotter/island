@@ -76,9 +76,7 @@ addStrings({
     'isl.hoot.like': 'How thoughtful. Hoo, thank you.', 'isl.hoot.neutral': 'A gift? Hoo, thank you kindly.', 'isl.hoot.dislike': 'Hmm. That makes me sneeze. Hoo-choo!',
     // crystals
     'isl.i.lampCrystal': 'lamp crystal', 'isl.i.roseQuartz': 'rose quartz', 'isl.i.skyTopaz': 'sky topaz', 'isl.i.sunCitrine': 'sun citrine', 'isl.i.glowShard': 'glow shard', 'isl.i.starCrystal': 'star crystal',
-    'isl.mail.lhc1': 'The crystals in my lighthouse sing again, thanks to you. This little one wanted to live in the museum. Will you bring it to Hoot?',
-    'isl.mail.cave': 'You came back from Crystal Caves with a shiny stone in your pocket! Curator Hoot would love it.',
-    'isl.from.cave': 'Keeper Bram',
+
     // Shell Isle
     'isl.i.seaChart': 'old sea chart', 'isl.i.coconut': 'coconut', 'isl.i.wildBerry': 'wild berries',
     'dive.chart': 'An old sea chart in a bottle! Show it to Grumbleton!',
@@ -144,9 +142,6 @@ addStrings({
     'isl.baby.calf': '{name} had a baby calf! Say hello to {baby}!',
     'isl.baby.kid': '{name} had a baby goat! Say hello to {baby}!',
     'isl.baby.grown': '{name} is all grown up!',
-
-
-
 
   },
   no: {
@@ -221,9 +216,7 @@ addStrings({
     'isl.hoot.like': 'Så omtenksomt. Hu, takk skal du ha.', 'isl.hoot.neutral': 'En gave? Hu, tusen takk.', 'isl.hoot.dislike': 'Hmm. Det får meg til å nyse. Hu-atsjo!',
     // krystaller
     'isl.i.lampCrystal': 'lampekrystall', 'isl.i.roseQuartz': 'rosekvarts', 'isl.i.skyTopaz': 'himmeltopas', 'isl.i.sunCitrine': 'solsitrin', 'isl.i.glowShard': 'glødeskår', 'isl.i.starCrystal': 'stjernekrystall',
-    'isl.mail.lhc1': 'Krystallene i fyret mitt synger igjen, takket være deg. Denne lille ville bo i museet. Kan du ta den med til Hu?',
-    'isl.mail.cave': 'Du kom tilbake fra Krystallgrottene med en skinnende stein i lomma! Kurator Hu blir glad for den.',
-    'isl.from.cave': 'Fyrvokter Bram',
+
     // Skjelløya
     'isl.i.seaChart': 'gammelt sjøkart', 'isl.i.coconut': 'kokosnøtt', 'isl.i.wildBerry': 'ville bær',
     'dive.chart': 'Et gammelt sjøkart i en flaske! Vis det til Grumbleton!',
@@ -289,9 +282,6 @@ addStrings({
     'isl.baby.calf': '{name} har fått en kalv! Si hei til {baby}!',
     'isl.baby.kid': '{name} har fått et kje! Si hei til {baby}!',
     'isl.baby.grown': '{name} er blitt stor!',
-
-
-
 
   },
 });

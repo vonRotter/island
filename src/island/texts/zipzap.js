@@ -8,7 +8,7 @@ addStrings({
   en: {
     'isl.i.zipzap': 'Zip-Zap', 'isl.i.backpack1': 'bigger backpack', 'isl.i.backpack2': 'huge backpack', 'isl.i.chest': 'chest',
     // the welcome: Pip gives the Zip-Zap
-    'zz.pip.intro': 'Hi hi! I am Pip, astronaut! I built you a gadget from spare rocket parts: the Zip-Zap! Point it at something and press [B]. It knows what to do, and a little picture shows what!',
+
     // what [B] does with it
     'zz.h.needBuster': 'The Zip-Zap needs a rock buster for this. Ask Keeper Bram!',
     'zz.h.needPower': 'Too big! Pip can power up your Zip-Zap at her gadget bench.',
@@ -42,7 +42,7 @@ addStrings({
   },
   no: {
     'isl.i.zipzap': 'Zipp-Zapp', 'isl.i.backpack1': 'større ryggsekk', 'isl.i.backpack2': 'kjempestor ryggsekk', 'isl.i.chest': 'kiste',
-    'zz.pip.intro': 'Hei hei! Jeg er Pip, astronaut! Jeg har bygd en dings til deg av ekstra rakettdeler: Zipp-Zappen! Pek den mot noe og trykk [B]. Den vet hva den skal gjøre, og et lite bilde viser hva!',
+
     'zz.h.needBuster': 'Zipp-Zappen trenger en steinknuser til dette. Spør fyrvokter Bram!',
     'zz.h.needPower': 'For stor! Pip kan gi Zipp-Zappen mer kraft på dingsbenken sin.',
     'zz.h.big': '[B] zapp den store steinblokka', 'zz.h.chop': '[B] hogg treet',

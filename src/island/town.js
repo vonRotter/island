@@ -336,7 +336,7 @@ export class Town {
       const T = this.T, di = dayIndex();
       T.phase = 1;
       T.openDay = di;
-      T.last = di;
+      T.last = di - 1; // (the first letters come at once)
       host.confetti.burst(new THREE.Vector3(TABLE.x, 3, TABLE.z), 0, { colors: PARTY, count: 90, speed: 7, up: 5, life: 1.8, gravity: -5 });
       host.game.audio.play('fanfare');
       for (const id of STARTERS) host.addPts(id, 10);
@@ -430,7 +430,7 @@ export class Town {
   hasNews(id) { return this.camp.hasNews(id) || this.board.hasNews(id); }
 
   mapItems() {
-    const out = this.parts.flatMap((p) => p.mapItems?.() || []);
+    const out = this.host.story.mapItems().concat(this.parts.flatMap((p) => p.mapItems?.() || []));
     const G = this.T.goals;
     if (this.S.intro && !this.open) {
       if (!G.roof) out.push({ key: 'goal:roof', icon: '🔨', name: t('town.roof'), x: LADDER.x, z: LADDER.z + 0.8 });
