@@ -11,6 +11,7 @@ import { ITEMS, icon } from './items.js';
 import { NPC_IDS, npcState, heartsOf } from './npcs.js';
 import { count, take } from './save.js';
 import { rv } from './today.js';
+import { residents } from './residents.js';
 
 // The post desk (the mailbox by the cottage, when no letter waits): write to another child on this device, and read what
 // they wrote (what is sent and kept: core/post.js). No typing: up to three ready-made lines, some of them with news from
@@ -171,7 +172,7 @@ export class Post {
     const S = this.S, out = [], A = this.host.game.roster.progress.arcade;
     if (S.sea?.caught > 2) out.push({ k: 'fish', v: { n: S.sea.caught } });
     if (S.stats?.harvested > 4) out.push({ k: 'crop', v: { n: S.stats.harvested } });
-    const pal = NPC_IDS.map((id) => [id, heartsOf(npcState(S, id))]).sort((a, b) => b[1] - a[1])[0];
+    const pal = residents(S, NPC_IDS).map((id) => [id, heartsOf(npcState(S, id))]).sort((a, b) => b[1] - a[1])[0];
     if (pal?.[1] >= 2) out.push({ k: 'friend', v: { who: `@isl.npc.${pal[0]}` } });
     const top = ARCADE.map((g) => [g.key, A?.plays?.[g.key] || 0]).sort((a, b) => b[1] - a[1])[0];
     if (top[1] > 0) out.push({ k: 'game', v: { game: `@game.${top[0]}` } });

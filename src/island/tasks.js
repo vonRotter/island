@@ -86,6 +86,7 @@ export class Tasks {
     for (const [id, q] of Object.entries(S.quests)) if (this.asks.shown(id) === 'request') out.push(id === 'hazel' && NPCS.hazel.quests[q.n]?.reward?.unlock === 'greenhouse' ? t('gh.task.quest', { text: this.questText(id, q.n) }) : this.questText(id, q.n));
     if (S.intro) { const gh = greenhouseTask(S); if (gh) out.push(gh); } // what it takes to fix the greenhouse (greenhouse.js)
     if (S.intro && S.tut >= 8) { const dt = this.builder.task(); if (dt) out.push(dt); } // things to place: how to decorate (build.js)
+    out.push(...this.town.jobs()); // from the notice board, and the community house
     out.push(...this.crabs.tasks());
     if (S.intro && !S.unlocks.bridge && S.tut >= 5) out.push(t('isl.task.bridge', { n: S.unlocks.bridgeWood, m: BRIDGE_WOOD }));
     if (S.unlocks.rockBuster && !S.unlocks.mine) out.push(t('isl.task.mine'));
@@ -100,7 +101,7 @@ export class Tasks {
     out.unshift(...this.surprise.tasks(), ...this.play.tasks()); // (today's surprise and little task)
     out.push(...this.games.tasks()); // (leaf piles in autumn, last)
     out.push(...this.village.tasks()); // a social happening's clues or things to bring (social.js)
-    out.push(...this.odd.tasks()); // the odd-adventure round (odd.js)
+    out.unshift(...this.odd.tasks()); // what your home, the camp and the broken things need (town.js), and the odd-adventure round (odd.js)
     out.unshift(...this.tour.tasks());
     out.unshift(...this.story.tasks());
     out.unshift(...this.events.tasks()); // the seasonal mystery's next step

@@ -54,10 +54,13 @@ export async function setTime(page, ms) {
  * Start the solo island with a new profile at a date (ms). opts.intro: skip the welcome (default true).
  * opts.save: a function (as a string) run as (S) => {...} on the island save before the island opens.
  * opts.raw: an island save object to start from (an old save, say).
+ * opts.town: how far the little town has come (src/island/residents.js): 'settled' (default: you are a neighbour, all four
+ * newcomers live here, and nothing breaks), 'open' (just after the welcome dinner: nobody has come yet) or 'home'
+ * (you have only just got the cottage). With intro: false you stand on the ferry.
  */
-export async function startIsland(page, { time, name = 'Tess', intro = true, save = null, raw = null, settle = 2 } = {}) {
+export async function startIsland(page, { time, name = 'Tess', intro = true, save = null, raw = null, settle = 2, town = 'settled' } = {}) {
   if (time) await setTime(page, time);
-  await page.evaluate(async ({ name, intro, save, raw }) => {
+  await page.evaluate(async ({ name, intro, save, raw, town }) => {
     const P = await import('/src/core/profiles.js');
     const prof = window.newProfile(name);
     // prepare the save before the island scene loads it
@@ -68,6 +71,14 @@ export async function startIsland(page, { time, name = 'Tess', intro = true, sav
       const { freshIsland } = await import('/src/island/save.js');
       const S = freshIsland();
       if (intro) { S.intro = true; S.tut = 8; S.inv = [{ id: 'zipzap', n: 1, slot: 0 }]; }
+      if (intro) {
+        const { settleTown, GOALS } = await import('/src/island/residents.js');
+        const { dayIndex } = await import('/src/island/calendar.js');
+        const T = S.town;
+        T.arrived = true;
+        if (town === 'settled') { settleTown(S); T.openDay = dayIndex() + 10000; } // (nothing breaks before two days after that: upkeep.js)
+        if (town === 'open') { T.phase = 1; T.openDay = dayIndex(); T.last = T.openDay - 1; for (const g of GOALS) T.goals[g] = true; }
+      }
       if (save) (0, eval)(`(${save})`)(S);
       progress.island = S;
     }
@@ -75,7 +86,7 @@ export async function startIsland(page, { time, name = 'Tess', intro = true, sav
     window.__testProfile = prof;
     window.game.audio.ensure();
     window.game.playAs(prof);
-  }, { name, intro, save: save ? String(save) : null, raw });
+  }, { name, intro, save: save ? String(save) : null, raw, town });
   await page.waitForFunction(() => window.game.current?.constructor?.name === 'SoloIslandScene' && !window.game.switching && window.game.current.player, null, { timeout: 30000 });
   if (settle) await sim(page, settle);
 }

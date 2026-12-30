@@ -66,7 +66,7 @@ export class Isle2 {
       put(makeRock(rand, 0.9 + rand() * 0.6), x, z);
       map.circObs(x, z, 0.75);
     }
-    for (const [x, z] of [[1.6, 178.2], [7.2, 190.2], [-10, 194]]) { const l = put(makeLamp(host.M), x, z); l.userData.isle = true; map.circObs(x, z, 0.3); map.lampSpots.push({ x, y: heightAt(x, z) + 3, z }); }
+    for (const [x, z] of [[1.6, 178.2], [7.2, 190.2], [-10, 194]]) { const l = put(makeLamp(host.M.lamp), x, z); l.userData.isle = true; map.circObs(x, z, 0.3); map.lampSpots.push({ x, y: heightAt(x, z) + 3, z }); }
     // flowers, grass and shells so the isle feels alive
     const flowerCols = [0xff7eb6, 0xffd23f, 0xffffff, 0xff8c42, 0xb08bff];
     for (let i = 0; i < 70; i++) {

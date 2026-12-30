@@ -49,7 +49,7 @@ export class Photo {
   /** Pip's letter with the camera, once the tutorial is done. */
   check() {
     const S = this.S;
-    if (S.photo.sent || !S.intro || S.tut < 8) return;
+    if (S.photo.sent || S.tut < 8 || !this.host.town.lives('pip')) return;
     S.photo.sent = true;
     S.mail.push({ id: 'camera', from: 'pip', items: [['camera', 1]] });
     this.host.mailToast();

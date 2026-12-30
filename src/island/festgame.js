@@ -6,6 +6,7 @@ import { dayKey, dayRand } from './calendar.js';
 import { CROP_IDS, inSeason } from './items.js';
 import { heightAt, PLAZA } from './map.js';
 import { mesh, sph, cyl, cone } from './models/island.js';
+import { beachHost } from './residents.js';
 
 // The festival games: on each season's festival its host asks you to play (seasons.js festTalk). Things come down over the
 // square (or the beach), rings show where, and you and three villagers run to catch them: 45 seconds, most points wins.
@@ -23,6 +24,8 @@ export const FEST_GAMES = {
   fair: { host: 'hazel', x: PLAZA.x, z: PLAZA.z, r: 6.6, twist: 'roll', prize: 'pumpkinSeed' },
   lanterns: { host: 'bram', x: PLAZA.x, z: PLAZA.z, r: 6.6, twist: 'rise', prize: 'cocoa' },
 };
+/** Who runs the game. */
+const festHost = (S, f) => (f === 'beach' ? beachHost(S) : FEST_GAMES[f]?.host);
 const RIVALS = ['mumble', 'pip', 'rosa', 'grumbleton', 'bram', 'hazel', 'hoot'];
 const PRIZES = { seeds: 4, coconut: 3, pumpkinSeed: 3, cocoa: 2 };
 const RING = new THREE.RingGeometry(0.66, 0.86, 28);
@@ -120,7 +123,7 @@ export class FestGame {
   /** The host's question, at the end of what they say. */
   askLine(n) {
     const f = this.host.seasons.festival;
-    if (FEST_GAMES[f]?.host !== n.id || !this.can(f)) return null;
+    if (festHost(this.host.save, f) !== n.id || !this.can(f)) return null;
     return { who: n.id, key: `fg.ask.${f}`, choices: ['fg.yes', 'isl.no'], onChoice: (i) => { if (i === 0) this.want = f; } };
   }
 
@@ -135,9 +138,9 @@ export class FestGame {
   }
 
   start(f) {
-    const host = this.host, P = host.player, D = FEST_GAMES[f], level = Math.min(6, this.G.wins);
+    const host = this.host, P = host.player, D = { ...FEST_GAMES[f], host: festHost(this.host.save, f) }, level = Math.min(6, this.G.wins);
     const r = this.run = { f, D, t: TIME, count: 3.4, things: [], next: 0, level, me: 0, rivals: [], wind: null, gust: 7, n: 0, last: false };
-    const free = RIVALS.map((id) => host.npc(id)).filter((n) => n && !n.sleep && !n.away && !n.busy && !n.intro && !n.doorAnim && !n.wantIn && n.z < 120);
+    const free = RIVALS.map((id) => host.npc(id)).filter((n) => n && !n.gone && !n.sleep && !n.away && !n.busy && !n.intro && !n.doorAnim && !n.wantIn && n.z < 120);
     free.sort((a, b) => (a.id === D.host ? -1 : 0) - (b.id === D.host ? -1 : 0) || Math.random() - 0.5);
     const at = this.spot();
     if (Math.hypot(P.x - D.x, P.z - D.z) > D.r) { P.x = at.x; P.z = at.z; host.groundCheck(P, host.walkState); }

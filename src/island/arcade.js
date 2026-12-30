@@ -64,6 +64,17 @@ export class HallArcade {
     return arcadeDef(key)?.kind === 'levels' ? t('arc.info.level', { n: best }) : t('arc.info.best', { n: best });
   }
 
+  /** The hall has power once Coach Bo lives there: until then every screen and sign is dark (town.js). */
+  setPower(on) {
+    const H = this.host.map.hall?.userData;
+    if (!H) return;
+    this.on = on;
+    for (const { m, on: hex } of H.lights) m.color.setHex(on ? hex : 0x23203a);
+    if (H.board) H.board.visible = on;
+    this.host.M.screen.color.setHex(on ? 0x5ad6ff : 0x23203a);
+    this.drawSign();
+  }
+
   /** The high-score board over the row: one column per game (its name, your best, a higher best of another child). */
   drawBoard() {
     const board = this.host.map.hall?.userData.board;
@@ -114,6 +125,7 @@ export class HallArcade {
     const g = c.getContext('2d');
     g.fillStyle = '#2b2340';
     g.fillRect(0, 0, W, H);
+    if (!this.on) { if (this.signTex) this.signTex.needsUpdate = true; else this.showSign(m, c); return; }
     g.textAlign = 'center';
     const d = ARCADE[this.sign % ARCADE.length];
     const best = bestOf(this.progress, d.key);
@@ -125,19 +137,21 @@ export class HallArcade {
     g.font = '700 62px Fredoka, sans-serif';
     const who = top && top.best > 0 ? ` · ${top.name} ${top.best}` : best ? '' : ` · ${t('arc.board.new')}`;
     g.fillText(`${t(`game.${d.key}`)}${who}`, W / 2, 136, W - 40);
-    if (!this.signTex) {
-      this.signTex = new THREE.CanvasTexture(c);
-      this.signTex.colorSpace = THREE.SRGBColorSpace;
-      m.material.map = this.signTex;
-      m.material.needsUpdate = true;
-    } else this.signTex.needsUpdate = true;
+    if (this.signTex) this.signTex.needsUpdate = true; else this.showSign(m, c);
+  }
+
+  showSign(m, canvas) {
+    this.signTex = new THREE.CanvasTexture(canvas);
+    this.signTex.colorSpace = THREE.SRGBColorSpace;
+    m.material.map = this.signTex;
+    m.material.needsUpdate = true;
   }
 
   /** Once a second: the sign turns to the next game now and then; Coach's line at a classic cabinet the first time. */
   tick() {
     if (++this.signT >= 4) { this.signT = 0; this.sign++; this.drawSign(); }
     const host = this.host, P = host.player;
-    if (!P || host.mode !== 'walk') return;
+    if (!P || !this.on || host.mode !== 'walk') return;
     for (const pl of host.map.places) {
       if (!pl.arcade || this.S.hall.told[pl.key]) continue;
       if (Math.hypot(P.x - pl.door.x, P.z - pl.door.z) > 1.0) continue;

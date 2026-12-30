@@ -7,6 +7,7 @@ import { dayKey, dayIndex, dayMs, dayRand, festivalOn, surpriseOn, seasonOf, bir
 import { heightAt } from './map.js';
 import { SURPRISE_HOURS } from './surprise.js';
 import { mesh, sph, cyl, cone } from './models/island.js';
+import { isOpen, birthdayHere } from './residents.js';
 
 // The Today board and tomorrow hooks (the "livelier island" round, part 1).
 //
@@ -233,7 +234,7 @@ export class TodayBoard {
     if (fest) C.push({ kind: 'changed', pri: 9, icon: '🎉', keys: [1, 2, 3].map((i) => `td.fest.${fest}.${i}`), ...FEST_AT[fest] });
     // (a surprise that is already over by the first visit is not news: play-test, "Skye is flying in today. Look up!"
     // at 19:00, two hours after her balloon left)
-    const sur0 = surpriseOn(at), sur = sur0 && SURPRISE_HOURS[sur0] && hourOf(at) >= SURPRISE_HOURS[sur0][1] ? null : sur0;
+    const sur0 = isOpen(S) && surpriseOn(at), sur = sur0 && SURPRISE_HOURS[sur0] && hourOf(at) >= SURPRISE_HOURS[sur0][1] ? null : sur0;
     const letter = S.hookDone?.kind === 'letter' && S.hookDone.di === di ? S.hookDone.who : null;
     if (sur === 'merchant') {
       const list = (host.surprise?.pickWares(day) || []).map(([id]) => `@${host.surprise.itemKey(id)}`);
@@ -246,7 +247,7 @@ export class TodayBoard {
     // the season's first day
     const season = seasonOf(at);
     if (seasonOf(at - 86400000) !== season) C.push({ kind: 'changed', pri: 6, icon: '🌦️', keys: [`td.season.${season}`] });
-    const bday = Object.keys(BIRTHDAYS).find((n) => birthdayOf(n, at));
+    const bday = birthdayHere(S, at);
     if (bday) C.push({ kind: 'changed', pri: 7, icon: '🎂', keys: ['td.bday.1', 'td.bday.2'], v: { name: `@isl.npc.${bday}` } });
     // the hooks
     const H = S.hook;
@@ -256,9 +257,9 @@ export class TodayBoard {
     const tm = at + 86400000;
     const tf = festivalOn(tm);
     if (tf && tf !== fest) C.push({ kind: 'rumor', pri: 5, icon: '📅', keys: ['td.r.fest'], v: { name: `@isl.fest.${tf}` } });
-    const tb = Object.keys(BIRTHDAYS).find((n) => birthdayOf(n, tm));
+    const tb = birthdayHere(S, tm);
     if (tb) C.push({ kind: 'rumor', pri: 6, icon: '🎁', keys: ['td.r.bday'], v: { name: `@isl.npc.${tb}` } });
-    const ts = surpriseOn(tm);
+    const ts = isOpen(S) && surpriseOn(tm);
     if ((ts === 'merchant' || ts === 'balloon') && !(H?.kind === 'letter')) C.push({ kind: 'rumor', pri: 3, icon: ts === 'merchant' ? '🔔' : '🔭', keys: [`td.r.${ts}`] });
     // a letter from a friend arrived today
     const friend = (S.mail || []).find((m) => m.id?.startsWith('f.') && m.day === day);
@@ -445,7 +446,7 @@ export class TodayBoard {
     const tm = at + 86400000;
     const f = festivalOn(tm);
     if (f && f !== festivalOn(at)) return t('tm.fest', { name: t(`isl.fest.${f}`) });
-    const b = Object.keys(BIRTHDAYS).find((n) => birthdayOf(n, tm));
+    const b = birthdayHere(this.S, tm);
     if (b) return t('tm.bday', { name: t(`isl.npc.${b}`) });
     return this.host.village?.tomorrowLine?.(at) || null;
   }

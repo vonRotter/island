@@ -49,3 +49,46 @@ export async function rawKeys(page) {
     return [...new Set(txt.match(/\b(isl|arc|zz|zb|td|ev|lk|gh|spr|hop|cafe|pz|ks|kp|tut|pause|assist|pg|map|jn|fx|sea|dive|coach|pp)\.[a-zA-Z0-9_.]+[a-zA-Z0-9_]/g) || [])];
   });
 }
+
+/** Talk to a villager right here (they stand beside you, awake), and go through what they say: picks are the choices, in order. */
+export async function talkTo(page, id, picks = []) {
+  await toWalk(page);
+  await island(page, (I, S, G, id) => {
+    const n = I.npc(id), P = I.player;
+    n.sleep = n.inside = false; n.doorAnim = null; n.x = P.x + 1; n.z = P.z; n.route = [];
+    I.talkTo(n);
+  }, id);
+  await listen(page, picks);
+}
+
+/** Go through a dialog to its end: picks are the choices, in order (then the first one). Returns the text keys said. */
+export async function listen(page, picks = []) {
+  const said = [], left = [...picks];
+  const at = () => island(page, (I) => (I.dlg ? `${I.dlg.lines[I.dlg.i].key}|${I.dlg.i}` : ''));
+  await sim(page, 0.3);
+  for (let i = 0; i < 60; i++) {
+    const d = await island(page, (I, S, G, pick) => {
+      const d = I.dlg;
+      if (!d) return null;
+      const L = d.lines[d.i];
+      if (L.choices && pick !== undefined) d.choice = pick;
+      return { key: L.key || L.text, choice: !!L.choices };
+    }, left[0]);
+    if (!d) break;
+    if (said[said.length - 1] !== d.key) said.push(d.key);
+    const was = await at();
+    await press(page, 'KeyE');
+    await sim(page, 0.4);
+    if (d.choice && await at() !== was) left.shift();
+  }
+  return said;
+}
+
+/** The puzzle that is open now: solved (or 'skipped', or left with {}). */
+export async function solve(page, result = { solved: true }) {
+  await sim(page, 0.3);
+  await page.evaluate(() => window.game.tutorialCard?.answer('skip'));
+  await sim(page, 0.3);
+  await island(page, (I, S, G, r) => I.puzzles.runner.onExit(r), result);
+  await sim(page, 0.3);
+}

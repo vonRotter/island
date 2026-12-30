@@ -126,7 +126,7 @@ export class ZipZap {
     this.bench.position.set(BENCH.x, heightAt(BENCH.x, BENCH.z), BENCH.z);
     this.bench.rotation.y = -0.5;
     host.scene.add(this.bench);
-    map.longObs(BENCH.x, BENCH.z, -0.5, 0.35, 0.42); // (turned with the bench: a square box stopped you in the air by two corners)
+    this.benchObs = map.longObs(BENCH.x, BENCH.z, -0.5, 0.35, 0.42); // (turned with the bench: a square box stopped you in the air by two corners)
     map.addKeepOut(BENCH.x, BENCH.z, 1.8, 'gadget bench');
     // the beam (one at a time) and the icon over the target
     this.beamMat = glowMat(0xffffff, 0.8);
@@ -396,8 +396,16 @@ export class ZipZap {
 
   // ---------- Pip's gadget bench ----------
 
+  /** The bench comes with Pip (town.js). */
+  showBench(on) {
+    const o = this.benchObs, dx = on ? 0 : 1e5;
+    this.benchAt ||= { ax: o.ax, bx: o.bx };
+    this.bench.visible = on;
+    o.ax = this.benchAt.ax + dx; o.bx = this.benchAt.bx + dx;
+  }
+
   interactions(P, out, nm) {
-    if (Math.hypot(P.x - BENCH.x, P.z - BENCH.z) < 1.9) out.b = { text: nm('zz.h.bench'), fn: () => this.openBench() };
+    if (this.bench.visible && Math.hypot(P.x - BENCH.x, P.z - BENCH.z) < 1.9) out.b = { text: nm('zz.h.bench'), fn: () => this.openBench() };
   }
 
   levelOf(key) { return this.S.zz?.[key] || 0; }

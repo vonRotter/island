@@ -7,6 +7,7 @@ import { mesh, box, sph, cyl, cone } from './models/island.js';
 import { basic } from '../core/palette.js';
 import { makeDeco11 } from './models/keepsakes.js';
 import './texts/social.js';
+import { residents } from './residents.js';
 
 // Social happenings (the odd-adventure round, part 4). They run as the villagers' dramas do (village.js): one at a
 // time, with quiet days between, each with a start, a middle and ONE big moment (on a free day: no festival, surprise
@@ -271,8 +272,9 @@ export const SOCIAL = {
     },
     tally(D, di = dayIndex(), S = null) {
       // the villagers' votes come in day by day (all of them by the big day), and yours
-      const days = Math.max(0, Math.min(D.climax, di) - D.start + 1), n = Math.min(VOTERS.length, Math.round((days / Math.max(1, D.climax - D.start + 1)) * VOTERS.length));
-      const order = [...VOTERS].sort((a, b) => dayRand(`vord:${D.start}:${a}`) - dayRand(`vord:${D.start}:${b}`));
+      const voters = S ? residents(S, VOTERS) : VOTERS;
+      const days = Math.max(0, Math.min(D.climax, di) - D.start + 1), n = Math.min(voters.length, Math.round((days / Math.max(1, D.climax - D.start + 1)) * voters.length));
+      const order = [...voters].sort((a, b) => dayRand(`vord:${D.start}:${a}`) - dayRand(`vord:${D.start}:${b}`));
       let clock = 0, bell = 0;
       for (let i = 0; i < n; i++) if (SOCIAL.election.voteOf(D, order[i], S) === 'clock') clock++; else bell++;
       if (D.vote === 'clock') clock++;

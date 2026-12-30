@@ -7,6 +7,7 @@ import { dayKey, dayRand, surpriseOn } from './calendar.js';
 import { heightAt, SEA_Y, PLACES } from './map.js';
 import { makeMerchantCart, makeMerchant, makeVisitorBalloon, makeExplorer, makeBottle, makeDigX, makeStarBit, makeLostThing } from './models/play.js';
 import { ITEMS } from './items.js';
+import { isOpen } from './residents.js';
 
 // Daily surprises (the owner's "More fun" list), one at most per day and the same for everyone on that
 // date (calendar.js dayRand): a meteor shower at night (catch the falling star bits, also by jumping), the
@@ -118,7 +119,7 @@ export class Surprises {
     const D = this.day();
     if (today !== this.today) {
       this.today = today;
-      this.kind = surpriseOn(at);
+      this.kind = isOpen(this.S) ? surpriseOn(at) : null; // (nothing extra while you are making a home)
       const r = dayRand(`surprise-at:${today}`);
       this.bottleAt = BOTTLE_AT[Math.floor(r * BOTTLE_AT.length)];
       this.dig = DIG[Math.floor(dayRand(`dig:${today}`) * DIG.length)];

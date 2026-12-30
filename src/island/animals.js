@@ -102,6 +102,7 @@ export class Ranch {
       this.R.trough--;
       a.day = today;
       if (a.kind === 'chicken') {
+        if (this.host.town.upkeep.is('fence')) { changed = true; continue; } // (too upset to lay: upkeep.js)
         this.R.nest = Math.min(4, this.R.nest + (a.hearts >= 5 && (a.u + today.length) % 2 ? 2 : 1));
         // a very happy hen sometimes hatches a chick
         if (a.hearts >= 5 && dayRand(`chick:${today}:${a.u}`) < 0.25 && n('chicken') < LIMITS.chicken && this.addAnimal('chicken', di)) this.say('isl.baby.chick', a, this.R.animals[this.R.animals.length - 1]);

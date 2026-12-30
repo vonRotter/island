@@ -9,6 +9,7 @@ import { EVERYDAY } from './texts/village.js';
 import { rv } from './today.js';
 import { SOCIAL, socialTasks } from './social.js';
 import { askedBy, growsNow, standIn } from './asks.js';
+import { isOpen, lives, residents, birthdayHere } from './residents.js';
 
 // The villagers' own lives (the "livelier island" round, part 2), within the owner's budget:
 // - Conversations: one at a time, one to three a day (morning, afternoon, evening slots by date), started near
@@ -125,6 +126,7 @@ export class Village {
   }
 
   newDay(at) {
+    if (!isOpen(this.S)) { this.refreshProps(); return; } // (first you make a home: town.js)
     const V = this.V, S = this.S, di = dayIndex(at);
     V.firstVisit = { di, h: hourOf(at) }; // (newDay runs on the day's first visit: today.js)
     if (V.nextDrama === undefined) V.nextDrama = di + 2; // (a new island: a quiet first day)
@@ -141,12 +143,12 @@ export class Village {
     }
     // a locked event plays late today (lock.js): the big moment waits for the next free day (one special thing a day)
     if (V.drama && V.drama.climax === di && !V.drama.res && latePlay(at)) { let c = di + 1; while (c < di + 30 && !freeDay(dayMs(c))) c++; V.drama.climax = c; }
-    if (!V.drama && S.intro && di >= V.nextDrama) {
+    if (!V.drama && di >= V.nextDrama) {
       // a drama seen within the last six months does not come again (the owner's decision after the play-test: the
       // first ones came back word for word about four months in); every one blocked: no drama, look again next week
       const seen = V.seen || (V.seen = seenFrom(V));
       let k = -1;
-      for (let i = 0; i < DRAMA_ORDER.length && k < 0; i++) { const id = DRAMA_ORDER[(V.dramaN + i) % DRAMA_ORDER.length]; if (!(di - (seen[id] ?? -1e9) < DRAMA_AGAIN)) k = (V.dramaN + i) % DRAMA_ORDER.length; }
+      for (let i = 0; i < DRAMA_ORDER.length && k < 0; i++) { const id = DRAMA_ORDER[(V.dramaN + i) % DRAMA_ORDER.length]; if (!(di - (seen[id] ?? -1e9) < DRAMA_AGAIN) && residents(S, DRAMAS[id].cast).length === DRAMAS[id].cast.length) k = (V.dramaN + i) % DRAMA_ORDER.length; }
       if (k < 0) V.nextDrama = di + 7;
       else {
         V.dramaN += (k - (V.dramaN % DRAMA_ORDER.length) + DRAMA_ORDER.length) % DRAMA_ORDER.length;
@@ -166,8 +168,9 @@ export class Village {
       if (k !== V.proj.stage) { V.proj.stage = k; V.proj.news = di; }
       if (k >= 3) { V.built.push(V.proj.id); V.doneNews = { id: V.proj.id, di }; V.proj = null; V.nextProj = di + PROJ_GAP(V.projN); }
     }
-    if (!V.proj && S.intro && di >= V.nextProj && V.projN < PROJ_ORDER.length) {
-      V.proj = { id: PROJ_ORDER[V.projN], start: di, stage: 0, help: false, askedDay: null, news: di };
+    const next = PROJ_ORDER.find((id) => !V.built.includes(id) && lives(S, PROJECTS[id].who));
+    if (!V.proj && next && di >= V.nextProj) {
+      V.proj = { id: next, start: di, stage: 0, help: false, askedDay: null, news: di };
       V.projN++;
     }
     this.refreshProps();
@@ -489,12 +492,12 @@ export class Village {
     if (P && P.stage < 3) out.push({ id: `proj:${P.id}`, key: `proj.${P.id}`, not: [PROJECTS[P.id].who] });
     const rare = rareEventOn(at);
     if (rare) out.push({ id: `rare:${rare}`, key: rare });
-    const sur = surpriseOn(at);
+    const sur = isOpen(this.S) && surpriseOn(at);
     if (sur === 'merchant' || sur === 'balloon') out.push({ id: sur, key: sur });
     if (rainyOn(at) && !rare) out.push(seasonOf(at) === 'winter' ? { id: 'snow', key: 'snow' } : { id: 'rain', key: 'rain' });
     const tm = at + 86400000, f = festivalOn(tm);
     if (f && f !== festivalOn(at)) out.push({ id: `fest:${f}`, key: 'fest', vars: { fest: `@isl.fest.${f}` } });
-    const b = Object.keys(BIRTHDAYS).find((x) => birthdayOf(x, tm));
+    const b = birthdayHere(this.S, tm);
     if (b) out.push({ id: `bday:${b}`, key: 'bday', vars: { who: `@isl.npc.${b}` }, not: [b] });
     return out;
   }

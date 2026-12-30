@@ -10,7 +10,7 @@ import { makeLadder, makeRoofHole, makeLeakyPipe, makeFallenFence, makeBrokenPla
 // clogged pipe, nobody can land at a broken pier. You never lose anything you own, and nobody stops being your friend.
 // At most two at a time, a new one about every second day you visit (every third with the bells in the community
 // house: house.js), more surely after a storm. A neighbour with three hearts brings some of the materials (town.js site).
-// Save: S.town.broken [{ id, day }], S.town.broke { day, id, n } (n: mended so far; the puzzles get harder with it).
+// Save: S.town.broken [{ id, day }], S.town.broke { day, past, n } (past: what has broken, the last one last; n: mended so far; the puzzles get harder with it).
 
 const MAX = 2, EVERY = 2, EVERY_BELLS = 3;
 const FIRST = 2; // days after the welcome dinner before anything breaks
@@ -35,8 +35,9 @@ export function breaksOn(S, at) {
   if (T.phase < 1 || di < T.openDay + FIRST || T.broken.length >= MAX || T.broke.day === di) return null;
   const storm = rareEventOn(at) === 'storm', every = T.rooms.bells !== undefined ? EVERY_BELLS : EVERY;
   if (!storm && T.broke.day !== null && di - T.broke.day < every) return null;
-  const list = FAULT_IDS.filter((id) => id !== T.broke.id && !T.broken.some((b) => b.id === id) && (FAULTS[id].can?.(S) ?? true));
-  return list[Math.floor(dayRand(`break:${di}`) * list.length)] || null;
+  const list = FAULT_IDS.filter((id) => !T.broken.some((b) => b.id === id) && (FAULTS[id].can?.(S) ?? true));
+  list.sort((a, b) => T.broke.past.indexOf(a) - T.broke.past.indexOf(b)); // (what broke longest ago, or never, comes first)
+  return list[Math.floor(dayRand(`break:${di}`) * Math.ceil(list.length / 2))] || null;
 }
 
 export class Upkeep {
@@ -70,7 +71,7 @@ export class Upkeep {
     if (!id) return;
     T.broken.push({ id, day: dayIndex(at) });
     T.broke.day = dayIndex(at);
-    T.broke.id = id;
+    T.broke.past = [...T.broke.past.filter((x) => x !== id), id];
     this.host.markDirty();
     if (id === 'lamps') this.host.applySky();
   }

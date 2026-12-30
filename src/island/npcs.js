@@ -8,6 +8,7 @@ import { makeOwl, makeHermit } from './models/seasons.js';
 import { SPOTS } from './map.js';
 import { hourOf, since, HOUR } from './save.js';
 import { festivalOn } from './calendar.js';
+import { lives } from './residents.js';
 
 // The island's people. Each has a home spot, a real-time daily routine (where they are depends on the
 // hour), a name color (voice.css; their read-aloud voice type is 'isl.<id>' in src/core/voices.js),
@@ -72,6 +73,7 @@ export const NPCS = {
   grumbleton: {
     voice: { css: '#5a4dc0' },
     sched: [[0, 'grumbletonHome', true], [8, 'pier'], [13, 'pierEnd'], [16, 'pier'], [20, 'cafe'], [22.5, 'grumbletonHome', 'in'], [23, 'grumbletonHome', true]],
+    fest: { beach: [10, 18, 'beachDay', 'pip'] }, // (in place of Pip, until Pip lives here: residents.js beachHost)
     loves: ['strawberry', 'sushi'], likes: ['tomato', 'pumpkin', 'corn'], dislikes: ['bouquet'],
     quests: [
       { find: 'feather', reward: { items: [['strawberrySeed', 3]], coins: 30 } },
@@ -146,7 +148,7 @@ export function scheduleNow(id, at, save = null) {
   const v = NPCS[id].visit?.(at, save);
   if (v) return { spot: SPOTS[v], sleep: false, inside: false, name: v };
   const f = NPCS[id].fest?.[festivalOn(at)];
-  if (f && h >= f[0] && h < f[1]) return { spot: SPOTS[f[2]], sleep: false, inside: false, name: f[2] };
+  if (f && (!f[3] || (save && !lives(save, f[3]))) && h >= f[0] && h < f[1]) return { spot: SPOTS[f[2]], sleep: false, inside: false, name: f[2] };
   let cur = NPCS[id].sched[0];
   for (const e of NPCS[id].sched) if (h >= e[0]) cur = e;
   return { spot: SPOTS[cur[1]], sleep: cur[2] === true, inside: !!cur[2], name: cur[1] };

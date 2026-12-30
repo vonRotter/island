@@ -70,7 +70,7 @@ export class FriendsBook {
 
   /** Villager pages first, then the crab friends (crabs.js), then the animals (once the barn has some). */
   pages() {
-    const out = NPC_IDS.slice();
+    const out = NPC_IDS.filter((id) => this.host.town.here(id)); // (a newcomer gets a page when they come ashore)
     if (this.host.crabs) out.push('crabs');
     if (this.S.ranch?.animals?.length) out.push('animals');
     if (this.host.odd?.folk?.bookOn()) out.push('words'); // the Ollo folk's words (folk.js)

@@ -63,7 +63,7 @@ export function makeCraft(id, M) {
     case 'pathStone':
       for (const [x, z, r] of [[-0.22, -0.2, 0.28], [0.22, 0.05, 0.3], [-0.12, 0.28, 0.22]]) g.add(mesh(cyl(r, r + 0.02, 0.06, 7), 0xd9cbb2, x, 0.04, z, false));
       break;
-    case 'yardLamp': { const l = makeLamp(M); l.scale.setScalar(0.8); g.add(l); break; }
+    case 'yardLamp': { const l = makeLamp(M.lamp); l.scale.setScalar(0.8); g.add(l); break; }
     case 'flowerBed':
       g.add(mesh(cyl(0.45, 0.5, 0.25, 10), 0x9a6440, 0, 0.12, 0), mesh(cyl(0.42, 0.42, 0.04, 10), 0x6b4a3a, 0, 0.26, 0, false));
       for (let i = 0; i < 5; i++) { const a = (i / 5) * Math.PI * 2; g.add(mesh(ico(0.1, 0), [0xff7eb6, 0xffd23f, 0xffffff, 0xb08bff, 0xff8c42][i], Math.cos(a) * 0.22, 0.4, Math.sin(a) * 0.22, false), mesh(cyl(0.02, 0.02, 0.15, 4), 0x58b947, Math.cos(a) * 0.22, 0.3, Math.sin(a) * 0.22, false)); }

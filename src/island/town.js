@@ -100,6 +100,8 @@ export class Town {
       if (gone && !n.gone) { n.inside = false; n.sleep = false; n.route = []; n.doorAnim = null; }
       n.gone = gone;
     }
+    host.zipzap.showBench(this.lives('pip'));
+    host.arcade.setPower(this.lives('coach'));
     for (const p of this.parts) p.refresh?.();
     for (const b of this.lampBox.userData.bulbs) b.material.color.setHex(this.dark ? 0x5d6478 : 0xffe08a);
   }
@@ -445,9 +447,12 @@ export class Town {
     const out = [];
     if (this.dinnerReady) out.push(`🍽️ ${t('town.task.dinner')}`);
     else if (!this.open) out.push(...this.goalsLeft.map((g) => this.goalTask(g)).filter(Boolean).map((s) => `🏠 ${s}`));
-    for (const p of this.parts) out.push(...(p.tasks?.() || []));
+    out.push(...this.camp.tasks(), ...this.upkeep.tasks());
     return out;
   }
+
+  /** ...and the lines that come further down: what you have taken on yourself. */
+  jobs() { return [...this.board.tasks(), ...this.house.tasks()]; }
 
   /** Where a newcomer in the camp is now (talk.js scheduleNpc), or null: their usual day. */
   schedule(id, at) { return this.camp.schedule(id, at); }

@@ -406,6 +406,7 @@ const SIGN_LIGHT = new THREE.MeshBasicMaterial({ color: 0xffe2a8 }); // the lit 
  * The game hall: an open-fronted arcade. cabs (map.js HALL_CABS): the classic games' cabinets in a row along the
  * back wall (slim, a marquee with the game's emblem). userData.cabinets = [{ key, x, z, icon }] (the cabinet's local
  * spot); userData.board: the high-score board on the back wall, over the row (arcade.js draws it).
+ * userData.lights: the materials that go dark without power (arcade.js setPower).
  * screen(key): the material with the picture on a cabinet's screen (arcade/screens.js).
  * D: the depth (map.js HALL.d). The open front stays at local z 2.5; a deeper hall reaches further back.
  */
@@ -433,7 +434,7 @@ export function makeHall(M, cabs, emblem = null, D = 5, screen = null) {
   g.userData.marquee = marquee;
   g.userData.roof = roof;
   for (const sx of [-1, 1]) g.add(mesh(cyl(0.15, 0.15, 3.6, 8), 0xffc93c, sx * (W / 2 - 0.2), 1.9, F));
-  const cabinets = [];
+  const cabinets = [], lights = [SIGN_LIGHT];
   for (const cb of cabs) {
     const c = new THREE.Group();
     // a slim upright: body, a tilted screen, the controls, a lit marquee with the game's emblem in front
@@ -443,7 +444,7 @@ export function makeHall(M, cabs, emblem = null, D = 5, screen = null) {
     scr.rotation.x = -0.18;
     c.add(scr);
     const pic = screen?.(cb.key); // what is on: a picture of the game
-    if (pic) { const p = new THREE.Mesh(sharedGeo('isl-cabpic', () => new THREE.PlaneGeometry(0.7, 0.54)), pic); p.position.z = 0.032; scr.add(p); }
+    if (pic) { lights.push(pic); const p = new THREE.Mesh(sharedGeo('isl-cabpic', () => new THREE.PlaneGeometry(0.7, 0.54)), pic); p.position.z = 0.032; scr.add(p); }
     c.add(mesh(box(0.92, 0.16, 0.42), 0x2b2340, 0, 0.98, 0.5));
     c.add(mesh(cyl(0.035, 0.035, 0.16, 6), COLORS.ink, -0.2, 1.12, 0.52, false), mesh(sph(0.06, 8, 6), cb.accent ?? 0xff5d73, -0.2, 1.22, 0.52, false));
     c.add(mesh(sph(0.055, 8, 6), 0x3ddc97, 0.1, 1.08, 0.56, false), mesh(sph(0.055, 8, 6), 0xffc93c, 0.27, 1.08, 0.5, false));
@@ -479,6 +480,7 @@ export function makeHall(M, cabs, emblem = null, D = 5, screen = null) {
   g.add(board);
   g.userData.board = board;
   g.userData.cabinets = cabinets;
+  g.userData.lights = lights.map((m) => ({ m, on: m.color.getHex() }));
   return g;
 }
 
@@ -564,12 +566,12 @@ export function makeFence(a, b, heightAt) {
 }
 
 /** A street lamp; the lantern uses the night lamp material. */
-export function makeLamp(M) {
+export function makeLamp(glow) {
   const g = new THREE.Group();
   g.add(mesh(cyl(0.22, 0.28, 0.25, 8), 0x2b2340, 0, 0.12, 0));
   g.add(mesh(cyl(0.07, 0.09, 2.6, 8), 0x2b2340, 0, 1.4, 0));
   g.add(mesh(box(0.42, 0.06, 0.42), 0x2b2340, 0, 2.75, 0));
-  g.add(mesh(box(0.32, 0.4, 0.32), M.lamp, 0, 3.0, 0, false));
+  g.add(mesh(box(0.32, 0.4, 0.32), glow, 0, 3.0, 0, false));
   g.add(mesh(cone(0.32, 0.3, 4), 0x2b2340, 0, 3.35, 0).rotateY(Math.PI / 4));
   return g;
 }

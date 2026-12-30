@@ -165,7 +165,7 @@ export class Cafe {
       return;
     }
     if (near(MENU, 1.5)) out.b = { text: nm('isl.h.menu'), fn: () => this.openMenu() };
-    else if (near(STOVE, 1.8)) out.b = { text: nm('isl.h.cook'), fn: () => this.openCook(false) };
+    else if (near(STOVE, 1.8) && !this.host.town.upkeep.is('stove')) out.b = { text: nm('isl.h.cook'), fn: () => this.openCook(false) };
     else if (near(SERVE_SPOT, 1.5)) out.b = { text: nm('isl.h.serve'), fn: () => this.askService() };
   }
 
@@ -264,7 +264,7 @@ export class Cafe {
 
   /** Friends with 3+ hearts are regulars with a standing order (their favorite dish). */
   regulars() {
-    return [...FRIENDS, ...ISLE_FRIENDS].filter((id) => (npcState(this.save, id).pts || 0) >= 30);
+    return [...FRIENDS, ...ISLE_FRIENDS].filter((id) => this.host.town.lives(id) && (npcState(this.save, id).pts || 0) >= 30);
   }
 
   // ---------- service ----------
@@ -276,6 +276,7 @@ export class Cafe {
   askService() {
     const host = this.host;
     if (!this.isOpenHour()) { host.say([{ key: 'isl.cafe.closed' }]); return; }
+    if (host.town.upkeep.is('stove')) { host.say([{ key: 'up.stove.task' }]); return; }
     if (!this.dishesInStock().length) { host.say([{ key: 'isl.cafe.noDishes' }]); return; }
     host.say([{ key: 'isl.cafe.openAsk', choices: ['isl.yes', 'isl.no'], onChoice: (i) => { if (i === 0) this.startService(); } }]);
   }
@@ -312,7 +313,7 @@ export class Cafe {
     const regs = this.regulars();
     // friends come only while they are up and out (not at home for the night) and the café is open
     const up = (n) => !n.sleep && !n.inside && !n.doorAnim && !n.talking && !n.busy;
-    const friends = this.isOpenHour() ? [...FRIENDS, ...ISLE_FRIENDS.filter((id) => regs.includes(id))].filter((id) => !here.has(id) && up(host.npc(id))) : [];
+    const friends = this.isOpenHour() ? [...FRIENDS, ...ISLE_FRIENDS.filter((id) => regs.includes(id))].filter((id) => !here.has(id) && host.town.lives(id) && up(host.npc(id))) : [];
     // regulars (3+ hearts) come first, once each per night, for their usual dish
     const regular = regs.find((id) => friends.includes(id) && !sv.came?.has(id) && avail.includes(FAVORITE[id]));
     let who = null, model;

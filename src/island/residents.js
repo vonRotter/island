@@ -1,4 +1,4 @@
-import { dayIndex } from './calendar.js';
+import { dayIndex, birthdayOf, BIRTHDAYS } from './calendar.js';
 
 // Who lives on the island, and how far the little town has come. Pure (only the save): the parts of the town that act on
 // it are town.js, camp.js, upkeep.js, board.js, house.js and mine.js.
@@ -30,7 +30,7 @@ export function freshTown() {
     mem: {}, // what you told a newcomer by the fire: id -> 0 | 1
     last: null, // the day somebody last arrived or moved in
     broken: [], // what needs mending now: { id, day }
-    broke: { day: null, id: '', n: 0 }, // the last thing that broke, and how many you have mended
+    broke: { day: null, past: [], n: 0 }, // when something last broke, the things that did (the latest last), and how many you have mended
     board: { day: null, jobs: [], done: 0, week: null, weeks: 0 }, // the notice board (board.js)
     rooms: {}, // the community house: room -> the day it was done
     dish: '', // the day you last ate in its kitchen
@@ -62,6 +62,12 @@ export const here = (S, id) => lives(S, id) || townSave(S).camp?.id === id;
 /** Those of a list who live here. */
 export const residents = (S, ids) => ids.filter((id) => lives(S, id));
 
+/** Whose birthday is it (of those who live here), or undefined. */
+export const birthdayHere = (S, ms) => Object.keys(BIRTHDAYS).find((id) => birthdayOf(id, ms) && lives(S, id));
+
+/** Beach Day is Pip's; until Pip lives here Grumbleton looks after it. */
+export const beachHost = (S) => (lives(S, 'pip') ? 'pip' : 'grumbleton');
+
 /** Everybody has moved in and you are a neighbour: how the island is for one who has played a while (tests start here). */
 export function settleTown(S, di = dayIndex()) {
   const T = townSave(S);
@@ -72,6 +78,6 @@ export function settleTown(S, di = dayIndex()) {
   NEWCOMERS.forEach((id, i) => { T.settled[id] = di - 25 + i * 4; T.mem[id] = 0; });
   T.camp = null;
   T.last = di - 13;
-  T.broke = { day: di, id: '', n: 0 };
+  T.broke = { day: di, past: [], n: 0 };
   return S;
 }

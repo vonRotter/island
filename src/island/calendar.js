@@ -244,10 +244,10 @@ export function rareWarned(ms = now()) {
 /**
  * A new profile's first three days (day 0, 1 and 2 after its island was made; S.born): no seasonal mystery, no daily
  * little task and no tomorrow hook, so the welcome, the farming steps and meeting everyone come first (the owner's
- * decision after the play-test). Islands from before have no S.born and are never new.
+ * decision after the play-test). And as long as you are still making a home: before the welcome dinner (town.js).
  */
 export const NEW_DAYS = 3;
-export const newcomer = (S, di) => Number.isFinite(S?.born) && di - S.born < NEW_DAYS;
+export const newcomer = (S, di) => (Number.isFinite(S?.born) && di - S.born < NEW_DAYS) || S?.town?.phase === 0;
 
 export function freeDay(ms = now()) {
   return !festivalOn(ms) && !surpriseOn(ms) && !rareEventOn(ms);

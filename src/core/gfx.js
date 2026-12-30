@@ -80,12 +80,13 @@ const marked = new WeakSet();
 export function markGlow(m, kind = 'night') {
   if (!m || marked.has(m)) return;
   marked.add(m);
-  const U = GLOW[kind];
+  const U = GLOW[kind], on = m.userData.glowOn = { value: 1 }; // (0: this one is out: a dark window, a lamp nobody has lit)
   const prev = m.onBeforeCompile, prevKey = m.customProgramCacheKey;
   m.onBeforeCompile = (sh, r) => {
     if (prev && prev !== THREE.Material.prototype.onBeforeCompile) prev.call(m, sh, r);
     sh.uniforms.uGlowMark = U;
-    sh.fragmentShader = 'uniform float uGlowMark;\n' + sh.fragmentShader.replace('#include <dithering_fragment>', '#include <dithering_fragment>\n  gl_FragColor.a = min( gl_FragColor.a, 1.0 - uGlowMark );');
+    sh.uniforms.uGlowOn = on;
+    sh.fragmentShader = 'uniform float uGlowMark;\nuniform float uGlowOn;\n' + sh.fragmentShader.replace('#include <dithering_fragment>', '#include <dithering_fragment>\n  gl_FragColor.a = min( gl_FragColor.a, 1.0 - uGlowMark * uGlowOn );');
   };
   m.customProgramCacheKey = () => (prevKey && prevKey !== THREE.Material.prototype.customProgramCacheKey ? prevKey.call(m) : '') + '|glow';
   m.needsUpdate = true;

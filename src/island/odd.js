@@ -11,6 +11,7 @@ import { Wizard } from './wizard.js';
 import { Inventor } from './inventor.js';
 import { Creatures } from './creatures.js';
 import { Folk, STAGE_DAYS as FOLK_STEPS } from './folk.js';
+import { isOpen, lives } from './residents.js';
 
 // The odd-adventure round (behaviour modes, a bouncing magic ball, a wizard school, an inventor and her odd machines,
 // strange creatures, social happenings and a new folk). This module is its hub: the PACE at which its new things come
@@ -134,7 +135,7 @@ export function overdue(S, at) {
 
 /** The arrival due on this day (pure, for tests): the first in order not come yet that is ready, or null. */
 export function arrivalDue(S, at) {
-  if (!S.intro) return null;
+  if (!isOpen(S)) return null; // (first the island you came to, then the odd things)
   const O = oddSave(S, dayIndex(at)), di = dayIndex(at);
   if (di < O.first + FIRST_AFTER || di - O.last < GAP) return null;
   if (Object.values(O.got).includes(di)) return null;
@@ -144,7 +145,7 @@ export function arrivalDue(S, at) {
   // nor on the day a villagers' drama or social happening starts (its first news is that day's new thing; the
   // villagers' day is decided first: today.js newDay)
   if (S.village?.drama && S.village.drama.start === di) return null;
-  return ARRIVALS.find((a) => O.got[a.id] === undefined && (!a.need || a.need(S, O.got)))?.id || null;
+  return ARRIVALS.find((a) => O.got[a.id] === undefined && lives(S, a.from) && (!a.need || a.need(S, O.got)))?.id || null;
 }
 
 /** Has this thing come to the island (on or before the day `di`)? */

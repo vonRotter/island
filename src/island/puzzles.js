@@ -9,6 +9,7 @@ import { heightAt } from './map.js';
 import { makePuzzleDoor, makePuzzleLock } from './models/puzzles.js';
 import { PUZZLE_DOORS } from './hopdata.js';
 import { CRATE_LEVELS } from '../arcade/games/cratelevels.js';
+import { isOpen } from './residents.js';
 
 // Puzzles in the world (the classic games round): some of the hidden areas' treasure chests get a puzzle lock,
 // and three new doors stand around the island (in the cliff behind Aunt Hazel's, in a mossy boulder on the east
@@ -150,7 +151,7 @@ export function nextPuzzle(S) {
  * week's puzzle day has come. The odd-adventure round asks it too (odd.js puzzleComes: nothing else arrives that day).
  */
 export function puzzleDue(S, at = now()) {
-  if (!S.intro) return null; // (after the welcome)
+  if (!isOpen(S)) return null; // (after the welcome dinner)
   if (S.tut >= 1 && S.tut <= 7) return null; // (nor while Aunt Hazel's farming steps run: one new thing at a time)
   const Z = puzzleSave(S);
   if (Z.cur) return null; // one is waiting: never more than one

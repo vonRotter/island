@@ -89,7 +89,7 @@ export class Robot {
   /** A new day: Pip's letter after the greenhouse, Bolt the day after. */
   newDay(at) {
     const S = this.S, di = dayIndex(at);
-    if (!S.unlocks?.greenhouse || !S.intro) return;
+    if (!S.unlocks?.greenhouse || !this.host.town.lives('pip')) return;
     if (!S.robot) { S.robot = { letter: di, built: false, day: '', eggs: 0, rest: false }; S.mail.push({ id: 'robot', from: 'pip' }); this.host.markDirty(); }
   }
 

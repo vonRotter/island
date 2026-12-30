@@ -165,6 +165,7 @@ export class SoloIslandScene extends BaseScene {
     this.M = {
       win: new THREE.MeshToonMaterial({ color: 0x9fdcff, gradientMap: gm }),
       lamp: new THREE.MeshBasicMaterial({ color: 0xf3ead2 }),
+      street: new THREE.MeshBasicMaterial({ color: 0xf3ead2 }), // the lamps along the paths: out until you light them (town.js)
       beam: new THREE.MeshBasicMaterial({ color: 0xfff3b0, transparent: true, opacity: 0, depthWrite: false }),
       screen: new THREE.MeshBasicMaterial({ color: 0x5ad6ff }),
       home: makeHomeMats(), // each villager's own windows (dark while they sleep, homes.js)
@@ -463,8 +464,9 @@ export class SoloIslandScene extends BaseScene {
     this.M.win.color.setHex(lit ? 0xffd27a : 0x9fdcff);
     this.M.win.emissive.setHex(lit ? 0x9a6a10 : 0x000000);
     this.M.lamp.color.setHex(lit ? 0xffe08a : 0xf3ead2);
+    this.M.street.color.setHex(this.town?.dark ? (lit ? 0x1a1e30 : 0x7d8496) : lit ? 0xffe08a : 0xf3ead2);
     this.M.beam.opacity = lit ? 0.22 : 0;
-    this.M.screen.color.setHex(lit ? 0x8ff0ff : 0x5ad6ff);
+    if (this.arcade?.on) this.M.screen.color.setHex(lit ? 0x8ff0ff : 0x5ad6ff);
     // off by day, not just dark: a light at 0 still costs every pixel of every lit material (about a quarter of a frame
     // in simple graphics); switching them on recompiles the materials once, at dusk
     for (const l of this.lamps) { l.intensity = lit ? 14 * Math.min(1, (s.night - 0.3) * 2 + 0.3) : 0; l.visible = lit; }
@@ -476,8 +478,8 @@ export class SoloIslandScene extends BaseScene {
   /** Put the few real point lights on the lamps closest to the player. */
   chooseLamps() {
     const p = this.player || { x: HOME.x, z: HOME.z };
-    const spots = [...this.map.lampSpots].sort((a, b) => Math.hypot(a.x - p.x, a.z - p.z) - Math.hypot(b.x - p.x, b.z - p.z));
-    this.lamps.forEach((l, i) => { const s = spots[i]; if (s) l.position.set(s.x, s.y - 0.4, s.z); });
+    const spots = this.map.lampSpots.filter((s) => (!s.street || !this.town?.dark) && (!s.who || this.town?.lives(s.who))).sort((a, b) => Math.hypot(a.x - p.x, a.z - p.z) - Math.hypot(b.x - p.x, b.z - p.z));
+    this.lamps.forEach((l, i) => { const s = spots[i]; l.position.set(s?.x ?? 0, s ? s.y - 0.4 : -60, s?.z ?? 0); });
   }
 
   phaseName(h) {

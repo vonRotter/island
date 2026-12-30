@@ -42,7 +42,7 @@ export class Museum {
     this.model = map.live(makeMuseum(host.M), MUSEUM.x, MUSEUM.z, 0, heightAt(MUSEUM.x, MUSEUM.z) + 0.02);
     map.boxObs(MUSEUM.x, MUSEUM.z, 3.8, 2.5);
     for (const x of [-2.6, -1.0, 1.0, 2.6]) map.circObs(MUSEUM.x + x, MUSEUM.z + 2.75, 0.28);
-    map.lampSpots.push({ x: MUSEUM.x, y: 3.2, z: MUSEUM.z + 3.2 });
+    map.lampSpots.push({ x: MUSEUM.x, y: 3.2, z: MUSEUM.z + 3.2, who: 'hoot' });
     this.tag = host.game.ui.label('label isl-tag');
     this.tagPos = new THREE.Vector3(MUSEUM.x, 5.2, MUSEUM.z + 3.0);
     this.board = null;

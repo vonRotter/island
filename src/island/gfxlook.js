@@ -122,6 +122,9 @@ function blobTexture() {
 
 const _v = new THREE.Vector3();
 
+/** Is a glowing material shining at all? (a sleeper's window and a lamp that is out are dark: they do not glow) */
+const isLit = (m) => { const c = m.emissive || m.color; return c.r + c.g + c.b > (m.emissive ? 0.02 : 0.6); };
+
 export class IslandLook {
   constructor(host) {
     this.host = host;
@@ -344,7 +347,7 @@ export class IslandLook {
   glowMats() {
     const H = this.host, M = H.M;
     return {
-      night: [M.lamp, M.win, M.screen, H.story?.lampMat, H.greenhouse?.lampMat, FIRE(), WORLD_GLOW, ...Object.values(M.home || {})].filter(Boolean),
+      night: [M.lamp, M.street, M.win, M.screen, H.story?.lampMat, H.greenhouse?.lampMat, FIRE(), WORLD_GLOW, ...Object.values(M.home || {})].filter(Boolean),
       always: [...this.ballMats].filter((m) => !m.transparent).concat((H.events?.lanterns || []).map((l) => l.material)),
       blend: [M.beam, H.life?.flyMat, ...[...this.ballMats].filter((m) => m.transparent)].filter(Boolean),
     };
@@ -357,6 +360,7 @@ export class IslandLook {
     const out = [];
     const add = (m, prop, k) => { if (m && k > 1.001) out.push([m, prop, k]); };
     add(M.lamp, 'color', 1 + 0.5 * lit);
+    if (!H.town?.dark) add(M.street, 'color', 1 + 0.5 * lit);
     add(H.story?.lampMat, 'color', 1 + 0.5 * lit);
     add(H.greenhouse?.lampMat, 'color', 1 + 0.3 * lit);
     add(M.win, 'emissive', 1 + 1.2 * lit);
@@ -455,6 +459,7 @@ export class IslandLook {
     if (on.glow) {
       G = this.glowMats();
       if (!this.marked) { this.marked = true; for (const m of G.night) markGlow(m, 'night'); for (const m of G.always) markGlow(m, 'always'); }
+      for (const m of G.night) m.userData.glowOn.value = m === H.M.win || isLit(m) ? 1 : 0;
       for (const m of G.always) markGlow(m, 'always'); // (the ghost ship's lanterns come with a rare event)
       for (const m of G.blend) glowBlend(m, true);
       // inside the cottage and the Game Hall the lamps, the screens and the fire glow by day too

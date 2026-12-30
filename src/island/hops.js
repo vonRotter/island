@@ -408,7 +408,7 @@ export class Hops {
     if (!id) return false;
     const n = this.host.npc(id);
     const h = hourOf();
-    return !!n && !n.sleep && !n.inside && !n.wantIn && !n.busy && !n.away && !n.talking && !n.doorAnim && h >= 7 && h < 20 && Math.hypot(n.x, n.z - 30) < 150 && !this.host.tour?.run;
+    return !!n && !n.gone && !n.sleep && !n.inside && !n.wantIn && !n.busy && !n.away && !n.talking && !n.doorAnim && h >= 7 && h < 20 && Math.hypot(n.x, n.z - 30) < 150 && !this.host.tour?.run;
   }
 
   // ---------- running a trail ----------

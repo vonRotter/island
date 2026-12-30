@@ -190,9 +190,13 @@ export class Farm {
     }
   }
 
+  /** No water in the pipe: the sprinklers stand still (upkeep.js). */
+  get dry() { return !!this.save.town?.broken?.some((b) => b.id === 'pipe'); }
+
   /** Keys of the tiles a sprinkler waters (its 8 neighbours in the same field). */
   sprinkled() {
     const out = new Set();
+    if (this.dry) return out;
     for (const [k, t] of Object.entries(this.save.tiles)) {
       if (t.obj !== 'sprinkler') continue;
       const { c, r, f } = parseKey(k);

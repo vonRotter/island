@@ -13,6 +13,7 @@ import { makeLanternString } from './models/yard.js';
 import { makePlantFair, makeBeachDay, makeBeachShell } from './models/seasons.js';
 import { SeasonLook } from './seasonlook.js';
 import { Sled } from './sled.js';
+import { lives, isOpen, beachHost, birthdayHere } from './residents.js';
 
 // Island life by the real calendar (milestone B2): rainy days that water the crops, birthdays with party
 // hats, letters from friends, the calendar board in the square, festivals, and Pip's rocket launch.
@@ -122,7 +123,7 @@ export class Seasons {
       const news = [];
       if (this.festival) news.push(t('isl.fest.today', { name: t(`isl.fest.${this.festival}`) }));
       else if (this.rainy) news.push(t(this.season === 'winter' ? 'isl.t.snow' : 'isl.t.rain'));
-      const bday = Object.keys(NPCS).find((id) => birthdayOf(id, at));
+      const bday = birthdayHere(this.S, at);
       if (bday) news.push(t('isl.t.bday', { name: t(`isl.npc.${bday}`) }));
       // once a day: coming back from a game (or the boat) does not say it again (play-test: the same line too often)
       const S = this.host.save;
@@ -152,12 +153,12 @@ export class Seasons {
   /** Friends with 3+ hearts sometimes write (at most two letters a day, decided by the date). */
   sendLetters(today) {
     const S = this.S;
-    if (S.fest.letterDay === today || !S.intro) return;
+    if (S.fest.letterDay === today || !isOpen(S)) return;
     if (S.mail.filter((m) => m.id.startsWith('f.')).length >= 3) return; // unread letters wait first
     S.fest.letterDay = today;
     let sent = 0;
     for (const id of ['hazel', 'rosa', 'bram', 'grumbleton', 'pip', 'shelby']) {
-      if (sent >= 2 || heartsOf(npcState(S, id)) < 3) continue;
+      if (sent >= 2 || !lives(S, id) || heartsOf(npcState(S, id)) < 3) continue;
       if (dayRand(`letter:${today}:${id}`) > 0.35) continue;
       const k = dayRand(`letterk:${today}:${id}`) < 0.5 ? 1 : 2;
       const [gid, n] = LETTER_GIFTS[id][k - 1];
@@ -262,7 +263,7 @@ export class Seasons {
       }
       return { lines: [c ? { ...L('isl.plant.progress'), vars: { n: c } } : L('isl.plant.rules')] };
     }
-    if (f === 'beach' && n.id === 'pip') {
+    if (f === 'beach' && n.id === beachHost(S)) {
       if (S.fest.beachWon[today]) return { lines: [L('isl.beach.done')] };
       const c = (S.fest.shells[today] || []).length;
       if (c >= 4) {
@@ -357,7 +358,7 @@ export class Seasons {
     const head = t('isl.cal.days').split(',').map((d) => `<div class="isl-calh">${esc(d)}</div>`).join('');
     const blanks = '<div></div>'.repeat(md.first);
     const cells = md.days.map((d) => {
-      const marks = [d.festival ? `<i class="f">${esc(t(`isl.fest.${d.festival}`))}</i>` : '', d.bday ? `<i class="b">🎂 ${esc(t(`isl.npc.${d.bday}`))}</i>` : '', d.rain ? `<i class="r">${d.season === 'winter' ? '❄' : '☂'}</i>` : ''].join('');
+      const marks = [d.festival ? `<i class="f">${esc(t(`isl.fest.${d.festival}`))}</i>` : '', d.bday && lives(this.S, d.bday) ? `<i class="b">🎂 ${esc(t(`isl.npc.${d.bday}`))}</i>` : '', d.rain ? `<i class="r">${d.season === 'winter' ? '❄' : '☂'}</i>` : ''].join('');
       // every week has its season: the days get its color, Mondays its icon
       const dow = (md.first + d.day - 1) % 7;
       // the day of the Lamp Festival (milestone B4)
@@ -365,7 +366,7 @@ export class Seasons {
       return `<div class="isl-cald ${d.today ? 'on' : ''}" style="background:${SEASON_CSS[d.season]}"><b>${d.day}${dow === 0 || d.day === 1 ? ` <small>${SEASON_ICON[d.season]}</small>` : ''}</b>${lamp}${marks}</div>`;
     }).join('');
     const today = md.days.find((d) => d.today);
-    const sub = [this.seasonText(), today.festival ? t(`isl.fest.${today.festival}`) : '', today.bday ? t('isl.cal.bday', { name: t(`isl.npc.${today.bday}`) }) : '', today.rain ? t(today.season === 'winter' ? 'isl.cal.snow' : 'isl.cal.rain') : ''].filter(Boolean).join(' · ');
+    const sub = [this.seasonText(), today.festival ? t(`isl.fest.${today.festival}`) : '', today.bday && lives(this.S, today.bday) ? t('isl.cal.bday', { name: t(`isl.npc.${today.bday}`) }) : '', today.rain ? t(today.season === 'winter' ? 'isl.cal.snow' : 'isl.cal.rain') : ''].filter(Boolean).join(' · ');
     const story = host.story?.calendarLine() || ''; // the lighthouse story's chapter (milestone B4)
     const legend = SEASONS.map((sn) => `<span style="background:${SEASON_CSS[sn]};border-radius:999px;padding:1px 10px;margin:0 3px">${SEASON_ICON[sn]} ${esc(t(`isl.season.${sn}`))} · ${esc(t(`isl.fest.${SEASON_FEST[sn]}`))}</span>`).join('');
     host.hud.setPanel(`<h2>${esc(t('isl.cal.title'))} <small style="font-size:.5em;opacity:.7">${esc(title)}</small></h2>

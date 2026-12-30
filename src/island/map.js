@@ -415,12 +415,12 @@ export class IslandMap {
   /** A long thing turned by rotY (a bench, a board): a segment along its length, so its ends are not air. */
   longObs(x, z, rotY, half, r) {
     const c = Math.cos(rotY), sn = -Math.sin(rotY);
-    this.segObs({ x: x - c * half, z: z - sn * half }, { x: x + c * half, z: z + sn * half }, r);
+    return this.segObs({ x: x - c * half, z: z - sn * half }, { x: x + c * half, z: z + sn * half }, r);
   }
 
   boxObs(x, z, hw, hd, extra = {}) { const o = { x, z, hw, hd, ...extra }; this.obstacles.push(o); return o; }
   circObs(x, z, r, extra = {}) { const o = { x, z, r, ...extra }; this.obstacles.push(o); return o; }
-  segObs(a, b, r = 0.25) { this.obstacles.push({ ax: a.x, az: a.z, bx: b.x, bz: b.z, r }); }
+  segObs(a, b, r = 0.25) { const o = { ax: a.x, az: a.z, bx: b.x, bz: b.z, r }; this.obstacles.push(o); return o; }
   /** A wooden fence: in the way on foot, but you can jump up and balance along its top (or hop over it). */
   fenceObs(a, b) {
     const top = Math.max(heightAt(a.x, a.z), heightAt(b.x, b.z), heightAt((a.x + b.x) / 2, (a.z + b.z) / 2)) + 0.95;
@@ -863,9 +863,9 @@ export class IslandMap {
   }
 
   lamp(x, z) {
-    this.put(makeLamp(this.M), x, z);
+    this.put(makeLamp(this.M.street), x, z);
     this.circObs(x, z, 0.3);
-    this.lampSpots.push({ x, y: heightAt(x, z) + 3.0, z });
+    this.lampSpots.push({ x, y: heightAt(x, z) + 3.0, z, street: true });
   }
 
   sign(x, z, color, rot = 0) {
@@ -1002,8 +1002,8 @@ export class IslandMap {
     const pier = makePier(PIER.len);
     this.put(pier, PIER.x, PIER.z0, 0, 0.05);
     this.lamp(PIER.x - 1.9, PIER.z0 + 1.2);
-    this.put(makeLamp(M), PIER.x + 1.3, PIER.z0 + PIER.len - 0.6, 0, 0.12);
-    this.lampSpots.push({ x: PIER.x + 1.3, y: 3.1, z: PIER.z0 + PIER.len - 0.6 });
+    this.put(makeLamp(M.street), PIER.x + 1.3, PIER.z0 + PIER.len - 0.6, 0, 0.12);
+    this.lampSpots.push({ x: PIER.x + 1.3, y: 3.1, z: PIER.z0 + PIER.len - 0.6, street: true });
     this.circObs(PIER.x + 1.3, PIER.z0 + PIER.len - 0.6, 0.3);
     for (const [x, z] of [[2.9, 44], [5.1, 50.3]]) { this.put(makeBarrel(), x, z, 0, 0.12); this.circObs(x, z, 0.45); }
     this.put(makeCrate(), 5.0, 45.6, 0.4, 0.12);

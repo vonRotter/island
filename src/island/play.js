@@ -6,6 +6,7 @@ import { now, hourOf } from './save.js';
 import { dayKey, dayRand, rainyOn, dayIndex, newcomer } from './calendar.js';
 import { makeLostThing } from './models/play.js';
 import { npcState, heartsOf } from './npcs.js';
+import { residents } from './residents.js';
 
 // Villagers play with you (the owner's "More fun" list):
 // - They wave when you jump near them (a hop and a 👋).
@@ -28,8 +29,11 @@ export const TASKS = {
   hoot: { thing: 'book', x: -10.4, z: 24.9 },
 };
 const TASK_IDS = Object.keys(TASKS);
-/** Who needs a hand on a date. */
-export const taskOn = (ms = now()) => TASK_IDS[Math.floor(dayRand(`task:${dayKey(ms)}`) * TASK_IDS.length)];
+/** Who needs a hand on a date (one of those who live here). */
+export function taskOn(S, ms = now()) {
+  const ids = residents(S, TASK_IDS);
+  return ids[Math.floor(dayRand(`task:${dayKey(ms)}`) * ids.length)];
+}
 
 const VIEWS = [{ x: 16.8, z: -36.9, id: 'lookout' }, { x: 4.8, z: -26.5, id: 'hill' }, { x: 48.2, z: 29.6, id: 'lighthouse' }, { x: 3.6, z: 57.6, id: 'pier' }, { x: -15.2, z: 52.4, id: 'islet' }];
 const FRIENDS = ['hazel', 'rosa', 'bram', 'grumbleton', 'pip', 'mumble', 'hoot', 'shelby'];
@@ -114,7 +118,7 @@ export class Play {
   /** Before the usual talk (island.talkTo): bring back a fetched thing. True: handled. */
   talk(n) {
     const host = this.host, D = this.day();
-    if (n.id !== taskOn() || n.sleep) return false;
+    if (n.id !== taskOn(this.S) || n.sleep) return false;
     if (D.task === 2 && this.carry) {
       D.task = 3;
       this.dropCarry();
@@ -131,7 +135,7 @@ export class Play {
    * asked yet) or null. (asks.js decides whether it is their one ask now.)
    */
   asks(id) {
-    if (id !== taskOn() || !this.S.intro) return null;
+    if (id !== taskOn(this.S) || !this.S.intro) return null;
     const D = this.S.play?.day === dayKey() ? this.S.play : null;
     if (D && (D.task === 1 || D.task === 2)) return 'given';
     return (!D || D.task === 0) && !newcomer(this.S, dayIndex()) ? 'due' : null;
@@ -143,7 +147,7 @@ export class Play {
   /** Today's task, asked at the end of a chat (when there is no quest or story news to tell first). */
   askLine(n) {
     const D = this.day();
-    if (n.id !== taskOn() || n.sleep || D.task !== 0 || !this.S.intro || newcomer(this.S, dayIndex())) return null;
+    if (n.id !== taskOn(this.S) || n.sleep || D.task !== 0 || !this.S.intro || newcomer(this.S, dayIndex())) return null;
     if (!this.mine(n.id)) return null; // (it waits while they have another ask open)
     return { who: n.id, key: `play.task.${n.id}.ask`, fx: () => { if (D.task === 0) { D.task = 1; this.placeThing(); this.host.markDirty(); } } };
   }
@@ -151,7 +155,7 @@ export class Play {
   /** Something new to say (the "!" over their head): today's task, or the thing you are bringing back. */
   hasNews(id) {
     const D = this.S.play?.day === dayKey() ? this.S.play : null;
-    if (id !== taskOn() || !this.S.intro) return false;
+    if (id !== taskOn(this.S) || !this.S.intro) return false;
     if ((!D || D.task === 0) && newcomer(this.S, dayIndex())) return false; // (a new island's first days: no little task)
     if (!this.mine(id)) return false; // (no "!" for a task that waits: asks.js)
     return !D || D.task === 0 || (D.task === 2 && !!this.carry);
@@ -174,12 +178,12 @@ export class Play {
   // ---------- the fun task ----------
 
   thingAt() {
-    const T = TASKS[taskOn()];
+    const T = TASKS[taskOn(this.S)];
     return { x: T.x, z: T.z, y: this.host.map.supportAt(T.x, T.z, 99, this.host.walkState).y };
   }
 
   placeThing() {
-    const T = TASKS[taskOn()];
+    const T = TASKS[taskOn(this.S)];
     if (this.thing) this.thing.removeFromParent();
     this.thing = makeLostThing(T.thing);
     const at = this.thingAt();
@@ -197,7 +201,7 @@ export class Play {
     this.carry.rotation.set(0, 0, 0);
     P.ch.group.add(this.carry);
     host.game.audio.play('star');
-    const s = t(`play.task.${taskOn()}.got`);
+    const s = t(`play.task.${taskOn(this.S)}.got`);
     host.game.ui.toast(s, 2400);
     host.markDirty();
   }
@@ -210,7 +214,7 @@ export class Play {
   interactions(P, out, nm) {
     if (this.thing && this.thing.visible) {
       const at = this.thingAt();
-      if (Math.hypot(P.x - at.x, P.z - at.z) < 1.3 && Math.abs(P.fy - at.y) < 0.9) { out.b = { text: nm(`play.h.${TASKS[taskOn()].thing}`), fn: () => this.pickThing() }; return true; }
+      if (Math.hypot(P.x - at.x, P.z - at.z) < 1.3 && Math.abs(P.fy - at.y) < 0.9) { out.b = { text: nm(`play.h.${TASKS[taskOn(this.S)].thing}`), fn: () => this.pickThing() }; return true; }
     }
     return false;
   }
@@ -219,7 +223,7 @@ export class Play {
 
   canTag() {
     const n = this.host.npc('pip'), h = hourOf();
-    return !!n && !n.sleep && !n.inside && !this.tag && !this.host.games.hide && !this.host.games.snow && h >= 8 && h < 19 && !this.host.hops.run && !this.host.festGame.run && !this.host.isle2?.here();
+    return !!n && !n.gone && !n.sleep && !n.inside && !this.tag && !this.host.games.hide && !this.host.games.snow && h >= 8 && h < 19 && !this.host.hops.run && !this.host.festGame.run && !this.host.isle2?.here();
   }
 
   startTag(n) {
@@ -379,7 +383,7 @@ export class Play {
 
   tasks() {
     const D = this.S.play?.day === dayKey() ? this.S.play : null;
-    const id = taskOn();
+    const id = taskOn(this.S);
     if (!D || !this.S.intro || !this.mine(id)) return [];
     if (D.task === 1) return [t(`play.task.${id}.todo`)];
     if (D.task === 2) return [t('play.task.back', { name: t(`isl.npc.${id}`) })];
