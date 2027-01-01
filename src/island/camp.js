@@ -327,6 +327,7 @@ export class Camp {
     T.settled[id] = dayIndex();
     T.last = dayIndex();
     T.camp = null;
+    host.smalltalk.add('home', { who: `@isl.npc.${id}` }, id);
     host.markDirty();
     host.mode = 'festival';
     host.story.fadeTo(1, 0.6, t('camp.fade', { name: town.name(id) }), () => {

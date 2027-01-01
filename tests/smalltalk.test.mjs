@@ -34,10 +34,10 @@ await test('a villager asks about you once, answers what you said, and comes bac
 
 await test('news: you choose what to tell and whom, and it travels: grown, if Grumbleton had it', async () => {
   await startIsland(page, { time: D0, name: 'Kari', save: met }); await dismiss(page); await quiet();
-  await island(page, (I, S) => { S.talk.askDi = 1e9; I.smalltalk.add('win', { what: '@game.kart', who: 'Ola' }); I.smalltalk.add('fish', { fish: '@isl.i.sardine' }); });
+  await island(page, (I, S) => { S.talk.askDi = 1e9; I.smalltalk.add('mend', { what: '@up.pier.what' }); I.smalltalk.add('fish', { fish: '@isl.i.sardine' }); });
   await talk('grumbleton');
   let d = (await readOn()).at(-1);
-  assert(/^sm\.ask/.test(d.key) && d.choices.length === 3 && /I won Kart Party together with Ola/.test(d.choices[0]), JSON.stringify(d));
+  assert(/^sm\.ask/.test(d.key) && d.choices.length === 3 && /I mended the planks on the pier/.test(d.choices[0]), JSON.stringify(d));
   await shot('news');
   const p0 = await island(page, (I, S) => S.npcs.grumbleton.pts);
   d = await answer(0); assert(/^sm\.t\.grumbleton\.[01]$/.test(d.key), `he cares: ${JSON.stringify(d)}`); await readOn();
@@ -45,19 +45,22 @@ await test('news: you choose what to tell and whom, and it travels: grown, if Gr
   await talk('bram'); d = (await readOn()).at(-1); d = await answer(2); assert(!d, `nothing today ends the chat: ${JSON.stringify(d)}`); await dismiss(page);
   await talk('hoot'); let l = await readOn(); assert(!l.some((x) => /^sm\.[gx]/.test(x.key)), 'not the same day'); await bye();
   await day(1); await talk('hoot'); l = await readOn();
-  assert(l[0].key === 'sm.x.win' && /a hundred pirates/.test(l[0].text) && /Ola/.test(l[0].text), JSON.stringify(l)); assert(!l.some((x) => x.choices?.some((c) => /Kart Party/.test(c))), 'he knows: no telling it again'); await shot('gossip'); await bye();
-  await talk('rosa'); l = await readOn(); assert(!l.some((x) => /^sm\.[gx]\.win/.test(x.key)), 'heard from one, not from all'); await bye();
+  assert(l[0].key === 'sm.x.mend' && /an octopus/.test(l[0].text) && /the planks on the pier/.test(l[0].text), JSON.stringify(l)); assert(!l.some((x) => x.choices?.some((c) => /the planks/.test(c))), 'he knows: no telling it again'); await shot('gossip'); await bye();
+  await talk('rosa'); l = await readOn(); assert(!l.some((x) => /^sm\.[gx]\.mend/.test(x.key)), 'heard from one, not from all'); await bye();
 });
 
-await test('true news only: a game won with another child, a building, and a high score come from the saves', async () => {
-  const r = await page.evaluate(async () => {
-    const g = window.game, I = g.current, { dayKey } = await import('/src/island/calendar.js'); const { now } = await import('/src/island/save.js');
-    const d = dayKey(now()), k = 'couch-party.v1', s = JSON.parse(localStorage.getItem(k) || '{}');
-    s.progress ||= {}; s.progress.place = { log: [{ d, k: 'win', what: 'hockey', who: ['Kari', 'Ola'] }, { d, k: 'win', what: 'football', who: ['Ola', 'Ida'] }, { d, k: 'built', what: 'tree', who: ['Kari', 'Ola'] }] }; localStorage.setItem(k, JSON.stringify(s));
+await test('true news only: a home, something mended, and a room come from what you did; a high score from the Game Hall', async () => {
+  const r = await page.evaluate(() => {
+    const g = window.game, I = g.current, T = I.save.talk, take = () => { const a = T.news.map((n) => I.smalltalk.text('n', n)); T.news = []; return a; };
+    T.news = [];
+    I.town.upkeep.mended('roof'); const mend = take();
+    I.smalltalk.add('home', { who: '@isl.npc.pip' }, 'pip'); T.tell = {}; T.askDi = 1e9;
+    const pip = I.smalltalk.offer(I.npc('pip')), rosa = I.smalltalk.offer(I.npc('rosa')); const home = take();
     g.roster.progress.arcade = { best: { snake: 14 }, plays: { snake: 2 }, at: { snake: Date.now() } };
-    I.save.talk.news = []; I.smalltalk.arrive(); const a = I.save.talk.news.map((n) => I.smalltalk.text('n', n)); I.save.talk.news = []; I.smalltalk.arrive(); return { a, again: I.save.talk.news.length };
+    I.smalltalk.arrive(); const a = take(); I.smalltalk.arrive(); return { mend, home, pip: !!pip, rosa: !!rosa, a, again: T.news.length };
   });
-  assert(r.a.length === 3 && /Ice Hockey together with Ola/.test(r.a[0]) && /treehouse/.test(r.a[1]) && /14 in Wiggle Worm/.test(r.a[2]) && r.again === 0, JSON.stringify(r));
+  assert(r.mend.join() === 'I mended the roof of the store!' && r.home.join() === 'I helped Pip build a home!' && /14 in Wiggle Worm/.test(r.a.join()) && r.a.length === 1 && r.again === 0, JSON.stringify(r));
+  assert(!r.pip && r.rosa, `no telling Pip about Pip's own house: ${JSON.stringify(r)}`);
 });
 
 await test('a disagreement: two villagers stop and wait, you say what you think, and both answer', async () => {
@@ -90,7 +93,7 @@ await test('a disagreement: two villagers stop and wait, you say what you think,
 await test('every line of it in English and Norwegian fits what it needs (no raw keys, no empty holes)', async () => {
   const bad = await page.evaluate(async () => {
     const I18 = await import('/src/core/i18n.js'), M = await import('/src/island/texts/smalltalk.js'); const ST = window.game.current.smalltalk, out = []; const was = I18.getLang();
-    const V = { win: { what: '@game.kart', who: 'Ola' }, built: { what: '@sm.b.tree' }, letter: { who: 'Ola' }, fish: { fish: '@isl.i.sardine' }, record: { game: '@game.snake', n: 14 }, harvest: {}, trophy: { item: '@isl.d.gnome' } };
+    const V = { home: { who: '@isl.npc.hoot' }, room: { what: '@house.hall' }, mend: { what: '@up.pipe.what' }, letter: { who: 'Ola' }, fish: { fish: '@isl.i.sardine' }, record: { game: '@game.snake', n: 14 }, harvest: {}, trophy: { item: '@isl.d.gnome' } };
     for (const lang of ['en', 'no']) { I18.setLang(lang); for (const [k, v] of Object.entries(V)) for (const kind of ['n', 'g', 'x']) { const s = ST.text(kind, { k, v }, { teller: '@isl.npc.hazel' }); if (/\{|@|^sm\./.test(s)) out.push(s); } if (M.DEBATES.length !== 8 || M.ASK_KEYS.length !== 10) out.push('count'); }
     I18.setLang(was); return out;
   });

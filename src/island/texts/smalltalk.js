@@ -31,8 +31,9 @@ const ASK_NO = {
 
 /** News: [what you say, how it is retold, how Grumbleton's version went]. */
 const NEWS_EN = {
-  win: ['I won {what} together with {who}!', 'I heard it from {teller}: you won {what} together with {who}. Well done, both!', 'Is it true? They say {who} and you won {what} against a hundred pirates! ...Oh. It was Grumbleton who told me.'],
-  built: ['We built a {what}!', 'I heard it from {teller}: you have built a {what} with your friends!', 'They say you have built a {what} as tall as the clouds! ...Oh. It was Grumbleton who told me.'],
+  home: ['I helped {who} build a home!', 'I heard it from {teller}: {who} has a home here now, and you helped. That is how a village is made.', 'They say you built {who} a castle, with a moat! ...Oh. It was Grumbleton who told me.'],
+  room: ['I put {what} in order in the community house!', 'I heard it from {teller}: {what} in the community house is in order again! I never thought I would see the day.', 'They say {what} in the community house is made of solid gold! ...Oh. It was Grumbleton who told me.'],
+  mend: ['I mended {what}!', 'I heard it from {teller}: you mended {what}. Good, because I was planning not to.', 'They say you mended {what} with one hand, and fought an octopus with the other! ...Oh. It was Grumbleton who told me.'],
   letter: ['I got a letter from {who}!', '{who} writes to you, I hear. I got it from {teller}. A real letter! People should do that more.', 'They say {who} sent you a letter in a bottle, by whale! ...Oh. It was Grumbleton who told me.'],
   fish: ['I caught a new fish: {fish}!', 'I heard it from {teller}: a new fish on your hook, {fish}!', 'They say your fish was as long as the pier! {fish}, was it? ...Oh. It was Grumbleton who told me.'],
   record: ['I got {n} in {game}!', 'I heard it from {teller}: {n} in {game}! Is it hard?', 'They say you got a million in {game}! ...{n}? Oh. It was Grumbleton who told me.'],
@@ -40,8 +41,9 @@ const NEWS_EN = {
   trophy: ['I got something new for the shelf: {item}!', 'I heard it from {teller}: there is something new on your shelf. {item}, was it?', 'They say your shelf fell down under all the gold! ...Oh. It was Grumbleton who told me.'],
 };
 const NEWS_NO = {
-  win: ['Jeg vant {what} sammen med {who}!', 'Jeg hørte det av {teller}: du vant {what} sammen med {who}. Godt gjort, begge to!', 'Er det sant? De sier at {who} og du vant {what} mot hundre pirater! ...Å. Det var Grumbleton som fortalte det.'],
-  built: ['Vi har bygd {what}!', 'Jeg hørte det av {teller}: du har bygd {what} sammen med vennene dine!', 'De sier at dere har bygd {what} helt opp til skyene! ...Å. Det var Grumbleton som fortalte det.'],
+  home: ['Jeg har hjulpet {who} med å bygge et hjem!', 'Jeg hørte det av {teller}: {who} har fått et hjem her, og du hjalp til. Sånt blir ei grend av.', 'De sier at du bygde et slott til {who}, med vollgrav! ...Å. Det var Grumbleton som fortalte det.'],
+  room: ['Jeg har satt {what} i grendehuset i stand!', 'Jeg hørte det av {teller}: {what} i grendehuset er i orden igjen! Den dagen trodde jeg aldri jeg skulle få se.', 'De sier at {what} i grendehuset er av rent gull! ...Å. Det var Grumbleton som fortalte det.'],
+  mend: ['Jeg har reparert {what}!', 'Jeg hørte det av {teller}: du har reparert {what}. Det var bra, for jeg hadde tenkt å la være.', 'De sier at du reparerte {what} med én hånd, mens du sloss mot en blekksprut med den andre! ...Å. Det var Grumbleton som fortalte det.'],
   letter: ['Jeg fikk brev fra {who}!', '{who} skriver til deg, hører jeg. Jeg har det fra {teller}. Et ordentlig brev! Det burde folk gjøre oftere.', 'De sier at {who} sendte deg flaskepost med hval! ...Å. Det var Grumbleton som fortalte det.'],
   fish: ['Jeg fikk en ny fisk: {fish}!', 'Jeg hørte det av {teller}: en ny fisk på kroken, {fish}!', 'De sier at fisken din var så lang som brygga! {fish}, var det det? ...Å. Det var Grumbleton som fortalte det.'],
   record: ['Jeg fikk {n} i {game}!', 'Jeg hørte det av {teller}: {n} i {game}! Er det vanskelig?', 'De sier at du fikk en million i {game}! ...{n}? Å. Det var Grumbleton som fortalte det.'],
@@ -129,12 +131,10 @@ addStrings({
     ...flat(ASK_EN, NEWS_EN, TAKE_EN, DEBATE_EN), ...Object.fromEntries(Object.entries(LET_EN).map(([k, v]) => [`sm.d.${k}.x`, v])),
     'sm.ask.1': 'And you? Anything new with you?', 'sm.ask.2': 'You look like somebody with something to tell.', 'sm.ask.3': 'Tell me something. I have talked enough.', 'sm.nothing': 'Nothing today',
     'sm.join': '[B] say what you think', 'sm.say': 'What do you say, {name}?',
-    'sm.b.fire': 'campfire', 'sm.b.stage': 'stage', 'sm.b.tree': 'treehouse', 'sm.b.bridge': 'bridge',
   },
   no: {
     ...flat(ASK_NO, NEWS_NO, TAKE_NO, DEBATE_NO), ...Object.fromEntries(Object.entries(LET_NO).map(([k, v]) => [`sm.d.${k}.x`, v])),
     'sm.ask.1': 'Og du? Noe nytt hos deg?', 'sm.ask.2': 'Du ser ut som en som har noe å fortelle.', 'sm.ask.3': 'Fortell meg noe. Jeg har snakket nok.', 'sm.nothing': 'Ingenting i dag',
     'sm.join': '[B] si hva du mener', 'sm.say': 'Hva sier du, {name}?',
-    'sm.b.fire': 'et bål', 'sm.b.stage': 'en scene', 'sm.b.tree': 'en trehytte', 'sm.b.bridge': 'ei bru',
   },
 });

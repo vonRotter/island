@@ -123,10 +123,15 @@ await test('the community house: room by room, each is seen from outside; the ki
     await use(page);
     assert(await island(page, (I) => I.mode) === 'puzzle', `${room}: ${what}; now ${await useText(page)}`);
     await solve(page);
-    await listen(page);
+    await sim(page, 4);
+    const there = await island(page, (I) => I.npcs.filter((n) => n.busy).map((n) => [n.id, Math.round(Math.hypot(n.x - I.player.x, n.z - I.player.z) * 10) / 10, !!I.map.walkable(n.x, n.z, 0.3, I.walkState)]));
+    assert(there.length >= 4 && there.every(([, d, ok]) => d < 5 && ok), `the neighbours come to see: ${JSON.stringify(there)}`);
+    await shot(page, `house-${i + 1}-guests`);
+    const said = await listen(page);
+    assert(said.join() === `house.${room}.done,house.${room}.and`, said.join());
     await sim(page, 1);
     await toWalk(page);
-    assert(await island(page, (I, S, G, r) => S.town.rooms[r] !== undefined, room), room);
+    assert(await island(page, (I, S, G, r) => S.town.rooms[r] !== undefined && !I.npcs.some((n) => n.busy), room), room);
     await tp(page, door.x, door.z + 2.4, 0, -1);
     await sim(page, 4);
     await shot(page, `house-${i + 1}`);

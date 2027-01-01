@@ -46,14 +46,14 @@ await test('the old save goes on through a week of days without errors', async (
   assert(!page.errors.length, page.errors.join('\n'));
 });
 
-await test('a very old save (before the bag slots) still opens', async () => {
+await test('a save with parts missing (the slots of the bag, the chest, the sea) still opens', async () => {
   const older = JSON.parse(JSON.stringify(OLD));
-  delete older.invV; delete older.bagRows; delete older.chest; delete older.zz;
-  older.inv = [{ id: 'hoe', n: 1 }, { id: 'can', n: 1 }, { id: 'radishSeed', n: 3 }];
+  delete older.invV; delete older.bagRows; delete older.chest; delete older.zz; delete older.sea;
+  older.inv = [{ id: 'zipzap', n: 1 }, { id: 'wood', n: 1 }, { id: 'radishSeed', n: 3 }];
   await startIsland(page, { time: D0, raw: older, name: 'Old' });
   await sim(page, 2);
-  const r = await island(page, (I, S) => ({ inv: S.inv.map((x) => x.id), sound: S.sound }));
-  assert(r.inv.includes('zipzap') && r.sound.music, JSON.stringify(r));
+  const r = await island(page, (I, S) => ({ inv: S.inv.map((x) => x.id), sound: S.sound, sea: S.sea?.quest, zz: !!S.zz, slots: S.inv.map((x) => x.slot).join() }));
+  assert(r.inv.length === 3 && r.inv.includes('zipzap') && r.slots === '0,1,2' && r.sea !== undefined && r.zz && r.sound.music, JSON.stringify(r));
   assert(!page.errors.length, page.errors.join('\n'));
 });
 

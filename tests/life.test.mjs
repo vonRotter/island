@@ -45,24 +45,20 @@ await test('night: villagers are at home asleep (hidden, Zzz), the store is clos
   await shot(page, 'island-night-store');
 });
 
-await test('morning: they wake and come out on their schedule; a locked game door says what it needs and opens nothing', async () => {
+await test('morning: they wake and come out on their schedule; a closed building only has a sign to read', async () => {
   await setTime(page, at(2026, 11, 19, 9, 30));
   await sim(page, 40, 1 / 15);
   await toWalk(page);
   const r = await island(page, (I) => I.npcs.filter((n) => ['hazel', 'rosa', 'pip', 'hoot', 'mumble'].includes(n.id)).map((n) => ({ id: n.id, inside: !!n.inside, sleep: !!n.sleep, visible: n.model.group.visible })));
   assert(r.every((n) => !n.inside && !n.sleep && n.visible), JSON.stringify(r));
-  // Pillow Keep needs the bridge
+  // the weaver's tower stands empty
   const door = await imp('/src/island/map.js', (M) => M.PLACES.find((p) => p.id === 'keep').door);
-  await island(page, (I, S) => { S.unlocks.bridge = true; });
   await tp(page, door.x, door.z + 0.4, 0, -1);
-  await island(page, (I, S) => { S.unlocks.bridge = false; });
   const txt = await useText(page);
-  assert(txt && !/enter|gå inn/i.test(txt), `locked: ${txt}`);
+  assert(/^E read · The weaver's tower/.test(txt), `its sign: ${txt}`);
   await use(page, 0.5);
-  assert(await page.evaluate(() => window.game.current.constructor.name === 'SoloIslandScene' && !window.game.switching), 'no game starts');
-  await island(page, (I, S) => { S.unlocks.bridge = true; });
-  assert(/Pillow|Pute|Keep/i.test(await useText(page)), `open: ${await useText(page)}`);
-  await island(page, (I, S) => { S.unlocks.bridge = false; });
+  assert(await page.evaluate(() => window.game.current.constructor.name === 'SoloIslandScene' && window.game.current.mode === 'dialog'), 'it is read, and nothing opens');
+  await toWalk(page);
 });
 
 await test('friendship: a chat once an hour gives points, a loved gift more; ten points make a heart (a toast), shown on the line', async () => {

@@ -10,6 +10,7 @@ await test('a new island on a festival day: no puzzle lock on top of it, nor whi
     const Z = await import('/src/island/puzzles.js');
     const C = await import('/src/island/calendar.js');
     const S = { intro: true, tut: 8, hops: { chests: {} }, unlocks: {} };
+    (await import('/src/island/residents.js')).settleTown(S);
     const out = { festival: !!C.festivalOn(t0), onFestival: Z.puzzleDue(S, t0) };
     out.inSteps = Z.puzzleDue({ ...S, tut: 3 }, t0 + 3 * 864e5);
     // the next days: it comes on the first quiet one

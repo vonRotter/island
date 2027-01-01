@@ -9,8 +9,9 @@ import { DEBATES } from './texts/smalltalk.js';
 // Your part in the conversations. The villagers have lives of their own (village.js); here they want to know about yours:
 // - They ask about you: ten questions in all, each once, at most one every other day. What you answer is remembered, and
 //   the one who asked comes back to it days later (Grumbleton calls you by your pirate name).
-// - You tell them news: true things you did lately (a letter from
-//   another child, a new fish, a high score, a big harvest, a new trophy). You choose whom to tell: each cares about
+// - You tell them news: true things you did lately (somebody you
+//   helped build a home, something you mended, a room in the community house, a letter from another child, a new fish, a high
+//   score, a big harvest, a new trophy). You choose whom to tell: each cares about
 //   their own things. News travels: the day after, somebody else has heard it, and what Grumbleton passes on has grown.
 // - They disagree, and want your word: some of the conversations you walk up to stop and wait for you (join, [B]).
 //   Nothing is asked of you if you walk by. There are no wrong answers and no points on the screen.
@@ -18,7 +19,7 @@ import { DEBATES } from './texts/smalltalk.js';
 // save.talk = { you: { q: { c, di, back } }, askDi, news: [{ k, v, di, told: [{ id, di }], heard }], tell: { id: di }, hear: { id: di }, seen: [], said: { debate: { c, di } } }
 
 const ASKS = { hazel: ['bfast', 'field'], rosa: ['shop'], bram: ['dark', 'sail'], grumbleton: ['pirate'], pip: ['planet', 'space'], mumble: ['quiet'], hoot: ['thing'] };
-const CARES = { hazel: ['harvest', 'letter'], rosa: ['built', 'harvest'], bram: ['letter', 'built'], grumbleton: ['fish', 'win'], pip: ['record', 'win'], mumble: ['letter', 'fish'], hoot: ['trophy', 'fish'] };
+const CARES = { hazel: ['home', 'harvest', 'letter'], rosa: ['room', 'harvest'], bram: ['mend', 'letter'], grumbleton: ['fish', 'mend'], pip: ['record', 'home'], mumble: ['letter', 'fish'], hoot: ['trophy', 'room'] };
 const ASK_EVERY = 2, BACK_AFTER = 3, FRESH = 5; // days
 const GIFT_BACK = { 'bfast.2': ['strawberry', 1] }; // (Aunt Hazel remembers who had no breakfast)
 const DEBATE_EVERY = 3;
@@ -35,11 +36,11 @@ export class SmallTalk {
 
   // ---------- news ----------
 
-  /** Something you did, for you to tell (true things only). */
-  add(k, v = {}) {
+  /** Something you did, for you to tell (true things only). about: a villager who knows it already. */
+  add(k, v = {}, about = null) {
     const T = this.T, di = dayIndex();
     if (!this.S.intro) return;
-    T.news = [...T.news.filter((n) => di - n.di <= FRESH && n.k !== k), { k, v, di, told: [], heard: false }].slice(-4);
+    T.news = [...T.news.filter((n) => di - n.di <= FRESH && n.k !== k), { k, v, di, told: [], heard: false, about }].slice(-4);
     this.host.markDirty();
   }
 
@@ -71,7 +72,7 @@ export class SmallTalk {
     }
     for (const w of T.news) {
       const from = !w.heard && w.told.find((x) => x.di < di && x.id !== id);
-      if (!from || w.told.some((x) => x.id === id)) continue;
+      if (!from || w.about === id || w.told.some((x) => x.id === id)) continue;
       w.heard = id; // (and needs no telling)
       return line(`sm.${from.id === 'grumbleton' ? 'x' : 'g'}.${w.k}`, { ...rv(w.v), ...rv({ teller: `@isl.npc.${from.id}` }) });
     }
@@ -93,7 +94,7 @@ export class SmallTalk {
         host.say([{ who: id, key: `sm.r.${q}.${i}`, fx: () => { n.hop = 0.6; } }], after);
       } };
     }
-    const news = T.news.filter((w) => di - w.di <= FRESH && w.told.length < 2 && w.heard !== id && !w.told.some((x) => x.id === id)).slice(-2);
+    const news = T.news.filter((w) => di - w.di <= FRESH && w.told.length < 2 && w.heard !== id && w.about !== id && !w.told.some((x) => x.id === id)).slice(-2);
     if (!news.length) return null;
     T.tell[id] = di;
     const say = news.map((w) => this.text('n', w));

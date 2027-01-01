@@ -2,7 +2,7 @@
 // minimal one with none of the newer fields, and one from before the bag slots), and the language switch: English
 // and Norwegian, with no raw text keys ("isl.x", "arc.x"...) on the island's panels in either.
 import { open, close, startIsland, island, sim, at, setTime, test, assert, done, press, shot } from './helper.mjs';
-import { toWalk, rawKeys } from './isl.mjs';
+import { toWalk, rawKeys, tp } from './isl.mjs';
 
 const page = await open();
 const D0 = at(2026, 11, 18, 14);
@@ -52,7 +52,7 @@ await test('the save round trip: play a bit, the island saves itself, reload the
 });
 
 await test('a minimal old save (only a few early fields) opens without errors and plays a day', async () => {
-  const raw = { v: 1, intro: true, tut: 8, coins: 55, inv: [{ id: 'hoe', n: 1 }, { id: 'radishSeed', n: 2 }, { id: 'wood', n: 4 }], tiles: { '0,0': { s: 'till', crop: 'radish', growth: 10000, wetUntil: 0, last: 0 } }, npcs: { hazel: { pts: 12, met: true } }, quests: {}, unlocks: {}, mail: [], deco: {} };
+  const raw = { v: 1, intro: true, tut: 8, coins: 55, inv: [{ id: 'zipzap', n: 1 }, { id: 'radishSeed', n: 2 }, { id: 'wood', n: 4 }], tiles: { '0,0': { s: 'till', crop: 'radish', growth: 10000, wetUntil: 0, last: 0 } }, npcs: { hazel: { pts: 12, met: true } }, quests: {}, unlocks: {}, mail: [], deco: {} };
   await startIsland(page, { time: D0, raw, name: 'Minimal' });
   await sim(page, 3);
   await toWalk(page);
@@ -71,14 +71,20 @@ await test('a minimal old save (only a few early fields) opens without errors an
 await test('a save with no island at all (a profile that only played games) gets a fresh island and the welcome', async () => {
   await page.evaluate(async () => {
     const prof = window.newProfile('Gamer', 2);
-    localStorage.setItem(`couch-party.solo.${prof.id}`, JSON.stringify({ stars: 3, progress: { duckhunt: { best: 12 } } }));
+    localStorage.setItem(`p.${prof.id}.island`, JSON.stringify({ v: 1, progress: { arcade: { best: { snake: 12 } } } })); // (straight to the Game Hall from Couch, never ashore)
     window.game.playAs(prof);
   });
   await page.waitForFunction(() => window.game.current?.constructor?.name === 'SoloIslandScene' && !window.game.switching && window.game.current.player && window.game.current.save?.coins === 30, null, { timeout: 30000 });
   await sim(page, 1.5);
-  const r = await island(page, (I, S) => ({ mode: I.mode, intro: S.intro, duck: window.game.roster.progress.duckhunt?.best }));
-  assert(r.mode === 'dialog' && !r.intro && r.duck === 12, JSON.stringify(r));
-  for (let i = 0; i < 12 && (await island(page, (I) => I.mode)) === 'dialog'; i++) { await sim(page, 0.3); await press(page, 'KeyE'); }
+  const r = await island(page, (I, S) => ({ mode: I.mode, intro: S.intro, snake: window.game.roster.progress.arcade?.best?.snake }));
+  assert(r.mode === 'dialog' && !r.intro && r.snake === 12, JSON.stringify(r));
+  // Bram on the pier; then Aunt Hazel by the cottage
+  await toWalk(page);
+  assert(await island(page, (I, S) => S.town.arrived && !S.intro), 'ashore');
+  const home = await page.evaluate(async () => (await import('/src/island/map.js')).HOME);
+  await tp(page, home.x + 1.5, home.z + 7, 0, -1);
+  await sim(page, 0.6);
+  await toWalk(page);
   assert((await island(page, (I, S) => S.intro)), 'welcomed');
 });
 

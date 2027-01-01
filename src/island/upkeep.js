@@ -100,6 +100,7 @@ export class Upkeep {
     T.broken = T.broken.filter((b) => b.id !== id);
     T.broke.n++;
     host.addPts(F.who, 6);
+    host.smalltalk.add('mend', { what: `@up.${id}.what` });
     host.game.ui.toast(t(`up.${id}.done`), 3400);
     if (id === 'lamps') host.applySky();
   }

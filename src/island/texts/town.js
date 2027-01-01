@@ -187,6 +187,7 @@ addStrings({
     // the community house
     'house.hall': 'the hall', 'house.kitchen': 'the kitchen', 'house.bells': 'the bell tower', 'house.ready': 'everything is there: get to work!',
     'house.hall.do': '[B] clear out the hall', 'house.kitchen.do': '[B] join up the kitchen pipes', 'house.bells.do': '[B] tune the bells',
+    'house.fade': 'Everybody comes over to see…', 'house.hall.and': 'I have had forty chairs in the attic all these years, just in case. Now I know what the case was.', 'house.kitchen.and': 'The pot is mine. It has sailed round the world twice. It has been washed once. Arr.', 'house.bells.and': 'I have waited for those bells longer than I have waited for my cocoa to cool. And that is long.',
     'house.hall.done': 'We have a hall again! There is room for everybody. And more notes on the notice board, I should think.',
     'house.kitchen.done': 'A kitchen! From now on there is always a pot on. Come by once a day, and have something to eat.', 'house.bells.done': 'Listen to that! When the weather turns, we ring the bells, and everybody gets their things tied down.',
     'house.h.eat': '[B] have something from the kitchen', 'house.t.dish': 'From the kitchen: {item}. Enjoy!', 'house.all': '"Community house. Everybody welcome." Somebody has written below: "And we mean it."',
@@ -378,6 +379,7 @@ addStrings({
     'board.week.wood.done': 'Vedskjulet er fullt! Takk fra alle sammen.', 'board.week.crop.done': 'Kassa er pakket og sendt! Takk fra alle sammen.', 'board.week.fish.done': 'Fiskemiddag for hele øya! Takk fra alle sammen.', 'board.week.stone.done': 'Slutt på gjørmete stier! Takk fra alle sammen.',
     'house.hall': 'salen', 'house.kitchen': 'kjøkkenet', 'house.bells': 'klokketårnet', 'house.ready': 'alt er på plass: sett i gang!',
     'house.hall.do': '[B] rydd salen', 'house.kitchen.do': '[B] koble sammen rørene på kjøkkenet', 'house.bells.do': '[B] stem klokkene',
+    'house.fade': 'Alle kommer bort for å se …', 'house.hall.and': 'Jeg har hatt førti stoler på loftet i alle år, i tilfelle. Nå vet jeg hva det var i tilfelle av.', 'house.kitchen.and': 'Gryta er min. Den har seilt rundt jorda to ganger. Den er vasket én gang. Arr.', 'house.bells.and': 'Jeg har ventet på de klokkene lenger enn jeg har ventet på at kakaoen skal bli kald. Og det er lenge.',
     'house.hall.done': 'Vi har en sal igjen! Der er det plass til alle. Og til flere lapper på oppslagstavla, vil jeg tro.',
     'house.kitchen.done': 'Et kjøkken! Fra nå av står det alltid en gryte på. Kom innom en gang om dagen, og få deg noe å spise.', 'house.bells.done': 'Hør på det! Når været snur, ringer vi med klokkene, så får alle bundet fast tingene sine.',
     'house.h.eat': '[B] få noe fra kjøkkenet', 'house.t.dish': 'Fra kjøkkenet: {item}. Vel bekomme!', 'house.all': '«Grendehus. Alle er velkomne.» Noen har skrevet under: «Og det mener vi.»',

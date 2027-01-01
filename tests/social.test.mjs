@@ -78,11 +78,12 @@ await test('the island vote is really counted: friends (3 hearts+) vote like you
   // the rule over many votes (pure: the tally from a vote's start day and the friendships)
   const r0 = await page.evaluate(async () => {
     const { SOCIAL } = await import('/src/island/social.js');
+    const { settleTown } = await import('/src/island/residents.js');
     const E = SOCIAL.election, out = { lostAlone: 0, wonAlone: 0, friendsWin: 0, n: 40 };
     for (let st = 0; st < 40; st++) {
       const D = { start: 20000 + st * 13, climax: 20000 + st * 13 + 5, vote: 'clock' };
-      const alone = { npcs: {} };
-      const friends = { npcs: Object.fromEntries(['rosa', 'bram', 'pip', 'mumble', 'hoot', 'coach'].map((id) => [id, { pts: 9999, talkAt: 0, giftAt: 0, ev: 0, q: 0, met: true }])) };
+      const alone = settleTown({ npcs: {} });
+      const friends = settleTown({ npcs: Object.fromEntries(['rosa', 'bram', 'pip', 'mumble', 'hoot', 'coach'].map((id) => [id, { pts: 9999, talkAt: 0, giftAt: 0, ev: 0, q: 0, met: true }])) });
       if (E.outcome(D, { S: alone }) === 'clock') out.wonAlone++; else out.lostAlone++;
       if (E.outcome(D, { S: friends }) === 'clock') out.friendsWin++;
       // the count adds up: eight villagers and you

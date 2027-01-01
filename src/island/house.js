@@ -1,9 +1,10 @@
+import * as THREE from 'three';
 import { t } from '../core/i18n.js';
 import { toon } from '../core/palette.js';
 import { markA11y } from '../core/outline.js';
 import { dayIndex, dayKey, dayRand } from './calendar.js';
 import { PLACES, heightAt } from './map.js';
-import { itemName } from './common.js';
+import { itemName, PARTY } from './common.js';
 import { makeScaffold, makeBoards, makeHouseHall, makeHouseKitchen, makeHouseBell } from './models/town.js';
 
 // The old gatehouse over the river becomes the island's community house again, one room after the other (you need the
@@ -17,6 +18,8 @@ export const ROOMS = [
   { id: 'kitchen', icon: '🍲', need: [['wood', 10], ['stone', 8]], game: 'maze', lv: 3, coins: 150 },
   { id: 'bells', icon: '🔔', need: [['wood', 8], ['stone', 12]], game: 'simon', lv: 2, coins: 200 },
 ];
+/** Where the neighbours stand when a room is done (from the door). */
+const GUESTS = [[-1.7, 0.5], [1.7, 0.5], [-3.0, 1.7], [3.0, 1.7], [-1.6, 3.0]];
 /** What the kitchen has ready (one a day, by the date). */
 const DISHES = ['carrotSoup', 'radishSalad', 'grilledFish', 'omelette', 'pumpkinPie'];
 
@@ -67,10 +70,28 @@ export class House {
   done(r) {
     const { host, town } = this;
     town.T.rooms[r.id] = dayIndex();
+    host.smalltalk.add('room', { what: `@house.${r.id}` });
     for (const id of town.residents()) host.addPts(id, 3);
-    this.refresh();
-    host.say([{ who: 'hazel', key: `house.${r.id}.done` }], () => host.grant({ coins: r.coins, ...(r.deco ? { deco: r.deco } : {}) }));
-    if (r.id === 'bells') host.game.audio.play('win');
+    // everybody comes over to see it: Aunt Hazel says what it is for, another neighbour has something to add
+    const D = P.door, second = { hall: 'rosa', kitchen: 'grumbleton', bells: 'bram' }[r.id], p = host.player;
+    const cast = ['hazel', second, ...town.residents().filter((id) => id !== 'hazel' && id !== second)].slice(0, 5).map((id) => host.npc(id));
+    host.mode = 'festival';
+    host.story.fadeTo(1, 0.6, t('house.fade'), () => {
+      town.refresh();
+      cast.forEach((n, i) => { const [x, z] = GUESTS[i]; town.hold(n, D.x + x, D.z + z, -x, -0.6 - z); });
+      p.x = D.x; p.z = D.z + 1.5; p.fx = 0; p.fz = -1;
+      p.ch.face(0, -1);
+      host.snapCamera();
+      host.story.fadeTo(0, 0.7, '', () => {
+        host.mode = 'walk';
+        host.game.audio.play(r.id === 'bells' ? 'win' : 'fanfare');
+        host.confetti.burst(new THREE.Vector3(D.x, 3.4, D.z), 0, { colors: PARTY, count: 70, speed: 7, up: 5, life: 1.7, gravity: -5 });
+        host.say([
+          { who: 'hazel', key: `house.${r.id}.done`, fx: () => { for (const n of cast) n.hop = 1; } },
+          { who: second, key: `house.${r.id}.and`, fx: () => { host.npc(second).hop = 1; } },
+        ], () => { town.letGo(cast); host.grant({ coins: r.coins, ...(r.deco ? { deco: r.deco } : {}) }); });
+      });
+    });
   }
 
   info() { const r = this.next; return r ? t('house.info', { n: ROOMS.indexOf(r), m: ROOMS.length }) : t('house.infoAll'); }
