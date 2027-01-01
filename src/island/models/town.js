@@ -83,6 +83,14 @@ export function makeLuggage(id) {
     trunk(1.1, 0.45, 0.6, 0xff9f1c, 0, 0, 0, 0.1);
     g.add(mesh(sph(0.24, 12, 10), 0xffffff, -0.2, 0.68, 0), mesh(sph(0.2, 12, 10), 0x4cc9f0, 0.72, 0.2, 0.2));
     for (let i = 0; i < 3; i++) g.add(mesh(cone(0.16, 0.34, 10), 0xff5d73, 0.28, 0.62 + i * 0.1, 0));
+  } else if (id === 'ulla') { // a chest with wool pouring out, and balls of yarn
+    trunk(1.0, 0.5, 0.6, 0x8a63c9, 0, 0, 0, 0.12);
+    for (const [x, z, r] of [[-0.25, 0, 0.2], [0.05, 0.05, 0.24], [0.3, -0.04, 0.18]]) g.add(mesh(sph(r, 10, 8), 0xfff6e6, x, 0.6, z));
+    g.add(mesh(sph(0.19, 12, 8), 0x4cc9f0, 0.75, 0.19, 0.15), mesh(sph(0.15, 12, 8), 0xffd23f, 0.62, 0.15, 0.45));
+  } else if (id === 'asta') { // a satchel, a roll of maps, and a globe of the world
+    trunk(0.8, 0.5, 0.35, 0xa8663a, 0, 0, 0, -0.1);
+    for (const [y, c] of [[0.62, 0xfff3dc], [0.75, 0xe2c88a]]) g.add(mesh(cyl(0.07, 0.07, 1.0, 9), c, 0, y, 0).rotateZ(Math.PI / 2));
+    g.add(mesh(sph(0.24, 14, 10), 0x4c9be0, 0.75, 0.42, 0.1), mesh(sph(0.14, 8, 6), 0x6fbf5a, 0.8, 0.5, 0.2), mesh(cyl(0.14, 0.17, 0.12, 10), WOOD_DARK, 0.75, 0.06, 0.1), mesh(cyl(0.03, 0.03, 0.2, 6), WOOD_DARK, 0.75, 0.15, 0.1));
   } else {
     // Mumble: one bundle on a stick, and a radish
     g.add(mesh(cyl(0.03, 0.03, 1.4, 5), WOOD_DARK, 0, 0.5, 0).rotateZ(0.9), mesh(sph(0.28, 10, 8), 0xff5d73, -0.5, 0.3, 0), mesh(sph(0.12, 8, 6), 0xff4f6d, 0.4, 0.12, 0.25), mesh(cone(0.07, 0.18, 6), 0x58b947, 0.4, 0.28, 0.25, false));

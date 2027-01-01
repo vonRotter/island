@@ -1,7 +1,7 @@
 import { dayIndex, birthdayOf, BIRTHDAYS } from './calendar.js';
 
 // Who lives on the island, and how far the little town has come. Pure (only the save): the parts of the town that act on
-// it are town.js, camp.js, upkeep.js, board.js, house.js, market.js and mine.js.
+// it are town.js, camp.js, upkeep.js, board.js, house.js, market.js, loom.js, school.js, mend.js and mine.js.
 //
 // You come with the ferry to a quiet island where only four people stayed. First you make a home for yourself
 // (phase 0: GOALS, then the welcome dinner). From then on (phase 1) the ferry brings newcomers, one at a time: they stay in
@@ -10,7 +10,7 @@ import { dayIndex, birthdayOf, BIRTHDAYS } from './calendar.js';
 /** The four who stayed. (Shelby lives on Shell Isle, over the sea.) */
 export const STARTERS = ['hazel', 'rosa', 'bram', 'grumbleton'];
 /** Those who may come with the ferry, in the order their letters arrive. */
-export const NEWCOMERS = ['pip', 'hoot', 'coach', 'mumble', 'ulla'];
+export const NEWCOMERS = ['pip', 'hoot', 'coach', 'mumble', 'ulla', 'asta'];
 /** Those who want a home on the far side of the river: they write when the bridge is mended. */
 export const OVER_RIVER = ['ulla'];
 /** What makes this your home (phase 0), in the order they are listed. */

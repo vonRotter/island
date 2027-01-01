@@ -70,7 +70,7 @@ export class Talk {
         const dx = w.x - n.x, dz = w.z - n.z, d = Math.hypot(dx, dz);
         if (d < 0.15) n.route.shift();
         else {
-          const sp = Math.min(d, NPC_SPEED * dt);
+          const sp = Math.min(d, NPC_SPEED * (n.def.pace || 1) * dt);
           n.x += (dx / d) * sp;
           n.z += (dz / d) * sp;
           n.model.face(dx, dz);
@@ -321,7 +321,7 @@ export class Talk {
     if (this.mode !== 'walk') { n.talking = false; return; } // (a game started from the chat: games.js)
     const held = this.held;
     const st = npcState(S, n.id);
-    const shop = () => { n.talking = false; if (n.id === 'rosa') { if (this.town.upkeep.is('roof')) this.game.ui.toast(t('up.roof.closed'), 3600); else this.openShop(); } if (n.id === 'ulla' && !n.sleep && this.town.lives('ulla')) { this.town.loom.ask(); return; } if (n.id === 'hoot' && !n.sleep && this.town.lives('hoot')) this.museum.open(); };
+    const shop = () => { n.talking = false; if (n.id === 'rosa') { if (this.town.upkeep.is('roof')) this.game.ui.toast(t('up.roof.closed'), 3600); else this.openShop(); } if (n.id === 'ulla' && !n.sleep && this.town.lives('ulla')) { this.town.loom.ask(); return; } if (n.id === 'asta' && !n.sleep && this.town.lives('asta')) { this.town.school.ask(); return; } if (n.id === 'hoot' && !n.sleep && this.town.lives('hoot')) this.museum.open(); };
     if (held && isGift(held.id)) {
       this.say([{ who: n.id, key: 'isl.giftAsk', vars: { name: t(`isl.npc.${n.id}`), item: itemName(held.id) }, choices: ['isl.yes', 'isl.no'], onChoice: (i) => {
         if (i !== 0) { shop(); return; }

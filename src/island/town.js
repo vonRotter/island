@@ -16,6 +16,8 @@ import { House } from './house.js';
 import { Mine } from './mine.js';
 import { Market } from './market.js';
 import { Loom } from './loom.js';
+import { School } from './school.js';
+import { Mend } from './mend.js';
 import { TownPage } from './townpage.js';
 import { makeLadder, makeRoofHole, makeRoofPatch, makeLampBox, makeLongTable } from './models/town.js';
 
@@ -29,7 +31,8 @@ import { makeLadder, makeRoofHole, makeRoofPatch, makeLampBox, makeLongTable } f
 //   camp until you know each other and they have a home (camp.js). Things break and stay broken until somebody mends them
 //   (upkeep.js). The notice board has a few jobs a day and one that runs all week (board.js). The community house over the
 //   river is put in order room by room (house.js), the old mine goes deeper (mine.js), there is a market on the lawn
-//   (market.js), and a weaver may move into the tower (loom.js).
+//   (market.js), and a weaver may move into the tower (loom.js) and a teacher into the school (school.js), and you take over
+//   the workshop, where people leave things that need mending (mend.js).
 //
 // This module holds the first phase, the building sites everything else uses (materials handed in a bit at a time, then
 // a puzzle), and passes the island's hooks on to the parts. It is one of odd.js's parts itself (the same hooks).
@@ -51,10 +54,12 @@ export class Town {
     this.mine = new Mine(host, this);
     this.market = new Market(host, this);
     this.loom = new Loom(host, this);
+    this.school = new School(host, this);
+    this.mend = new Mend(host, this);
     this.camp = new Camp(host, this);
     this.board = new Board(host, this);
     this.page = new TownPage(host, this);
-    this.parts = [this.camp, this.upkeep, this.board, this.market, this.loom, this.house, this.mine];
+    this.parts = [this.camp, this.upkeep, this.board, this.market, this.loom, this.school, this.mend, this.house, this.mine];
     this.scene = null; // the arrival or the dinner while it plays
     this.build();
     if (!host.save.intro) this.setWelcome();
@@ -405,6 +410,8 @@ export class Town {
     if (this.house.id === pl.id && this.house.place(out, nm)) return;
     if (pl.id === 'mine' && this.mine.place(out, nm)) return;
     if (pl.id === 'keep' && this.loom.place(out, nm)) return;
+    if (pl.id === 'school' && this.school.place(out, nm)) return;
+    if (pl.id === 'garage' && this.mend.place(out, nm)) return;
     if (pl.id === 'lighthouse' || pl.id === 'hill') return; // (their own things: story.js, hops.js, games.js)
     const key = `place.${pl.id}.${pl.id === 'burrow' && this.lives('mumble') ? 'open' : 'sign'}`;
     out.b = { text: `${nm('isl.h.sign')} · ${this.host.placeName(pl)}`, fn: () => this.host.say([{ key }]) };
@@ -416,7 +423,8 @@ export class Town {
     if (pl.id === 'mine') return this.mine.info();
     if (pl.id === 'camp') return this.camp.info();
     if (pl.id === 'keep') return this.loom.info();
-    if (pl.id === 'garage' || pl.id === 'school') return t('town.closed');
+    if (pl.id === 'school') return this.school.info();
+    if (pl.id === 'garage') return this.mend.info();
     return '';
   }
 
@@ -433,10 +441,10 @@ export class Town {
 
   talk(n, done) {
     if (this.camp.talk(n, done)) return true;
-    return this.loom.talk(n, done) || this.market.talk(n, done) || this.board.talk(n, done);
+    return this.loom.talk(n, done) || this.mend.talk(n, done) || this.market.talk(n, done) || this.board.talk(n, done);
   }
 
-  hasNews(id) { return this.camp.hasNews(id) || this.loom.hasNews(id) || this.market.hasNews(id) || this.board.hasNews(id); }
+  hasNews(id) { return this.camp.hasNews(id) || this.loom.hasNews(id) || this.mend.hasNews(id) || this.market.hasNews(id) || this.board.hasNews(id); }
 
   mapItems() {
     const out = this.host.story.mapItems().concat(this.parts.flatMap((p) => p.mapItems?.() || []));
@@ -459,7 +467,7 @@ export class Town {
   }
 
   /** ...and the lines that come further down: what you have taken on yourself. */
-  jobs() { return [...this.loom.tasks(), ...this.market.tasks(), ...this.board.tasks(), ...this.house.tasks()]; }
+  jobs() { return [...this.loom.tasks(), ...this.school.tasks(), ...this.mend.tasks(), ...this.market.tasks(), ...this.board.tasks(), ...this.house.tasks()]; }
 
   /** Where a newcomer in the camp is now (talk.js scheduleNpc), or null. */
   schedule(id, at) { return this.camp.schedule(id, at); }

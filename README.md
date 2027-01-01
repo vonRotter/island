@@ -50,7 +50,8 @@ npm test         # every test in headless Chromium; npm test -- save strings for
 - The town: `residents.js` is who lives here and how far the island has come (`save.town`); `town.js` is the arrival, the first
   home, and the welcome dinner; `camp.js` the newcomers; `upkeep.js` what breaks; `board.js` the notice board; `house.js` the
   community house; `mine.js` the mine; `market.js` the market on
-  the lawn with your own stall; `loom.js` the weaver, your clothes, and the scarves you give away; `work.js` which game a piece of work is.
+  the lawn with your own stall; `loom.js` the weaver, your clothes, and the scarves you give away; `school.js` the
+  teacher and the lessons the neighbours hold; `mend.js` the workshop, where you take things apart and put them together; `work.js` which game a piece of work is.
 - `src/arcade/` is the Game Hall's nine games and what they have in common.
 - Time follows the clock. Tests move it with `window.__islandTimeOffset` (milliseconds; `setTime` in `tests/helper.mjs`).
 

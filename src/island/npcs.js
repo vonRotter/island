@@ -6,6 +6,7 @@ import { makeGrumbleton } from './oldfriends.js';
 import { mesh, box, cyl, sph, cone } from './models/island.js';
 import { makeOwl, makeHermit } from './models/seasons.js';
 import { ullaExtras } from './models/wear.js';
+import { astaExtras } from './models/school.js';
 import { SPOTS } from './map.js';
 import { hourOf, since, HOUR } from './save.js';
 import { festivalOn } from './calendar.js';
@@ -123,6 +124,14 @@ export const NPCS = {
     voice: { css: '#8a5cc8' },
     sched: [[0, 'ullaHome', true], [7.5, 'towerYard'], [12, 'plazaUlla'], [14.5, 'towerYard'], [20, 'ullaHome', 'in'], [21.5, 'ullaHome', true]],
     loves: ['cabbage', 'pancakes'], likes: ['lettuce', 'carrot', 'seaweedSalad', 'cocoa'], dislikes: ['grilledFish', 'oddSock'],
+    quests: [], events: [],
+  },
+  // the teacher at the school (school.js): at the blackboard until three, and a little further off after that
+  asta: {
+    voice: { css: '#6f8a3a' },
+    sched: [[0, 'astaHome', true], [7.5, 'schoolYard'], [15, 'schoolPole'], [20, 'astaHome', 'in'], [21.5, 'astaHome', true]],
+    pace: 0.45, // a tortoise
+    loves: ['lettuce', 'radishSalad'], likes: ['strawberry', 'cabbage', 'wildBerry', 'cocoa'], dislikes: ['stone', 'oddSock'],
     quests: [], events: [],
   },
   shelby: {
@@ -282,6 +291,7 @@ export function makeNpcModel(id) {
       for (let i = 0; i < 2; i++) p.add(mesh(box(0.62, 0.06, 0.06), 0xffffff, 0, 0.3 + i * 0.16, 0.37, false));
     });
     case 'ulla': return bean(0x6f5c7a, 0, ullaExtras);
+    case 'asta': return bean(0xa3b86c, 0, astaExtras);
     case 'mumble': {
       const g = makeGrumble(0x6fbf73);
       const leaf = mesh(sph(0.12, 8, 6), 0x3f9a32, 0.05, 0.98, 0, false);

@@ -37,6 +37,7 @@ export const ERRANDS = {
   hoot: { kind: 'bring', need: [['wood', 3]] },
   coach: { kind: 'run' },
   mumble: { kind: 'bring', need: [['wildBerry', 2]] },
+  asta: { kind: 'bring', need: [['radish', 2]] },
   ulla: { kind: 'find', thing: 'yarn', x: 15.5, z: 33, thread: [[38.2, 11.6], [37, 15], [33, 19], [27, 19.5], [24, 24], [19, 27], [15.8, 32.8]] },
 };
 /** Their home: what it takes, the puzzle, and where you work. deco: what they give you. */
@@ -46,6 +47,7 @@ export const HOMES = {
   coach: { need: [['wood', 8], ['carrot', 2]], game: 'lights', lv: 1, x: HOME_DOORS.coach.spot.x, z: HOME_DOORS.coach.spot.z, deco: 'coachCup' },
   mumble: { need: [['wood', 6], ['radish', 4]], game: 'snake', lv: 0, x: HOME_DOORS.mumble.spot.x, z: HOME_DOORS.mumble.spot.z, deco: 'statue' },
   ulla: { need: [['wood', 10], ['wildBerry', 3]], game: 'maze', lv: 2, x: HOME_DOORS.ulla.spot.x, z: HOME_DOORS.ulla.spot.z, deco: 'tinyBlanket' },
+  asta: { need: [['wood', 12], ['carrot', 2]], game: 'simon', lv: 2, x: HOME_DOORS.asta.spot.x, z: HOME_DOORS.asta.spot.z, deco: 'slate' },
 };
 /** Coach Bo's run: flags round the meadow (in order), then back to him. */
 const COURSE = [[29.2, 10.4], [24.6, 12.6], [20.4, 9.8], [25.6, 7.6], [30.8, 12.2]];
@@ -69,7 +71,7 @@ export class Camp {
     map.addKeepOut(C.x, C.z + 0.5, 4.6, 'the camp');
     this.pup = new EmberPup(host, { x: C.x - 3.6, z: C.z - 1.6 });
     // the places that wait for somebody: boards over the doors, crates on the launch pad
-    this.boards = { hoot: this.boardUp('hoot', 1.5, 2.0), coach: this.boardUp('coach', 0.9, 1.5), ulla: this.boardUp('ulla', 1.3, 2.0) };
+    this.boards = { hoot: this.boardUp('hoot', 1.5, 2.0), coach: this.boardUp('coach', 0.9, 1.5), ulla: this.boardUp('ulla', 1.3, 2.0), asta: this.boardUp('asta', 1.2, 1.8) };
     this.crates = add(makeRocketCrates(), PAD.x, PAD.z);
     this.crates.position.y = host.map.pad.position.y + 0.35;
     this.flags = COURSE.map(([x, z]) => { const f = add(makeRunFlag(), x, z); f.visible = false; return f; });
@@ -371,7 +373,7 @@ export class Camp {
   }
 
   /** What opens when they move in. (The museum, the Game Hall and Pip's bench ask who lives here.) */
-  openTrade(id) { if (id === 'mumble') this.host.save.unlocks.burrow = true; }
+  openTrade(id) { if (id === 'mumble') this.host.save.unlocks.burrow = true; if (id === 'asta') this.town.school.ring(); }
 
   // ---------- the island's hooks ----------
 

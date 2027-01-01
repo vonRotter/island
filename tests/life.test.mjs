@@ -51,7 +51,8 @@ await test('morning: they wake and come out on their schedule; a closed building
   await toWalk(page);
   const r = await island(page, (I) => I.npcs.filter((n) => ['hazel', 'rosa', 'pip', 'hoot', 'mumble'].includes(n.id)).map((n) => ({ id: n.id, inside: !!n.inside, sleep: !!n.sleep, visible: n.model.group.visible })));
   assert(r.every((n) => !n.inside && !n.sleep && n.visible), JSON.stringify(r));
-  // the weaver's tower stands empty
+  // the weaver's tower, before anybody has moved in
+  await island(page, (I, S) => { delete S.town.settled.ulla; I.town.refresh(); });
   const door = await imp('/src/island/map.js', (M) => M.PLACES.find((p) => p.id === 'keep').door);
   await tp(page, door.x, door.z + 0.4, 0, -1);
   const txt = await useText(page);

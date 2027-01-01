@@ -130,6 +130,7 @@ export const HOME_DOORS = {
   shelby: { spot: { x: 6.5, z: 189.5 } }, // her shell house on Shell Isle
   coach: { spot: { x: HALL.x - 6.4, z: HALL.z - 0.6 } }, // Coach Bo: a little door on the game hall's west wall
   ulla: { spot: { x: -45, z: 11.0 } }, // the weaver's tower
+  asta: { spot: { x: -1.5, z: 19.6 } }, // the school
 };
 
 // Named spots for NPC routines and props.
@@ -145,6 +146,7 @@ export const SPOTS = {
   beachDay: { x: 16.5, z: 39.6 },
   museumDoor: { x: 23.4, z: 1.2 },
   towerYard: { x: -48.2, z: 12.6 }, plazaUlla: { x: 5.9, z: -3.2 }, // Ulla by the loom, and for a chat in the middle of the day
+  schoolYard: { x: -0.7, z: 20.1 }, schoolPole: { x: 3.3, z: 19.0 }, // Asta by the blackboard, and as far as the flag pole
   hallCoach: { x: HALL.x - 3.4, z: HALL.z + 3.0 }, // Coach Bo by the game hall's open front
   ...ISLE2_SPOTS,
 };

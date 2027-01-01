@@ -38,7 +38,7 @@ export const PROJECTS = {
   // later, slowly (about one every three weeks once the first four are done): the island keeps changing for months
   birdhide: { who: 'hoot', x: -16, z: -24 }, // a bird-watching hut on the hill above your cottage (north-west)
   windmill: { who: 'hazel', x: 22, z: -30 }, // a little windmill under the north cliffs
-  course: { who: 'coach', x: 46, z: 18 }, // Coach Bo's obstacle course below the mech garage (east)
+  course: { who: 'coach', x: 46, z: 18 }, // Coach Bo's obstacle course below the workshop (east)
   boatshed: { who: 'grumbleton', x: 26, z: 32 }, // a boat shed by the south beach
 };
 const PROJ_ORDER = ['gazebo', 'garden', 'lookout', 'bandstand', 'birdhide', 'windmill', 'course', 'boatshed'];

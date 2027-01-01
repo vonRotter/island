@@ -85,7 +85,7 @@ const SNAP = 4.2; // world units: the cursor picks the nearest marker this close
 const READ_AFTER = 0.45; // seconds the cursor rests on a marker before its name is read
 
 const PLACE_ICON = { lighthouse: '🗼', ship: '🏴‍☠️', camp: '⛺', hill: '🔭', mine: '⛏️', keep: '🗼', castle: '🏯', burrow: '🍄', garage: '🔧', school: '🏫' };
-const NPC_FACE = { hazel: '👵', rosa: '🌸', bram: '🧔', grumbleton: '🏴‍☠️', pip: '🔧', mumble: '🐾', hoot: '🦉', shelby: '🐚', coach: '📣', ulla: '🐑' };
+const NPC_FACE = { hazel: '👵', rosa: '🌸', bram: '🧔', grumbleton: '🏴‍☠️', pip: '🔧', mumble: '🐾', hoot: '🦉', shelby: '🐚', coach: '📣', ulla: '🐑', asta: '🐢' };
 
 const CSS = `
 .isl-panel.isl-map-wide { width: min(1120px, 96vw); max-height: 96vh; padding: 12px 18px 10px; }

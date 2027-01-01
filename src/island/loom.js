@@ -35,7 +35,7 @@ export const DYES = {
 };
 const DYE_N = 3;
 /** Each neighbour's own colour. */
-export const LIKES = { hazel: 'red', rosa: 'pink', bram: 'yellow', grumbleton: 'blue', pip: 'white', hoot: 'purple', coach: 'orange', mumble: 'green' };
+export const LIKES = { hazel: 'red', rosa: 'pink', bram: 'yellow', grumbleton: 'blue', pip: 'white', hoot: 'purple', coach: 'orange', mumble: 'green', asta: 'red' };
 /** Where a scarf sits on those who are not beans: height and width. */
 const NECK = { hoot: { y: 0.66, r: 0.45 }, mumble: { y: 0.34, r: 0.47 }, grumbleton: { y: 0.57, r: 0.44 } };
 const NOTICE = 3; // neighbours who say something about what is new, within as many days
@@ -52,7 +52,7 @@ export class Loom {
     this.view.position.set(LOOM.x, heightAt(LOOM.x, LOOM.z), LOOM.z);
     markA11y(this.view, 'item');
     host.scene.add(this.view);
-    this.obs = host.map.boxObs(1e5, LOOM.z + 0.05, 1.05, 0.45);
+    this.obs = host.map.boxObs(1e5, LOOM.z + 0.05, 0.93, 0.42);
     this.obs2 = host.map.circObs(1e5, LOOM.z + 0.25, 0.36);
     host.map.addKeepOut(LOOM.x, LOOM.z + 0.6, 2, "Ulla's loom");
     this.scarves = {};

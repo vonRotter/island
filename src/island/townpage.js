@@ -19,6 +19,8 @@ export class TownPage {
     for (const { id } of T.broken) out.push([FAULTS[id].icon, `${t(`up.${id}.what`)}: ${t('page.broken')}`, false]);
     for (const r of ROOMS) out.push([r.icon, `${t(`house.${r.id}`)}: ${t(town.house.has(r.id) ? 'page.done' : 'page.waits')}`, town.house.has(r.id)]);
     if (T.market.step) out.push(['🧺', T.market.happy ? t('page.market', { n: T.market.happy, c: T.market.best }) : `${t('market.map')}: ${t(town.market.built ? 'page.done' : 'page.waits')}`, town.market.built]);
+    if (town.school.open) out.push(['🔔', t('page.school', { n: town.school.n, m: town.school.total }), town.school.n > 0]);
+    if (town.mend.open) out.push(['🔧', t('page.mend', { n: town.mend.n, m: town.mend.total }), town.mend.n > 0]);
     out.push(['🏘️', t('page.weeks', { n: T.board.weeks }), T.board.weeks > 0], ['📌', t('page.jobs', { n: T.board.done }), T.board.done > 0], ['🔨', t('page.mended', { n: T.broke.n }), T.broke.n > 0]);
     return out;
   }

@@ -47,7 +47,7 @@ addStrings({
     'town.closed': 'boarded up', 'town.noPower': 'The Game Hall has no power. Somebody who knows cabinets would have to move in.',
     // places
     'place.lighthouse': 'The lighthouse', 'place.ship': "Grumbleton's ship", 'place.camp': "The travellers' camp", 'place.hill': 'Kite hill', 'place.mine': 'The old mine',
-    'place.keep': "The weaver's tower", 'place.castle': 'The community house', 'place.burrow': "Mumble's mushroom garden", 'place.garage': 'The old workshop', 'place.school': 'The old school',
+    'place.keep': "The weaver's tower", 'place.castle': 'The community house', 'place.burrow': "Mumble's mushroom garden", 'place.garage': 'The workshop', 'place.school': 'The school',
     'place.ship.sign': '"THE TICKLISH TUNA. She has not sailed for years. Captain at home most evenings."',
     'place.camp.sign': '"Travellers are welcome to stay here. Please keep the fire going!"',
     'place.keep.sign': '"Weaving, sewing, and hats." The door is boarded up. The weaver moved away long ago.',
@@ -205,7 +205,7 @@ addStrings({
     'pup.h.hello': '[B] say hello to the pup', 'pup.h.pet': '[B] pet {name}', 'pup.h.come': '[B] come with me, {name}!', 'pup.h.home': '[B] run home, {name}!', 'pup.h.wake': '[B] pet {name} softly',
     'pup.t.named': 'Yip yip! {name} likes the name.', 'pup.t.come': '{name} comes with you!', 'pup.t.home': '{name} runs home.', 'pup.t.found': '{name} dug up something: {item}!',
     'pup.say': 'Yip!', 'pup.sleepy': 'Zzz',
-    'isl.d.tinyBlanket': 'tiny blanket', 'isl.d.coachCup': "Coach Bo's cup", 'isl.d.townCup': 'town cup', 'isl.d.mineCup': "miner's cup", 'isl.d.bugPlush': 'woolly beetle', 'isl.d.pillowFort': 'little pillow fort',
+    'isl.d.tinyBlanket': 'tiny blanket', 'isl.d.slate': 'slate with a face', 'isl.d.coachCup': "Coach Bo's cup", 'isl.d.townCup': 'town cup', 'isl.d.mineCup': "miner's cup", 'isl.d.bugPlush': 'woolly beetle', 'isl.d.pillowFort': 'little pillow fort',
   },
   no: {
     'isl.jn.town': 'Grenda',
@@ -247,7 +247,7 @@ addStrings({
     'town.t.open': 'Nå hører du til her. Oppslagstavla på torget er åpen: det henger brev på den!',
     'town.closed': 'spikret igjen', 'town.noPower': 'Spillhallen har ikke strøm. Noen som kan kabinetter, måtte ha flyttet hit.',
     'place.lighthouse': 'Fyrtårnet', 'place.ship': 'Skipet til Grumbleton', 'place.camp': 'Leiren for reisende', 'place.hill': 'Drakebakken', 'place.mine': 'Den gamle gruva',
-    'place.keep': 'Vevtårnet', 'place.castle': 'Grendehuset', 'place.burrow': 'Sopphagen til Mumle', 'place.garage': 'Det gamle verkstedet', 'place.school': 'Den gamle skolen',
+    'place.keep': 'Vevtårnet', 'place.castle': 'Grendehuset', 'place.burrow': 'Sopphagen til Mumle', 'place.garage': 'Verkstedet', 'place.school': 'Skolen',
     'place.ship.sign': '«DEN KILNE TUNFISKEN. Har ikke seilt på mange år. Kapteinen er hjemme de fleste kvelder.»',
     'place.camp.sign': '«Reisende er velkomne til å bli her. Hold gjerne liv i bålet!»',
     'place.keep.sign': '«Veving, søm og hatter.» Døra er spikret igjen. Veveren flyttet for lenge siden.',
@@ -394,6 +394,6 @@ addStrings({
     'pup.h.hello': '[B] hils på valpen', 'pup.h.pet': '[B] klapp {name}', 'pup.h.come': '[B] bli med meg, {name}!', 'pup.h.home': '[B] løp hjem, {name}!', 'pup.h.wake': '[B] klapp {name} forsiktig',
     'pup.t.named': 'Vov vov! {name} liker navnet.', 'pup.t.come': '{name} blir med deg!', 'pup.t.home': '{name} løper hjem.', 'pup.t.found': '{name} gravde opp noe: {item}!',
     'pup.say': 'Vov!', 'pup.sleepy': 'Zzz',
-    'isl.d.tinyBlanket': 'lite teppe', 'isl.d.coachCup': 'pokalen til trener Bo', 'isl.d.townCup': 'grendepokal', 'isl.d.mineCup': 'gruvepokal', 'isl.d.bugPlush': 'ullbille', 'isl.d.pillowFort': 'liten putefestning',
+    'isl.d.tinyBlanket': 'lite teppe', 'isl.d.slate': 'tavle med et fjes', 'isl.d.coachCup': 'pokalen til trener Bo', 'isl.d.townCup': 'grendepokal', 'isl.d.mineCup': 'gruvepokal', 'isl.d.bugPlush': 'ullbille', 'isl.d.pillowFort': 'liten putefestning',
   },
 });

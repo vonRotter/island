@@ -51,8 +51,11 @@ export function makeGarage(M) {
     wh.rotation.x = -0.15;
     g.add(wh);
   }
-  for (const x of [-0.7, 0.9]) g.add(mesh(box(0.1, 0.5, 0.7), WOOD_DARK, x, 0.45, 0.3));
-  for (let i = 0; i < 3; i++) g.add(mesh(box(2.4, 0.08, 0.2), i === 1 ? 0xc68a52 : WOOD, 0.1, 0.74, 0.08 + i * 0.23));
+  const planks = new THREE.Group();
+  for (const x of [-0.7, 0.9]) planks.add(mesh(box(0.1, 0.5, 0.7), WOOD_DARK, x, 0.45, 0.3));
+  for (let i = 0; i < 3; i++) planks.add(mesh(box(2.4, 0.08, 0.2), i === 1 ? 0xc68a52 : WOOD, 0.1, 0.74, 0.08 + i * 0.23));
+  g.add(planks);
+  g.userData.planks = planks; // (your workbench stands there once the workshop is open: mend.js)
   // workbench with a wrench
   g.add(mesh(box(1.2, 0.6, 0.5), WOOD, -1.5, 0.5, -1.6), mesh(box(0.5, 0.06, 0.1), 0x9a94b2, -1.5, 0.83, -1.55, false));
   // lamps by the door (lit at night)
@@ -74,7 +77,7 @@ export function makeGarage(M) {
 
 // ---------- decorations ----------
 
-export const DECO5 = new Set(['bugPlush', 'pillowFort', 'tinyBlanket']);
+export const DECO5 = new Set(['bugPlush', 'pillowFort', 'tinyBlanket', 'slate']);
 
 export function makeDeco5(id) {
   const g = new THREE.Group();
@@ -94,6 +97,17 @@ export function makeDeco5(id) {
     for (const s of [-1, 1]) g.add(mesh(cyl(0.05, 0.05, 0.9, 7), WOOD_DARK, s * 0.55, 0.45, 0), mesh(box(0.12, 0.08, 0.6), WOOD_DARK, s * 0.55, 0.04, 0));
     g.add(mesh(cyl(0.045, 0.045, 1.2, 7), WOOD, 0, 0.88, 0).rotateZ(Math.PI / 2));
     [0xe8433a, 0xffd23f, 0x4fae5a, 0x3f8fe0, 0x8a5cc8, 0xff8fc0].forEach((c, i) => { for (const s of [-1, 1]) g.add(mesh(box(0.15, 0.62, 0.05), c, -0.375 + i * 0.15, 0.6, s * 0.09, false)); g.add(mesh(box(0.15, 0.05, 0.22), c, -0.375 + i * 0.15, 0.93, 0, false)); });
+  } else if (id === 'slate') { // a pupil's slate on a stand: a round face in chalk, and a stub of chalk
+    const s = new THREE.Group();
+    s.add(mesh(box(0.95, 0.75, 0.06), WOOD, 0, 0, 0), mesh(box(0.8, 0.6, 0.07), 0x35524a, 0, 0, 0.005, false));
+    const face = mesh(new THREE.TorusGeometry(0.2, 0.014, 6, 24), 0xffffff, 0, 0, 0.045, false);
+    face.scale.set(1.05, 0.9, 1);
+    const smile = mesh(new THREE.TorusGeometry(0.1, 0.013, 6, 12, Math.PI), 0xffffff, 0, -0.02, 0.045, false);
+    smile.rotation.z = Math.PI;
+    s.add(face, smile, mesh(box(0.03, 0.06, 0.01), 0xffffff, -0.07, 0.06, 0.045, false), mesh(box(0.03, 0.06, 0.01), 0xffffff, 0.07, 0.06, 0.045, false));
+    s.position.set(0, 0.45, 0);
+    s.rotation.x = -0.22;
+    g.add(s, mesh(box(0.9, 0.08, 0.34), WOOD_DARK, 0, 0.04, 0.04), mesh(box(0.08, 0.55, 0.06), WOOD_DARK, 0, 0.28, -0.2).rotateX(0.25), mesh(cyl(0.025, 0.025, 0.14, 7), 0xffffff, 0.25, 0.1, 0.16, false).rotateZ(Math.PI / 2));
   } else { // a cuddly bug plushie on a cushion
     g.add(mesh(cyl(0.45, 0.5, 0.18, 14), 0xff9fd0, 0, 0.09, 0));
     const b = toyBug(0x9b5de5, 0.75);

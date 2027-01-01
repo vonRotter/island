@@ -144,6 +144,10 @@ export class Homes {
     const ky = heightAt(KEEP.x, KEEP.z);
     scene.add(mesh(box(0.66, 0.86, 0.1), M.home.ulla, KEEP.x, ky + 3.8, KEEP.z + 2.44, false));
     add('ulla', placeRig(makeDoorRig(1.2, 2.0, 0x8a63c9), scene, KEEP.x, ky, KEEP.z + 2.53), { zzz: new THREE.Vector3(KEEP.x, 9.2, KEEP.z), closed: 'place.keep' });
+    // Asta: the school
+    const sch = map.school;
+    sch.traverse((o) => { if (o.isMesh && o.material === M.win) o.material = M.home.asta; });
+    add('asta', placeRig(makeDoorRig(1.1, 1.8, 0x4c8bd6), sch, 0, 0.35, 2.13), { zzz: new THREE.Vector3(sch.position.x, 6.6, sch.position.z), closed: 'place.school' });
     // Shelby: her shell house on Shell Isle
     const hut = host.isle2.hut;
     hut.add(mesh(box(0.5, 0.4, 0.07), M.home.shelby, 0.95, 1.0, 1.14, false));

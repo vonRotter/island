@@ -14,7 +14,7 @@ import { SHELF } from './build.js';
 export const TROPHIES = [
   'lhLamp', 'banner', 'kite', 'bugPlush',
   'statue', 'coachCup', 'pillowFort', 'townCup',
-  'fishTrophy', 'derbyTrophy', 'puzzleTrophy', 'mineCup', 'tinyBlanket',
+  'fishTrophy', 'derbyTrophy', 'puzzleTrophy', 'mineCup', 'tinyBlanket', 'slate',
 ];
 const TROPHY_SET = new Set(TROPHIES);
 export const isTrophy = (id) => TROPHY_SET.has(id);
@@ -39,6 +39,7 @@ addStrings({
     'shelf.from.statue': 'Mumble, for the burrow. It looks grumpy. That means he likes you.',
     'shelf.from.coachCup': 'Coach Bo, for the power in the Game Hall.',
     'shelf.from.tinyBlanket': 'Ulla, for the loom in the tower. The first thing it ever made here.',
+    'shelf.from.slate': 'Asta, for the school bell. It is you, or a potato.',
     'shelf.from.pillowFort': 'The community house, for the great hall.',
     'shelf.from.townCup': 'Four big jobs of the week from the notice board.',
     'shelf.from.fishTrophy': 'The fishing tournament, for beating Grumbleton.',
@@ -62,6 +63,7 @@ addStrings({
     'shelf.from.statue': 'Mumle, for hiet. Den ser sur ut. Det betyr at han liker deg.',
     'shelf.from.coachCup': 'Trener Bo, for strømmen i Spillhallen.',
     'shelf.from.tinyBlanket': 'Ulla, for veven i tårnet. Det aller første den lagde her.',
+    'shelf.from.slate': 'Asta, for skoleklokka. Det er deg, eller en potet.',
     'shelf.from.pillowFort': 'Samfunnshuset, for storsalen.',
     'shelf.from.townCup': 'Fire store ukesoppdrag fra oppslagstavla.',
     'shelf.from.fishTrophy': 'Fiskekonkurransen, for å slå Grumbleton.',
