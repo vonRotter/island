@@ -201,7 +201,7 @@ export class Feast {
   todayNews() {
     if (this.D.step !== 2) return [];
     const n = this.left.length;
-    return [{ kind: 'rumor', pri: 7, icon: '🍽️', keys: [n > 1 ? 'feast.td' : 'feast.td.sit'], v: { n }, x: AT.x, z: AT.z + 2 }];
+    return [{ kind: 'rumor', pri: 7, icon: '🍽️', keys: [n > 1 ? 'feast.td' : n ? 'feast.td.one' : 'feast.td.sit'], v: { n }, x: AT.x, z: AT.z + 2 }];
   }
 
   mapItems() { return this.D.step === 1 || this.D.step === 2 ? [{ key: 'feast', icon: '🍽️', name: t('feast.map'), x: AT.x, z: AT.z + 1.6 }] : []; }
