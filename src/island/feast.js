@@ -19,7 +19,7 @@ import './texts/feast.js';
 // Nothing hurries: the table stands there until you sit down.
 // Save: S.feast = { step: 0 (not yet) | 1 (set it up) | 2 (ask them) | 3 (it has been), said: { id: 1 }, name: 0-2, day }.
 
-const AT = { x: 10.8, z: 13.8 }; // the lawn south of the square
+const AT = { x: 12.5, z: 32.8 }; // on the grass above the beach (no path of the neighbours' goes through it)
 const LEN = 8;
 const NEED = [['wood', 12], ['wildBerry', 4]];
 const PRIZE = 'feastTable';

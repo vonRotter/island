@@ -6,7 +6,7 @@ import { tp, use, useText, talkTo, listen, solve, toWalk, rawKeys } from './isl.
 
 const page = await open();
 const F = () => island(page, (I, S) => ({ ...S.feast, mode: I.mode, table: I.town.feast.table.visible, asks: I.town.hasNews('hazel'), left: I.town.feast.left.length }));
-const toTable = async () => { await toWalk(page); await tp(page, 10.8, 15.3, 0, -1); await sim(page, 0.3); };
+const toTable = async () => { await toWalk(page); await tp(page, 12.5, 34.3, 0, -1); await sim(page, 0.3); };
 
 await test('not before everything is done: then Aunt Hazel has one thing left on her list', async () => {
   await startIsland(page, { time: at(2027, 4, 13, 10), save: (S) => {
@@ -37,8 +37,14 @@ await test('chairs and something sweet, and then the table stands there', async 
   await toWalk(page);
   const f = await F();
   assert(f.step === 2 && f.table && f.left === 10, JSON.stringify(f));
-  const walk = await island(page, (I) => [I.map.walkable(10.8, 13.8, 0.3, I.walkState), I.map.walkable(10.8, 15.3, 0.3, I.walkState)]);
+  const walk = await island(page, (I) => [I.map.walkable(12.5, 32.8, 0.3, I.walkState), I.map.walkable(12.5, 34.3, 0.3, I.walkState)]);
   assert(!walk[0] && walk[1], `you walk round the table: ${walk}`);
+  const through = await island(page, (I) => { // the neighbours' ways (map.js buildGraph) go past it
+    const N = I.map.nodes, T = I.town.feast.table.position, out = [];
+    N.forEach((a) => a.to.forEach((j) => { for (let k = 0; k <= 1; k += 0.05) { const x = a.x + (N[j].x - a.x) * k - T.x, z = a.z + (N[j].z - a.z) * k - T.z; if (Math.abs(x) < 4.4 && Math.abs(z) < 1) { out.push([a.x, a.z]); break; } } }));
+    return out.length;
+  });
+  assert(!through, `${through} ways through the table`);
 });
 
 await test('ask all ten of them yourself, and bring one dish', async () => {
