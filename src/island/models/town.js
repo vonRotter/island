@@ -244,7 +244,7 @@ export function makeScaffold(w = 3, h = 3.4) {
   x.rotation.z = Math.atan2(h * 0.46, w);
   g.add(x);
   // boards and a bucket at its foot, as wide as it is: you see what stops you
-  for (let i = 0; i < 3; i++) g.add(mesh(box(w + 0.3 - i * 0.16, 0.14, 0.5), i % 2 ? WOOD_DARK : WOOD, i * 0.05, 0.08 + i * 0.15, 0));
+  for (let i = 0; i < 3; i++) g.add(mesh(box(w + 0.36 - i * 0.03, 0.14, 0.64), i % 2 ? WOOD_DARK : WOOD, i * 0.05, 0.08 + i * 0.15, 0));
   g.add(mesh(cyl(0.2, 0.15, 0.3, 10), 0x7a7fa8, w * 0.3, 0.64, 0));
   return g;
 }
