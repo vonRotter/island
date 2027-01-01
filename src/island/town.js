@@ -21,6 +21,7 @@ import { School } from './school.js';
 import { Mend } from './mend.js';
 import { Air } from './air.js';
 import { Voyage } from './voyage.js';
+import { Feast } from './feast.js';
 import { TownPage } from './townpage.js';
 import { makeLadder, makeRoofHole, makeRoofPatch, makeLampBox, makeLongTable } from './models/town.js';
 
@@ -37,6 +38,7 @@ import { makeLadder, makeRoofHole, makeRoofPatch, makeLampBox, makeLongTable } f
 //   (market.js), and a weaver may move into the tower (loom.js) and a teacher into the school (school.js), and you take over
 //   the workshop, where people leave things that need mending (mend.js); and there is a balloon to sew and fly (air.js),
 //   and last of all Grumbleton's ship, which sails with what you have grown (voyage.js).
+//   When all of that is done, you lay the long table for everybody (feast.js).
 //
 // This module holds the first phase, the building sites everything else uses (materials handed in a bit at a time, then
 // a puzzle), and passes the island's hooks on to the parts. It is one of odd.js's parts itself (the same hooks).
@@ -62,10 +64,11 @@ export class Town {
     this.mend = new Mend(host, this);
     this.air = new Air(host, this);
     this.voyage = new Voyage(host, this);
+    this.feast = new Feast(host, this);
     this.camp = new Camp(host, this);
     this.board = new Board(host, this);
     this.page = new TownPage(host, this);
-    this.parts = [this.camp, this.upkeep, this.board, this.market, this.loom, this.school, this.mend, this.air, this.voyage, this.house, this.mine];
+    this.parts = [this.camp, this.upkeep, this.board, this.market, this.loom, this.school, this.mend, this.air, this.voyage, this.feast, this.house, this.mine];
     this.scene = null; // the arrival or the dinner while it plays
     this.build();
     if (!host.save.intro) this.setWelcome();
@@ -461,10 +464,10 @@ export class Town {
 
   talk(n, done) {
     if (this.camp.talk(n, done) || this.board.talk(n, done)) return true; // (what you carry for them comes before what they ask)
-    return this.loom.talk(n, done) || this.mend.talk(n, done) || this.air.talk(n, done) || this.voyage.talk(n, done) || this.market.talk(n, done);
+    return this.feast.talk(n, done) || this.loom.talk(n, done) || this.mend.talk(n, done) || this.air.talk(n, done) || this.voyage.talk(n, done) || this.market.talk(n, done);
   }
 
-  hasNews(id) { return this.camp.hasNews(id) || this.loom.hasNews(id) || this.mend.hasNews(id) || this.air.hasNews(id) || this.voyage.hasNews(id) || this.market.hasNews(id) || this.board.hasNews(id); }
+  hasNews(id) { return this.camp.hasNews(id) || this.loom.hasNews(id) || this.mend.hasNews(id) || this.air.hasNews(id) || this.voyage.hasNews(id) || this.feast.hasNews(id) || this.market.hasNews(id) || this.board.hasNews(id); }
 
   mapItems() {
     const out = this.host.story.mapItems().concat(this.parts.flatMap((p) => p.mapItems?.() || []));
@@ -487,7 +490,7 @@ export class Town {
   }
 
   /** ...and the lines that come further down: what you have taken on yourself. */
-  jobs() { return [...this.loom.tasks(), ...this.school.tasks(), ...this.mend.tasks(), ...this.air.tasks(), ...this.voyage.tasks(), ...this.market.tasks(), ...this.board.tasks(), ...this.house.tasks()]; }
+  jobs() { return [...this.loom.tasks(), ...this.school.tasks(), ...this.mend.tasks(), ...this.air.tasks(), ...this.voyage.tasks(), ...this.feast.tasks(), ...this.market.tasks(), ...this.board.tasks(), ...this.house.tasks()]; }
 
   /** Where a newcomer in the camp is now (talk.js scheduleNpc), or null. */
   schedule(id, at) { return this.camp.schedule(id, at); }

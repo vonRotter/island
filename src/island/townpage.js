@@ -23,6 +23,7 @@ export class TownPage {
     if (town.mend.open) out.push(['🔧', t('page.mend', { n: town.mend.n, m: town.mend.total }), town.mend.n > 0]);
     if (town.air.open) out.push(['🎈', t('page.air', { n: town.air.n, m: town.air.total }), town.air.n > 0]);
     if (town.voyage.open) out.push(['⛵', t('page.sail', { n: town.voyage.n, c: Object.keys(town.voyage.D.crew).length }), town.voyage.n > 0]);
+    if (town.feast.done) out.push(['🍽️', t('page.feast', { title: t(`feast.name.${town.feast.D.name}`) }), true]);
     out.push(['🏘️', t('page.weeks', { n: T.board.weeks }), T.board.weeks > 0], ['📌', t('page.jobs', { n: T.board.done }), T.board.done > 0], ['🔨', t('page.mended', { n: T.broke.n }), T.broke.n > 0]);
     return out;
   }

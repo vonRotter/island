@@ -213,7 +213,7 @@ export function makeLongTable(len = 5) {
   const g = new THREE.Group();
   g.add(mesh(box(len, 0.1, 1.15), WOOD, 0, 0.78, 0), mesh(box(len + 0.04, 0.03, 0.62), 0xfff6e4, 0, 0.845, 0, false));
   for (const s of [-1, 1]) for (const z of [-0.42, 0.42]) g.add(mesh(box(0.12, 0.75, 0.12), WOOD_DARK, s * (len / 2 - 0.25), 0.38, z));
-  const n = 5;
+  const n = Math.round(len);
   for (let i = 0; i < n; i++) {
     const x = (i - (n - 1) / 2) * (len / n);
     for (const z of [-0.36, 0.36]) g.add(mesh(cyl(0.17, 0.14, 0.03, 14), 0xffffff, x, 0.86, z, false), mesh(cyl(0.05, 0.045, 0.12, 8), 0x9fdcff, x + 0.24, 0.9, z, false));
@@ -225,6 +225,10 @@ export function makeLongTable(len = 5) {
   const bread = mesh(sph(0.16, 10, 8), 0xc98a4a, -1.45, 0.93, 0); bread.scale.set(1.7, 0.7, 0.8); g.add(bread);
   g.add(mesh(cyl(0.09, 0.12, 0.24, 10), 0xffffff, 1.45, 0.97, 0));
   for (let i = 0; i < 5; i++) g.add(mesh(sph(0.07, 8, 6), [0xff7eb6, 0xffd23f, 0x9b82ff, 0xff7a59, 0xffffff][i], 1.45 + Math.cos(i * 1.26) * 0.1, 1.17 + (i % 2) * 0.05, Math.sin(i * 1.26) * 0.1, false));
+  if (len > 6) for (const s of [-1, 1]) { // a big one: two more pies, soup and a cabbage each way
+    g.add(mesh(cyl(0.24, 0.19, 0.1, 16), 0xe2b06a, s * 2.7, 0.91, 0), mesh(cyl(0.2, 0.2, 0.03, 16), s > 0 ? 0xd94a6a : 0x7a4fb0, s * 2.7, 0.97, 0, false));
+    g.add(mesh(cyl(0.24, 0.15, 0.16, 14), 0xffffff, s * 3.45, 0.94, 0), mesh(cyl(0.21, 0.21, 0.02, 14), s > 0 ? 0xff9f4a : 0x9cc957, s * 3.45, 1.02, 0, false));
+  }
   const candles = [];
   for (const x of [-2.0, 0, 2.0]) { g.add(mesh(cyl(0.035, 0.035, 0.2, 6), 0xfff6e4, x, 0.95, 0, false)); const f = mesh(cone(0.045, 0.14, 6), basic(0xffd27a), x, 1.12, 0, false); g.add(f); candles.push(f); }
   g.userData.candles = candles;

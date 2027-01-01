@@ -11,6 +11,7 @@ import { makeDeco3, DECO3, makeSprinkler, makeScarecrow } from './models/seasons
 import { makeDeco4, DECO4 } from './models/lighthouse.js';
 import { makeDeco5, DECO5 } from './models/workshop.js';
 import { makeSouvenir, SOUVENIRS } from './models/voyage.js';
+import { makeLongTable } from './models/town.js';
 import { makeDeco7, DECO7, makeShell } from './models/crabs.js';
 import { SHELLS, CRAFT_SHELLS, isShell } from './crabdata.js';
 import { makeDeco9, DECO9 } from './models/play.js';
@@ -55,7 +56,7 @@ export const INSIDE_ONLY = new Set(['bed', 'table', 'chair', 'rug', 'shelf', 'qu
 export const ANYWHERE = new Set(['plant', 'bottle', 'lantern', 'spyglass', 'snowGlobe', 'starLamp', 'moonrock', 'crystalLamp', 'goldShell', 'scope', 'shipWheel',
   'ribbon', 'paperLantern', 'robotToy', 'rubberDuck', 'cloudJar', 'musicBox', 'balloonModel', 'starJar', 'starGlobe', 'crabPlush', 'shellChime', 'glowShroom', 'pumpkinLamp', 'rocket',
   'minerLamp', 'sleepyLantern', 'bellChime', 'shipBottle', 'blockTower', 'acornLamp', 'wormPlush', 'spaceRock',
-  'tinyBells', 'gearClock', 'sporeLamp', 'mossCharm', 'teaSet', 'pebbleTower', 'wizardHat', 'whaleKite', 'clubPin', 'ballotBox', 'lemonTree', 'iceLamp']);
+  'tinyBells', 'gearClock', 'sporeLamp', 'mossCharm', 'teaSet', 'pebbleTower', 'wizardHat', 'whaleKite', 'clubPin', 'ballotBox', 'lemonTree', 'iceLamp', 'feastTable']);
 /** Can this piece go inside the cottage (indoors) or in the yard (!indoors)? */
 export const fitsHere = (id, indoors) => (indoors ? INSIDE_ONLY.has(id) || ANYWHERE.has(id) : !INSIDE_ONLY.has(id));
 
@@ -235,6 +236,7 @@ export class Builder {
     if (DECO3.has(id)) return makeDeco3(id, this.host.M);
     if (DECO4.has(id)) return makeDeco4(id, this.host.M);
     if (DECO5.has(id)) return makeDeco5(id);
+    if (id === 'feastTable') { const g = makeLongTable(3.4); g.scale.setScalar(0.62); return g; } // (feast.js)
     if (SOUVENIRS.has(id)) return makeSouvenir(id); // from the three harbours (voyage.js)
     if (DECO9.has(id)) return makeDeco9(id); // (hidden-area and surprise keepsakes: they showed as a plain gem)
     if (DECO10.has(id)) return makeDeco10(id); // the puzzle prizes and the puzzle trophy (puzzles.js)

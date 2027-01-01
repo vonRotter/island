@@ -53,7 +53,8 @@ npm test         # every test in headless Chromium; npm test -- save strings for
   the lawn with your own stall; `loom.js` the weaver, your clothes, and the scarves you give away; `school.js` the
   teacher and the lessons the neighbours hold; `mend.js` the workshop, where you take things apart and put them together; `air.js` the
   balloon, its winds, and what people only say far out at sea; `voyage.js` Grumbleton's
-  ship, its cargo, and who goes along; `work.js` which game a piece of work is.
+  ship, its cargo, and who goes along; `feast.js` the long table, when
+  everything is done; `work.js` which game a piece of work is.
 - `src/arcade/` is the Game Hall's nine games and what they have in common.
 - Time follows the clock. Tests move it with `window.__islandTimeOffset` (milliseconds; `setTime` in `tests/helper.mjs`).
 
