@@ -1,7 +1,7 @@
 import { t, tFor, cap } from '../core/i18n.js';
 import { esc } from '../core/ui.js';
 import { say as speak } from '../core/voice.js';
-import { NPCS, NPC_IDS, npcState, heartsOf, scheduleNow, makeNpcModel, MAX_HEARTS } from './npcs.js';
+import { NPCS, NPC_IDS, npcState, heartsOf, scheduleNow, MAX_HEARTS } from './npcs.js';
 import { BIRTHDAYS } from './calendar.js';
 import { ITEMS, icon } from './items.js';
 import { heartsHtml } from './hud.js';
@@ -178,7 +178,7 @@ export class FriendsBook {
   }
 
   picture(id) {
-    return thumb(this.host.game.renderer, `npc:${id}`, () => makeNpcModel(id).group, { ry: -0.35 });
+    return thumb(this.host.game.renderer, `npc:${this.host.town.loom.npcKey(id)}`, () => this.host.town.loom.npcModel(id).group, { ry: -0.35 });
   }
 
   giftList(id, taste) {

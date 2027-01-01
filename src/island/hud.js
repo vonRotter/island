@@ -61,6 +61,7 @@ const CSS = `
 .isl-row.on { background: #ffd84a; box-shadow: 0 3px 0 rgba(43,35,64,.18); }
 .isl-row small { opacity: .65; font-size: .78em; }
 .isl-row .p { display: flex; align-items: center; gap: 4px; font-weight: 700; }
+.loom-need svg { width: 1.7em; height: 1.7em; }
 .isl-row .p svg { width: 1.2em; height: 1.2em; }
 .isl-foot { text-align: center; margin-top: 10px; opacity: .8; font-size: clamp(12px, 1.15vw, 17px); }
 .isl-loggrid { display: grid; grid-template-columns: repeat(8, 1fr); gap: 6px; }

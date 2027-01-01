@@ -8,7 +8,7 @@ import { RECIPES, RECIPE_IDS, matches, isRiverFish } from './sea.js';
 import { count, give, take, hourOf } from './save.js';
 import { CAFE, heightAt } from './map.js';
 import { makeCafeBoards, makeCafeOpen, makeCafeTable, mesh, box } from './models/island.js';
-import { npcState, makeNpcModel } from './npcs.js';
+import { npcState } from './npcs.js';
 import { Gull } from './gulls.js';
 import { timingScale } from '../core/assist.js';
 import './texts/sea.js';
@@ -320,7 +320,7 @@ export class Cafe {
     if (regular || (friends.length && Math.random() < 0.65)) {
       who = regular || friends[Math.floor(Math.random() * friends.length)];
       (sv.came ||= new Set()).add(who);
-      model = makeNpcModel(who);
+      model = host.town.loom.npcModel(who);
       const real = host.npc(who);
       real.model.group.visible = false;
       real.away = true;

@@ -3,7 +3,7 @@ import { t, getLang } from '../core/i18n.js';
 import { esc } from '../core/ui.js';
 import { now, hourOf, count, give, take } from './save.js';
 import { rareEventOn } from './calendar.js';
-import { dayKey, dayRand, birthdayOf, festivalOn, rainyOn, monthDays, seasonOf, SEASONS, SEASON_ICON, SEASON_FEST } from './calendar.js';
+import { dayKey, dayRand, birthdayOf, festivalOn, rainyOn, monthDays, seasonOf, marketOn, SEASONS, SEASON_ICON, SEASON_FEST } from './calendar.js';
 import { wetEnd } from './farm.js';
 import { CROP_IDS, inSeason, isHardy } from './items.js';
 import { npcState, heartsOf } from './npcs.js';
@@ -361,7 +361,7 @@ export class Seasons {
     const head = t('isl.cal.days').split(',').map((d) => `<div class="isl-calh">${esc(d)}</div>`).join('');
     const blanks = '<div></div>'.repeat(md.first);
     const cells = md.days.map((d) => {
-      const marks = [d.festival ? `<i class="f">${esc(t(`isl.fest.${d.festival}`))}</i>` : '', d.bday && lives(this.S, d.bday) ? `<i class="b">🎂 ${esc(t(`isl.npc.${d.bday}`))}</i>` : '', d.rain ? `<i class="r">${d.season === 'winter' ? '❄' : '☂'}</i>` : ''].join('');
+      const marks = [d.festival ? `<i class="f">${esc(t(`isl.fest.${d.festival}`))}</i>` : '', host.town.market.built && marketOn(d.at) ? '<i class="b">🧺</i>' : '', d.bday && lives(this.S, d.bday) ? `<i class="b">🎂 ${esc(t(`isl.npc.${d.bday}`))}</i>` : '', d.rain ? `<i class="r">${d.season === 'winter' ? '❄' : '☂'}</i>` : ''].join('');
       // every week has its season: the days get its color, Mondays its icon
       const dow = (md.first + d.day - 1) % 7;
       // the day of the Lamp Festival (milestone B4)
@@ -369,7 +369,7 @@ export class Seasons {
       return `<div class="isl-cald ${d.today ? 'on' : ''}" style="background:${SEASON_CSS[d.season]}"><b>${d.day}${dow === 0 || d.day === 1 ? ` <small>${SEASON_ICON[d.season]}</small>` : ''}</b>${lamp}${marks}</div>`;
     }).join('');
     const today = md.days.find((d) => d.today);
-    const sub = [this.seasonText(), today.festival ? t(`isl.fest.${today.festival}`) : '', today.bday && lives(this.S, today.bday) ? t('isl.cal.bday', { name: t(`isl.npc.${today.bday}`) }) : '', today.rain ? t(today.season === 'winter' ? 'isl.cal.snow' : 'isl.cal.rain') : ''].filter(Boolean).join(' · ');
+    const sub = [this.seasonText(), today.festival ? t(`isl.fest.${today.festival}`) : '', today.bday && lives(this.S, today.bday) ? t('isl.cal.bday', { name: t(`isl.npc.${today.bday}`) }) : '', host.town.market.today ? t('market.cal') : '', today.rain ? t(today.season === 'winter' ? 'isl.cal.snow' : 'isl.cal.rain') : ''].filter(Boolean).join(' · ');
     const story = host.story?.calendarLine() || ''; // the lighthouse story's chapter (milestone B4)
     const legend = SEASONS.map((sn) => `<span style="background:${SEASON_CSS[sn]};border-radius:999px;padding:1px 10px;margin:0 3px">${SEASON_ICON[sn]} ${esc(t(`isl.season.${sn}`))} · ${esc(t(`isl.fest.${SEASON_FEST[sn]}`))}</span>`).join('');
     host.hud.setPanel(`<h2>${esc(t('isl.cal.title'))} <small style="font-size:.5em;opacity:.7">${esc(title)}</small></h2>

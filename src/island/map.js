@@ -129,6 +129,7 @@ export const HOME_DOORS = {
   hoot: { spot: { x: 26, z: 1.1 } }, // the museum
   shelby: { spot: { x: 6.5, z: 189.5 } }, // her shell house on Shell Isle
   coach: { spot: { x: HALL.x - 6.4, z: HALL.z - 0.6 } }, // Coach Bo: a little door on the game hall's west wall
+  ulla: { spot: { x: -45, z: 11.0 } }, // the weaver's tower
 };
 
 // Named spots for NPC routines and props.
@@ -143,6 +144,7 @@ export const SPOTS = {
   meadow: { x: 47, z: -11 },
   beachDay: { x: 16.5, z: 39.6 },
   museumDoor: { x: 23.4, z: 1.2 },
+  towerYard: { x: -48.2, z: 12.6 }, plazaUlla: { x: 5.9, z: -3.2 }, // Ulla by the loom, and for a chat in the middle of the day
   hallCoach: { x: HALL.x - 3.4, z: HALL.z + 3.0 }, // Coach Bo by the game hall's open front
   ...ISLE2_SPOTS,
 };
@@ -1213,7 +1215,7 @@ export class IslandMap {
   // ---------- NPC walking graph ----------
 
   buildGraph() {
-    const nodes = [];
+    const nodes = [], keep = this.places.find((p) => p.id === 'keep');
     const near = (x, z) => nodes.findIndex((n) => Math.hypot(n.x - x, n.z - z) < 1.6);
     const add = (x, z) => {
       let i = near(x, z);
@@ -1223,21 +1225,28 @@ export class IslandMap {
     for (const pts of this.pathPts) {
       let prev = -1;
       for (let i = 0; i < pts.length; i += 3) {
+        if (Math.hypot(pts[i].x - keep.x, pts[i].z - keep.z) < 3) { prev = -1; continue; } // (the road goes in under the tower's foot)
         const k = add(pts[i].x, pts[i].z);
         if (prev >= 0 && prev !== k) { nodes[prev].to.add(k); nodes[k].to.add(prev); }
         prev = k;
       }
       const last = add(pts[pts.length - 1].x, pts[pts.length - 1].z);
-      if (prev !== last) { nodes[prev].to.add(last); nodes[last].to.add(prev); }
+      if (prev >= 0 && prev !== last) { nodes[prev].to.add(last); nodes[last].to.add(prev); }
     }
     // join paths whose ends touch other paths
     for (let i = 0; i < nodes.length; i++) for (let j = i + 1; j < nodes.length; j++) {
       if (Math.hypot(nodes[i].x - nodes[j].x, nodes[i].z - nodes[j].z) < 2.4) { nodes[i].to.add(j); nodes[j].to.add(i); }
     }
+    // over the bridge, and round the fountain: the roads end at the edge of the square
+    const link = (...pts) => pts.map(([x, z]) => add(x, z)).forEach((k, i, all) => { if (i) { nodes[k].to.add(all[i - 1]); nodes[all[i - 1]].to.add(k); } });
+    link([BRIDGE.x + 5.6, -19.2], [BRIDGE.x - 5.6, -19.2]);
+    link([5.5, -7.2], [4.0, -2.4], [3.8, 1.8], [9.4, 3.2], [12.3, 4.0], [16.8, -0.4], [18.5, -6], [17.5, -9.5], [12, -9], [7, -8.6], [5.5, -7.2]);
+    link([7, -8.6], [7, -11]);
+    link([-42, 4], [-41.3, 7.6], [-42.4, 11.2], [-45, 11.4]);
     this.nodes = nodes;
   }
 
-  nearestNode(x, z, eastOnly = true) {
+  nearestNode(x, z, eastOnly) {
     let best = 0, bd = Infinity;
     this.nodes.forEach((n, i) => {
       if (eastOnly && n.x < -20) return;
@@ -1249,7 +1258,8 @@ export class IslandMap {
 
   /** Waypoints from (x, z) to target along the paths (breadth-first by distance). */
   route(x, z, tx, tz) {
-    const a = this.nearestNode(x, z), b = this.nearestNode(tx, tz);
+    const east = x > -20 && tx > -20; // (only those who live over the river cross it)
+    const a = this.nearestNode(x, z, east), b = this.nearestNode(tx, tz, east);
     if (Math.hypot(tx - x, tz - z) < 6) return [{ x: tx, z: tz }];
     const dist = new Map([[a, 0]]), prev = new Map();
     const open = [a];
@@ -1258,7 +1268,7 @@ export class IslandMap {
       const i = open.shift();
       if (i === b) break;
       for (const j of this.nodes[i].to) {
-        if (this.nodes[j].x < -20) continue;
+        if (east && this.nodes[j].x < -20) continue;
         const d = dist.get(i) + Math.hypot(this.nodes[i].x - this.nodes[j].x, this.nodes[i].z - this.nodes[j].z);
         if (d < (dist.get(j) ?? Infinity)) { dist.set(j, d); prev.set(j, i); open.push(j); }
       }

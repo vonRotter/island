@@ -7,9 +7,10 @@ import { dayIndex } from './calendar.js';
 import { PLACES, PAD, HOME_DOORS, heightAt } from './map.js';
 import { itemName, PARTY } from './common.js';
 import { nameList } from '../core/names.js';
-import { NEWCOMERS } from './residents.js';
+import { NEWCOMERS, OVER_RIVER } from './residents.js';
 import { EmberPup } from './emberpup.js';
 import { makeLostThing } from './models/play.js';
+import { makeThread } from './models/wear.js';
 import { makeCampTent, makeCampFire, makeLogSeat, makeLuggage, makeBoards, makeRocketCrates, makeRunFlag } from './models/town.js';
 
 // The travellers' camp on the meadow: whoever comes with the ferry stays here first (one at a time). Nobody is a stranger
@@ -36,6 +37,7 @@ export const ERRANDS = {
   hoot: { kind: 'bring', need: [['wood', 3]] },
   coach: { kind: 'run' },
   mumble: { kind: 'bring', need: [['wildBerry', 2]] },
+  ulla: { kind: 'find', thing: 'yarn', x: 15.5, z: 33, thread: [[38.2, 11.6], [37, 15], [33, 19], [27, 19.5], [24, 24], [19, 27], [15.8, 32.8]] },
 };
 /** Their home: what it takes, the puzzle, and where you work. deco: what they give you. */
 export const HOMES = {
@@ -43,6 +45,7 @@ export const HOMES = {
   hoot: { need: [['wood', 10]], game: 'crates', lv: 1, x: HOME_DOORS.hoot.spot.x, z: HOME_DOORS.hoot.spot.z, deco: 'bugPlush' },
   coach: { need: [['wood', 8], ['carrot', 2]], game: 'lights', lv: 1, x: HOME_DOORS.coach.spot.x, z: HOME_DOORS.coach.spot.z, deco: 'coachCup' },
   mumble: { need: [['wood', 6], ['radish', 4]], game: 'snake', lv: 0, x: HOME_DOORS.mumble.spot.x, z: HOME_DOORS.mumble.spot.z, deco: 'statue' },
+  ulla: { need: [['wood', 10], ['wildBerry', 3]], game: 'maze', lv: 2, x: HOME_DOORS.ulla.spot.x, z: HOME_DOORS.ulla.spot.z, deco: 'tinyBlanket' },
 };
 /** Coach Bo's run: flags round the meadow (in order), then back to him. */
 const COURSE = [[29.2, 10.4], [24.6, 12.6], [20.4, 9.8], [25.6, 7.6], [30.8, 12.2]];
@@ -66,7 +69,7 @@ export class Camp {
     map.addKeepOut(C.x, C.z + 0.5, 4.6, 'the camp');
     this.pup = new EmberPup(host, { x: C.x - 3.6, z: C.z - 1.6 });
     // the places that wait for somebody: boards over the doors, crates on the launch pad
-    this.boards = { hoot: this.boardUp('hoot', 1.5, 2.0), coach: this.boardUp('coach', 0.9, 1.5) };
+    this.boards = { hoot: this.boardUp('hoot', 1.5, 2.0), coach: this.boardUp('coach', 0.9, 1.5), ulla: this.boardUp('ulla', 1.3, 2.0) };
     this.crates = add(makeRocketCrates(), PAD.x, PAD.z);
     this.crates.position.y = host.map.pad.position.y + 0.35;
     this.flags = COURSE.map(([x, z]) => { const f = add(makeRunFlag(), x, z); f.visible = false; return f; });
@@ -128,7 +131,11 @@ export class Camp {
       this.thing = makeLostThing(E.thing);
       this.thing.position.set(E.x, heightAt(E.x, E.z), E.z);
       this.host.scene.add(this.thing);
-    } else if (!on && this.thing) { this.thing.removeFromParent(); this.thing = null; }
+      if (E.thread) { this.thread = makeThread(E.thread); this.host.scene.add(this.thread); }
+    } else if (!on && this.thing) {
+      this.thing.removeFromParent(); this.thing = null;
+      this.thread?.removeFromParent(); this.thread = null;
+    }
   }
 
   /** Put the newcomer where they are at this hour (when the island loads). */
@@ -153,7 +160,7 @@ export class Camp {
   get letters() {
     const T = this.town.T;
     if (!this.town.open || this.c || dayIndex() <= T.last) return [];
-    return NEWCOMERS.filter((id) => !this.town.lives(id)).slice(0, 2);
+    return NEWCOMERS.filter((id) => !this.town.lives(id) && (!OVER_RIVER.includes(id) || this.host.save.unlocks.bridge)).slice(0, 2);
   }
 
   /** You said yes to one of them: the ferry brings them. */

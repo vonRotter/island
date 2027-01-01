@@ -53,7 +53,7 @@ export class EmberPup {
   get name() { const n = this.P.name; return n < 0 ? t('pup.any') : t(`pup.name.${n}`); }
   /** The stones that glow: one for each newcomer who settled (the last one brings the golden tail). */
   get lit() { return STONES.slice(0, NEWCOMERS.filter((id) => lives(this.host.save, id)).length); }
-  get golden() { return NEWCOMERS.every((id) => lives(this.host.save, id)); }
+  get golden() { return NEWCOMERS.filter((id) => lives(this.host.save, id)).length >= 4; }
   get friend() { return this.P.pts >= FRIEND; }
   night(h = this.host.forceHour ?? hourOf()) { return h >= NIGHT[0] || h < NIGHT[1]; }
 

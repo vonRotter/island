@@ -266,8 +266,7 @@ export function makeKeepTower(M) {
   const pil = [0xff9fd0, 0x8fd8ff, 0xffe47a, 0x9ff0c8];
   for (let i = 0; i < 4; i++) {
     const p = mesh(sph(0.45, 12, 8), pil[i], -2.2 + (i % 2) * 0.6, 0.3 + Math.floor(i / 2) * 0.45, 2.3 - (i % 2) * 0.3);
-    p.scale.set(1.3, 0.5, 0.9);
-    g.add(p);
+    g.add(p); // (balls of yarn)
   }
   g.add(mesh(cyl(0.04, 0.04, 2, 4), WOOD_DARK, 1.6, 7.0, 0));
   g.add(mesh(box(0.9, 0.5, 0.03), 0xff9fd0, 2.05, 7.7, 0));

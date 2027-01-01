@@ -58,7 +58,7 @@ export async function talkTo(page, id, picks = []) {
     n.sleep = n.inside = false; n.doorAnim = null; n.x = P.x + 1; n.z = P.z; n.route = [];
     I.talkTo(n);
   }, id);
-  await listen(page, picks);
+  return listen(page, picks);
 }
 
 /** Go through a dialog to its end: picks are the choices, in order (then the first one). Returns the text keys said. */

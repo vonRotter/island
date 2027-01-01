@@ -253,6 +253,9 @@ export function freeDay(ms = now()) {
   return !festivalOn(ms) && !surpriseOn(ms) && !rareEventOn(ms);
 }
 
+/** Is it market day (market.js)? Sundays and Wednesdays, but not during a festival. */
+export const marketOn = (at) => [0, 3].includes(new Date(at).getDay()) && !festivalOn(at);
+
 /** The days of a month with their events, for the calendar board. */
 export function monthDays(ms = now()) {
   const d = new Date(ms);
@@ -263,7 +266,7 @@ export function monthDays(ms = now()) {
   for (let i = 1; i <= days; i++) {
     const t = new Date(y, m, i, 12).getTime();
     const bday = Object.keys(BIRTHDAYS).find((n) => birthdayOf(n, t));
-    out.push({ day: i, festival: festivalOn(t), rain: rainyOn(t), bday, today: i === d.getDate(), season: seasonOf(t) });
+    out.push({ day: i, at: t, festival: festivalOn(t), rain: rainyOn(t), bday, today: i === d.getDate(), season: seasonOf(t) });
   }
   return { first, days: out, month: m, year: y };
 }

@@ -14,6 +14,8 @@ import { Upkeep } from './upkeep.js';
 import { Board } from './board.js';
 import { House } from './house.js';
 import { Mine } from './mine.js';
+import { Market } from './market.js';
+import { Loom } from './loom.js';
 import { TownPage } from './townpage.js';
 import { makeLadder, makeRoofHole, makeRoofPatch, makeLampBox, makeLongTable } from './models/town.js';
 
@@ -26,7 +28,8 @@ import { makeLadder, makeRoofHole, makeRoofPatch, makeLampBox, makeLongTable } f
 //   Phase 1, you are a neighbour. Letters come from people who want to move here: you choose who, they stay in the
 //   camp until you know each other and they have a home (camp.js). Things break and stay broken until somebody mends them
 //   (upkeep.js). The notice board has a few jobs a day and one that runs all week (board.js). The community house over the
-//   river is put in order room by room (house.js), and the old mine goes deeper (mine.js).
+//   river is put in order room by room (house.js), the old mine goes deeper (mine.js), there is a market on the lawn
+//   (market.js), and a weaver may move into the tower (loom.js).
 //
 // This module holds the first phase, the building sites everything else uses (materials handed in a bit at a time, then
 // a puzzle), and passes the island's hooks on to the parts. It is one of odd.js's parts itself (the same hooks).
@@ -46,10 +49,12 @@ export class Town {
     this.upkeep = new Upkeep(host, this);
     this.house = new House(host, this);
     this.mine = new Mine(host, this);
+    this.market = new Market(host, this);
+    this.loom = new Loom(host, this);
     this.camp = new Camp(host, this);
     this.board = new Board(host, this);
     this.page = new TownPage(host, this);
-    this.parts = [this.camp, this.upkeep, this.board, this.house, this.mine];
+    this.parts = [this.camp, this.upkeep, this.board, this.market, this.loom, this.house, this.mine];
     this.scene = null; // the arrival or the dinner while it plays
     this.build();
     if (!host.save.intro) this.setWelcome();
@@ -399,6 +404,7 @@ export class Town {
   place(pl, P, out, nm) {
     if (this.house.id === pl.id && this.house.place(out, nm)) return;
     if (pl.id === 'mine' && this.mine.place(out, nm)) return;
+    if (pl.id === 'keep' && this.loom.place(out, nm)) return;
     if (pl.id === 'lighthouse' || pl.id === 'hill') return; // (their own things: story.js, hops.js, games.js)
     const key = `place.${pl.id}.${pl.id === 'burrow' && this.lives('mumble') ? 'open' : 'sign'}`;
     out.b = { text: `${nm('isl.h.sign')} · ${this.host.placeName(pl)}`, fn: () => this.host.say([{ key }]) };
@@ -409,7 +415,8 @@ export class Town {
     if (pl.id === 'castle') return this.house.info();
     if (pl.id === 'mine') return this.mine.info();
     if (pl.id === 'camp') return this.camp.info();
-    if (pl.id === 'garage' || pl.id === 'school' || pl.id === 'keep') return t('town.closed');
+    if (pl.id === 'keep') return this.loom.info();
+    if (pl.id === 'garage' || pl.id === 'school') return t('town.closed');
     return '';
   }
 
@@ -426,10 +433,10 @@ export class Town {
 
   talk(n, done) {
     if (this.camp.talk(n, done)) return true;
-    return this.board.talk(n, done);
+    return this.loom.talk(n, done) || this.market.talk(n, done) || this.board.talk(n, done);
   }
 
-  hasNews(id) { return this.camp.hasNews(id) || this.board.hasNews(id); }
+  hasNews(id) { return this.camp.hasNews(id) || this.loom.hasNews(id) || this.market.hasNews(id) || this.board.hasNews(id); }
 
   mapItems() {
     const out = this.host.story.mapItems().concat(this.parts.flatMap((p) => p.mapItems?.() || []));
@@ -452,10 +459,12 @@ export class Town {
   }
 
   /** ...and the lines that come further down: what you have taken on yourself. */
-  jobs() { return [...this.board.tasks(), ...this.house.tasks()]; }
+  jobs() { return [...this.loom.tasks(), ...this.market.tasks(), ...this.board.tasks(), ...this.house.tasks()]; }
 
-  /** Where a newcomer in the camp is now (talk.js scheduleNpc), or null: their usual day. */
+  /** Where a newcomer in the camp is now (talk.js scheduleNpc), or null. */
   schedule(id, at) { return this.camp.schedule(id, at); }
+  /** ...and where everybody is on a market day; null: their usual day. */
+  gathering(id, at) { return this.market.schedule(id, at); }
 
   update(dt) {
     const host = this.host, P = host.player;

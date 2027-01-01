@@ -74,7 +74,7 @@ export function makeGarage(M) {
 
 // ---------- decorations ----------
 
-export const DECO5 = new Set(['bugPlush', 'pillowFort']);
+export const DECO5 = new Set(['bugPlush', 'pillowFort', 'tinyBlanket']);
 
 export function makeDeco5(id) {
   const g = new THREE.Group();
@@ -90,6 +90,10 @@ export function makeDeco5(id) {
     }
     g.add(mesh(cone(0.85, 0.5, 8), 0xff5d73, 0, 0.75, 0));
     g.add(mesh(cyl(0.02, 0.02, 0.5, 5), INK, 0, 1.2, 0, false), mesh(box(0.26, 0.16, 0.02), 0xffd23f, 0.13, 1.36, 0, false));
+  } else if (id === 'tinyBlanket') { // the first cloth off the loom, folded over a little rail
+    for (const s of [-1, 1]) g.add(mesh(cyl(0.05, 0.05, 0.9, 7), WOOD_DARK, s * 0.55, 0.45, 0), mesh(box(0.12, 0.08, 0.6), WOOD_DARK, s * 0.55, 0.04, 0));
+    g.add(mesh(cyl(0.045, 0.045, 1.2, 7), WOOD, 0, 0.88, 0).rotateZ(Math.PI / 2));
+    [0xe8433a, 0xffd23f, 0x4fae5a, 0x3f8fe0, 0x8a5cc8, 0xff8fc0].forEach((c, i) => { for (const s of [-1, 1]) g.add(mesh(box(0.15, 0.62, 0.05), c, -0.375 + i * 0.15, 0.6, s * 0.09, false)); g.add(mesh(box(0.15, 0.05, 0.22), c, -0.375 + i * 0.15, 0.93, 0, false)); });
   } else { // a cuddly bug plushie on a cushion
     g.add(mesh(cyl(0.45, 0.5, 0.18, 14), 0xff9fd0, 0, 0.09, 0));
     const b = toyBug(0x9b5de5, 0.75);

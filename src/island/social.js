@@ -32,7 +32,7 @@ import { residents } from './residents.js';
 const CLUB_DOOR = { x: -4, z: 24 }, GUARD = { x: -5.6, z: 25.4 };
 const BALLOT = { x: 16.6, z: -7.6 };
 // the island vote's voters (and yours); a villager with this many hearts or more votes like you
-const VOTERS = ['hazel', 'grumbleton', 'rosa', 'bram', 'pip', 'mumble', 'hoot', 'coach'];
+const VOTERS = ['hazel', 'grumbleton', 'rosa', 'bram', 'pip', 'mumble', 'hoot', 'coach', 'ulla'];
 const ELECTION_FRIEND = 3;
 const PASSWORDS = [
   { word: 'pancake', clues: { hazel: 1, rosa: 2, bram: 3 } },

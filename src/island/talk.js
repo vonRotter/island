@@ -17,13 +17,13 @@ export class Talk {
   scheduleNpc(n, at) {
     if (n.talking || n.intro || n.busy || n.doorAnim) return;
     if (n.gone) return; // (does not live here yet: town.js)
-    const s = this.town?.schedule(n.id, at) || this.village?.schedule(n.id, at) || scheduleNow(n.id, at, this.save); // (a drama's big moment, a building site)
+    const s = this.town?.schedule(n.id, at) || this.village?.schedule(n.id, at) || this.town?.gathering(n.id, at) || scheduleNow(n.id, at, this.save); // (a drama's big moment, a building site)
     n.sleep = s.sleep;
     n.wantIn = s.inside; // at home (homes.js): updateNpcs walks them in through the door
     n.wantSpot = s.spot;
     let tx = s.spot.x, tz = s.spot.z;
     // between the islands (Shelby's weekend visits): hop over instead of walking on the sea
-    if (Math.hypot(tx - n.x, tz - n.z) > 60) {
+    if (Math.abs(tz - n.z) > 100) {
       n.x = tx; n.z = tz; n.route = []; n.wanderAt = null; n.spotName = s.name;
       if (s.inside) this.homes.putInside(n);
       else this.puffs.burst(new THREE.Vector3(n.x, 0.8, n.z), 0xffffff, { count: 10, speed: 3, size: 0.35 });
@@ -266,7 +266,7 @@ export class Talk {
     }
     if (!st.met) { st.met = true; lines.push(L('meet')); }
     if (bday) lines.push(bday);
-    const seen = this.village.reactLine(n); // something you did that they saw (once, by one villager)
+    const seen = this.village.reactLine(n) || this.town.loom.notice(n); // something you did that they saw (once, by one villager)
     if (seen) lines.push(seen);
     else if (st.met && !bday && lines.length === 0) { const heard = this.smalltalk.hear(n); if (heard) lines.push(heard); } // what they heard about you, or remember
     const ev = def.events[st.ev];
@@ -321,7 +321,7 @@ export class Talk {
     if (this.mode !== 'walk') { n.talking = false; return; } // (a game started from the chat: games.js)
     const held = this.held;
     const st = npcState(S, n.id);
-    const shop = () => { n.talking = false; if (n.id === 'rosa') { if (this.town.upkeep.is('roof')) this.game.ui.toast(t('up.roof.closed'), 3600); else this.openShop(); } if (n.id === 'hoot' && !n.sleep && this.town.lives('hoot')) this.museum.open(); };
+    const shop = () => { n.talking = false; if (n.id === 'rosa') { if (this.town.upkeep.is('roof')) this.game.ui.toast(t('up.roof.closed'), 3600); else this.openShop(); } if (n.id === 'ulla' && !n.sleep && this.town.lives('ulla')) { this.town.loom.ask(); return; } if (n.id === 'hoot' && !n.sleep && this.town.lives('hoot')) this.museum.open(); };
     if (held && isGift(held.id)) {
       this.say([{ who: n.id, key: 'isl.giftAsk', vars: { name: t(`isl.npc.${n.id}`), item: itemName(held.id) }, choices: ['isl.yes', 'isl.no'], onChoice: (i) => {
         if (i !== 0) { shop(); return; }

@@ -1,7 +1,7 @@
 import { dayIndex, birthdayOf, BIRTHDAYS } from './calendar.js';
 
 // Who lives on the island, and how far the little town has come. Pure (only the save): the parts of the town that act on
-// it are town.js, camp.js, upkeep.js, board.js, house.js and mine.js.
+// it are town.js, camp.js, upkeep.js, board.js, house.js, market.js and mine.js.
 //
 // You come with the ferry to a quiet island where only four people stayed. First you make a home for yourself
 // (phase 0: GOALS, then the welcome dinner). From then on (phase 1) the ferry brings newcomers, one at a time: they stay in
@@ -10,7 +10,9 @@ import { dayIndex, birthdayOf, BIRTHDAYS } from './calendar.js';
 /** The four who stayed. (Shelby lives on Shell Isle, over the sea.) */
 export const STARTERS = ['hazel', 'rosa', 'bram', 'grumbleton'];
 /** Those who may come with the ferry, in the order their letters arrive. */
-export const NEWCOMERS = ['pip', 'hoot', 'coach', 'mumble'];
+export const NEWCOMERS = ['pip', 'hoot', 'coach', 'mumble', 'ulla'];
+/** Those who want a home on the far side of the river: they write when the bridge is mended. */
+export const OVER_RIVER = ['ulla'];
 /** What makes this your home (phase 0), in the order they are listed. */
 export const GOALS = ['roof', 'harvest', 'meet', 'fish', 'lamps'];
 
@@ -34,6 +36,7 @@ export function freshTown() {
     board: { day: null, jobs: [], done: 0, week: null, weeks: 0 }, // the notice board (board.js)
     rooms: {}, // the community house: room -> the day it was done
     dish: '', // the day you last ate in its kitchen
+    market: { step: 0, day: null, goods: [], happy: 0, best: 0 }, // the market on the lawn (market.js)
     mine: { lv: 0, day: '', n: 0 }, // the mine: the deepest level reached, and today's trips
   };
 }
@@ -77,6 +80,7 @@ export function settleTown(S, di = dayIndex()) {
   for (const g of GOALS) T.goals[g] = true;
   NEWCOMERS.forEach((id, i) => { T.settled[id] = di - 25 + i * 4; T.mem[id] = 'told'; });
   T.camp = null;
+  T.market.step = 2;
   T.last = di - 13;
   T.broke = { day: di, past: [], n: 0 };
   return S;

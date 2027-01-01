@@ -2,6 +2,7 @@ import * as THREE from 'three';
 import { toon, sharedGeo, faceted } from '../../core/palette.js';
 import { mesh, box, cyl, sph, cone, ico, WOOD, WOOD_DARK, makeCrate, makeBarrel, makeSign } from './island.js';
 import { makePalm } from './seasons.js';
+import { makeYarn } from './wear.js';
 import { ownToon, glowMat } from './zipzap.js';
 
 // The jumping round (the owner's "Jumping" and "More fun" lists): things to hop on (stepping stones, lily
@@ -481,6 +482,7 @@ export function makeLostThing(kind) {
   else if (kind === 'rocket') { g.add(mesh(cyl(0.1, 0.12, 0.45, 10), 0xffffff, 0, 0.25, 0), mesh(cone(0.1, 0.18, 10), 0xff5d73, 0, 0.56, 0)); }
   else if (kind === 'cat') { g.add(mesh(sph(0.22, 10, 8), 0xffb86b, 0, 0.2, 0), mesh(sph(0.15, 10, 8), 0xffb86b, 0.18, 0.36, 0), mesh(cone(0.05, 0.1, 4), 0xffb86b, 0.14, 0.52, 0.06, false), mesh(cone(0.05, 0.1, 4), 0xffb86b, 0.14, 0.52, -0.06, false)); }
   else if (kind === 'hen') { g.add(mesh(sph(0.22, 10, 8), 0xffffff, 0, 0.25, 0), mesh(sph(0.14, 10, 8), 0xffffff, 0.15, 0.45, 0), mesh(box(0.06, 0.1, 0.04), 0xff5d73, 0.17, 0.6, 0, false)); }
+  else if (kind === 'yarn') g.add(makeYarn(0.28));
   else if (kind === 'goggles') { for (const s of [-1, 1]) g.add(mesh(cyl(0.11, 0.11, 0.07, 10), 0x4cc9f0, s * 0.13, 0.1, 0, false).rotateX(Math.PI / 2)); g.add(mesh(box(0.5, 0.04, 0.04), 0x5a4a3a, 0, 0.1, -0.03, false)); }
   else { g.add(mesh(sph(0.2, 10, 8), 0xff9fd0, 0, 0.2, 0)); }
   const glint = mesh(box(0.06, 0.4, 0.06), toon(0xffffff), 0, 0.85, 0, false);

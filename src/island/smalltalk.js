@@ -18,8 +18,8 @@ import { DEBATES } from './texts/smalltalk.js';
 //
 // save.talk = { you: { q: { c, di, back } }, askDi, news: [{ k, v, di, told: [{ id, di }], heard }], tell: { id: di }, hear: { id: di }, seen: [], said: { debate: { c, di } } }
 
-const ASKS = { hazel: ['bfast', 'field'], rosa: ['shop'], bram: ['dark', 'sail'], grumbleton: ['pirate'], pip: ['planet', 'space'], mumble: ['quiet'], hoot: ['thing'] };
-const CARES = { hazel: ['home', 'harvest', 'letter'], rosa: ['room', 'harvest'], bram: ['mend', 'letter'], grumbleton: ['fish', 'mend'], pip: ['record', 'home'], mumble: ['letter', 'fish'], hoot: ['trophy', 'room'] };
+const ASKS = { hazel: ['bfast', 'field'], rosa: ['shop'], bram: ['dark', 'sail'], grumbleton: ['pirate'], pip: ['planet', 'space'], mumble: ['quiet'], hoot: ['thing'], ulla: ['sweater', 'sleep'] };
+const CARES = { hazel: ['home', 'harvest', 'letter'], rosa: ['room', 'harvest'], bram: ['mend', 'letter'], grumbleton: ['fish', 'mend'], pip: ['record', 'home'], mumble: ['letter', 'fish'], hoot: ['trophy', 'room'], ulla: ['home', 'mend'] };
 const ASK_EVERY = 2, BACK_AFTER = 3, FRESH = 5; // days
 const GIFT_BACK = { 'bfast.2': ['strawberry', 1] }; // (Aunt Hazel remembers who had no breakfast)
 const DEBATE_EVERY = 3;

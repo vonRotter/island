@@ -91,7 +91,7 @@ const ROOMS = [
   { id: 'hall', name: 'isl.hall', x: HALL.x, z: HALL.z, hw: 5.4, z0: HALL.z + 2.6 - HALL.d, z1: HALL.z + 2.6, tag: [5.6, 2.8] },
 ];
 // panels where Esc closes (it arrives as their [C]); anywhere else that is not walking it pauses (freezePause)
-const ESC_BACK = new Set(['bag', 'zzbench', 'shop', 'letter', 'cook', 'bench', 'shelf', 'deco', 'museum', 'album', 'board', 'journal', 'crabs', 'today', 'mystery', 'jobs', 'photo', 'scope', 'post']);
+const ESC_BACK = new Set(['bag', 'zzbench', 'shop', 'letter', 'cook', 'bench', 'shelf', 'deco', 'museum', 'album', 'board', 'journal', 'crabs', 'today', 'mystery', 'jobs', 'market', 'loom', 'photo', 'scope', 'post']);
 const BRANCH_RESPAWN = 15 * MIN;
 const ZZ_SCALE = 0.8; // the Zip-Zap in the hand: about half the bean's height (it was 1.55, longer than the bean)
 const SLIDE = 1.6, SLIDE_V = 5; // ground steeper than this (a cliff face) has no foothold: you slide down it, this fast
@@ -360,6 +360,7 @@ export class SoloIslandScene extends BaseScene {
     const { x, z } = this.spawnAt;
     ch.group.position.set(x, heightAt(x, z), z);
     this.scene.add(ch.group);
+    this.town.loom.dress(ch);
     const hand = new THREE.Group();
     hand.position.set(0.42, 0.42, 0.12);
     ch.pivot.add(hand);
@@ -533,7 +534,7 @@ export class SoloIslandScene extends BaseScene {
 
   /** True while a full panel (or the bag) covers the screen: the toast queue waits. */
   get panelOpen() {
-    return this.hud.panel.style.display !== 'none' || ['bag', 'zzbench', 'shop', 'letter', 'cook', 'log', 'bench', 'cal', 'menu', 'photo', 'album', 'museum', 'sail', 'board', 'tourEnd', 'festival', 'journal', 'crabs', 'map', 'jobs', 'shelf', 'today', 'mystery', 'post'].includes(this.mode) || !!this.helpEl || !!this.story?.fest;
+    return this.hud.panel.style.display !== 'none' || ['bag', 'zzbench', 'shop', 'letter', 'cook', 'log', 'bench', 'cal', 'menu', 'photo', 'album', 'museum', 'sail', 'board', 'tourEnd', 'festival', 'journal', 'crabs', 'map', 'jobs', 'market', 'loom', 'shelf', 'today', 'mystery', 'post'].includes(this.mode) || !!this.helpEl || !!this.story?.fest;
   }
 
   picture3d(key, make) {
@@ -1047,6 +1048,8 @@ export class SoloIslandScene extends BaseScene {
         case 'game': this.games.updateMode(inp, dt); break; // a mini-game with its own controls (games.js)
         case 'puzzle': this.puzzles.update(dt); break; // a puzzle lock, played over the island (puzzles.js)
         case 'jobs': this.town.board.updatePanel(panel, dt); break; // the notice board (board.js)
+        case 'market': this.town.market.updatePanel(panel, dt); break; // what you put on your stall (market.js)
+        case 'loom': this.town.loom.updatePanel(panel, dt); break; // weaving, and your clothes (loom.js)
         case 'post': this.post.update(panel, dt); break; // writing and reading letters (post.js)
         case 'spell': case 'teleport': case 'tea': case 'watch': case 'oddgame': case 'glimpse': case 'paint': this.odd.updateMode(this.mode, inp, panel, dt); break; // the odd-adventure round's own modes (odd.js)
         default: {

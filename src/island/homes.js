@@ -15,12 +15,13 @@ import { wakeHour, NPCS } from './npcs.js';
 //
 // Homes: Hazel her cottage on the hill, Rosa upstairs in the store, Bram the keeper's door on the lighthouse,
 // Grumbleton the cabin hatch on his ship, Pip the rocket, Mumble a little den at the meadow (new), Hoot the
-// museum, Shelby her shell house on Shell Isle.
+// museum, Ulla the weaver's tower, Shelby her shell house on Shell Isle.
 
 const DAY_WIN = 0x9fdcff, LIT_WIN = 0xffd27a, LIT_EMI = 0x9a6a10, DARK_WIN = 0x2c3460;
 const OPEN_T = 0.35, WALK_T = 0.55, CLOSE_T = 0.35; // door animation: open, step through, close
 const KNOCK_R = 1.6;
 const LH = PLACES.find((p) => p.id === 'lighthouse');
+const KEEP = PLACES.find((p) => p.id === 'keep');
 const BRAM_YAW = -0.75; // the keeper's door looks south-west, away from the game's front door
 
 /** One window material per home (made before the map is built, so baked houses can use them). */
@@ -139,6 +140,10 @@ export class Homes {
     const hall = map.hall;
     hall.add(mesh(box(0.06, 0.5, 0.5), M.home.coach, -5.66, 2.3, -1.6, false)); // his window
     add('coach', placeRig(makeDoorRig(0.8, 1.45, 0xff9f1c), hall, -5.67, 0.3, -0.6, -Math.PI / 2), { zzz: new THREE.Vector3(HALL.x - 5.6, 4.6, HALL.z - 0.6), closed: 'isl.home.hall' });
+    // Ulla: the weaver's tower over the river
+    const ky = heightAt(KEEP.x, KEEP.z);
+    scene.add(mesh(box(0.66, 0.86, 0.1), M.home.ulla, KEEP.x, ky + 3.8, KEEP.z + 2.44, false));
+    add('ulla', placeRig(makeDoorRig(1.2, 2.0, 0x8a63c9), scene, KEEP.x, ky, KEEP.z + 2.53), { zzz: new THREE.Vector3(KEEP.x, 9.2, KEEP.z), closed: 'place.keep' });
     // Shelby: her shell house on Shell Isle
     const hut = host.isle2.hut;
     hut.add(mesh(box(0.5, 0.4, 0.07), M.home.shelby, 0.95, 1.0, 1.14, false));

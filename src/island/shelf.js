@@ -10,17 +10,17 @@ import { SHELF } from './build.js';
 // and press [B] for a close-up of each one with its name and where it came from (read aloud as help), browsed with the
 // stick or the D-pad. What you do not have yet waits as a "?" on its spot, with how to get it.
 
-/** Everything on the shelf, in order (four to a row, top row first). */
+/** Everything on the shelf, in order (five to a row, top row first). */
 export const TROPHIES = [
   'lhLamp', 'banner', 'kite', 'bugPlush',
   'statue', 'coachCup', 'pillowFort', 'townCup',
-  'fishTrophy', 'derbyTrophy', 'puzzleTrophy', 'mineCup',
+  'fishTrophy', 'derbyTrophy', 'puzzleTrophy', 'mineCup', 'tinyBlanket',
 ];
 const TROPHY_SET = new Set(TROPHIES);
 export const isTrophy = (id) => TROPHY_SET.has(id);
-const COLS = 4;
+const COLS = 5;
 const ROW_Y = [1.86, 1.12, 0.38]; // the tops of the boards (top row first)
-const SLOT_W = 0.4;
+const SLOT_W = 0.34;
 
 addStrings({
   en: {
@@ -38,6 +38,7 @@ addStrings({
     'shelf.from.bugPlush': 'Curator Hoot, for opening the museum again.',
     'shelf.from.statue': 'Mumble, for the burrow. It looks grumpy. That means he likes you.',
     'shelf.from.coachCup': 'Coach Bo, for the power in the Game Hall.',
+    'shelf.from.tinyBlanket': 'Ulla, for the loom in the tower. The first thing it ever made here.',
     'shelf.from.pillowFort': 'The community house, for the great hall.',
     'shelf.from.townCup': 'Four big jobs of the week from the notice board.',
     'shelf.from.fishTrophy': 'The fishing tournament, for beating Grumbleton.',
@@ -60,6 +61,7 @@ addStrings({
     'shelf.from.bugPlush': 'Kurator Hu, for å ha åpnet museet igjen.',
     'shelf.from.statue': 'Mumle, for hiet. Den ser sur ut. Det betyr at han liker deg.',
     'shelf.from.coachCup': 'Trener Bo, for strømmen i Spillhallen.',
+    'shelf.from.tinyBlanket': 'Ulla, for veven i tårnet. Det aller første den lagde her.',
     'shelf.from.pillowFort': 'Samfunnshuset, for storsalen.',
     'shelf.from.townCup': 'Fire store ukesoppdrag fra oppslagstavla.',
     'shelf.from.fishTrophy': 'Fiskekonkurransen, for å slå Grumbleton.',
