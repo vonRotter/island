@@ -453,15 +453,20 @@ export class Story {
     return this.stageGoals().filter((g) => g.puzzle && !this.S.goals[g.id]).map((g) => ({ key: `story:${g.id}`, icon: '📖', name: t(`story.c${this.S.ch}.title`), x: g.at.x, z: g.at.z }));
   }
 
-  /** [B] where a goal's puzzle waits, at the stairs door, and on the glowing crumbs. */
+  /** [B] where a goal's puzzle waits. It wins over somebody who stands there too (Bram at his own door), unless you face them. */
+  goalHere(P, out, nm) {
+    const S = this.S, g = this.stageGoals().find((x) => x.puzzle && !S.goals[x.id] && Math.hypot(P.x - x.at.x, P.z - x.at.z) < 1.7);
+    if (!g) return false;
+    const faced = this.host.npcs.some((n) => { const dx = n.x - P.x, dz = n.z - P.z, d = Math.hypot(dx, dz) || 1; return !n.away && !n.inside && d < 2.2 && (dx * P.fx + dz * P.fz) / d > 0.8; });
+    if (faced) return false;
+    out.b = { text: nm(`story.c${S.ch}.${g.id}.do`), fn: () => this.play(g) };
+    return true;
+  }
+
+  /** [B] at the stairs door, and on the glowing crumbs. */
   interactions(P, out, nm) {
     if (out.b) return;
     const S = this.S;
-    for (const g of this.stageGoals()) {
-      if (!g.puzzle || S.goals[g.id] || Math.hypot(P.x - g.at.x, P.z - g.at.z) > 1.7) continue;
-      out.b = { text: nm(`story.c${S.ch}.${g.id}.do`), fn: () => this.play(g) };
-      return;
-    }
     for (const c of this.crumbs) {
       if (!c.g.visible || Math.hypot(P.x - c.x, P.z - c.z) > 1.5) continue;
       out.b = { text: nm('isl.h.pick', { item: t('story.crumb') }), fn: () => this.pickCrumb(c) };

@@ -1,5 +1,5 @@
 import * as THREE from 'three';
-import { t, tFor, addStrings } from '../core/i18n.js';
+import { t, tFor, cap, addStrings } from '../core/i18n.js';
 import { esc } from '../core/ui.js';
 import { say as speak } from '../core/voice.js';
 import { dayKey, weekIndex } from './calendar.js';
@@ -372,7 +372,7 @@ export class IslandAtlas {
       ['npc', '<b class="lgf">🙂</b>'], ['talk', '<b class="lgx">!</b>'], ['sleep', '💤'], ['today', '<span class="tdy">🌾</span>'], ['target', '🎯']]
       .map(([k, ic]) => `<div><span>${ic}</span>${esc(t(`map.lg.${k}`))}</div>`).join('');
     const today = this.today(region);
-    const todayHtml = today.length ? today.filter((a, i, all) => all.findIndex((b) => b.name === a.name) === i).slice(0, 7).map((a) => `<div><span>${a.icon}</span>${esc(a.name)}</div>`).join('') : `<div>${esc(t('map.nothing'))}</div>`;
+    const todayHtml = today.length ? today.filter((a, i, all) => all.findIndex((b) => b.name === a.name) === i).slice(0, 7).map((a) => `<div><span>${a.icon}</span>${esc(cap(a.name))}</div>`).join('') : `<div>${esc(t('map.nothing'))}</div>`;
     hud.setPanel(`<div class="isl-map">
       <div class="isl-map-box" style="aspect-ratio:${R.x1 - R.x0}/${R.z1 - R.z0}">${bridge}${mk}${you}<div class="isl-map-cur"></div></div>
       <div class="isl-map-side"><div class="isl-map-cap"></div><div class="isl-map-legend">${legend}</div>
@@ -423,7 +423,7 @@ export class IslandAtlas {
     const P = this.host.player?.p;
     if (!m) { this.capEl.innerHTML = `<div class="nm">${esc(t(this.region === 'isle' ? 'map.isle' : 'map.main'))}</div><small>${esc(t('map.idle'))}</small>`; return; }
     const on = m.key === tk;
-    this.capEl.innerHTML = `<div class="nm"><span>${m.icon}</span>${esc(m.name)}</div>${m.sub ? `<small>${esc(m.sub)}</small>` : ''}
+    this.capEl.innerHTML = `<div class="nm"><span>${m.icon}</span>${esc(cap(m.name))}</div>${m.sub ? `<small>${esc(m.sub)}</small>` : ''}
       ${on ? `<small>🎯 ${esc(t('map.isTarget'))}</small>` : ''}<span class="k">${esc(tFor(P, on ? 'map.unpick' : 'map.pick'))}</span>`;
   }
 

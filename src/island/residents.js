@@ -75,7 +75,7 @@ export function settleTown(S, di = dayIndex()) {
   T.phase = 1;
   T.openDay = di - 30;
   for (const g of GOALS) T.goals[g] = true;
-  NEWCOMERS.forEach((id, i) => { T.settled[id] = di - 25 + i * 4; T.mem[id] = 0; });
+  NEWCOMERS.forEach((id, i) => { T.settled[id] = di - 25 + i * 4; T.mem[id] = 'told'; });
   T.camp = null;
   T.last = di - 13;
   T.broke = { day: di, past: [], n: 0 };

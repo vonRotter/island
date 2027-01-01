@@ -1,12 +1,16 @@
 # The Island
 
-A small island of your own. Plant a garden, fish, cook, look after animals, dive in the bay, build, and get to know the
-people who live there. The day and the seasons follow the real clock, and there is something new nearly every day. The Game
-Hall has nine classic games, there are puzzle locks and hop trails to find, and a second island farther out. English and
-Norwegian (bokmål), with optional read-aloud.
+A quiet island that you bring back to life. You come ashore from the ferry, where four neighbours are left, and get an empty
+cottage with a hole in the roof. First you make a home. Then travellers write to the island: they stay at the camp, you get to
+know them, and you build them somewhere to live. Things break and stay broken until somebody mends them, the notice board has
+a few jobs each day, and the community house is put in order room by room. In between there is a garden, fishing, cooking,
+animals, diving, a mine, and nine classic games in the Game Hall. Those games are also the island's puzzles: pipes, lamps,
+store rooms, and locks.
 
-A child opens it from the toy island on the rug in the living room, in [Couch](https://vonrotter.github.io/couch/). It can
-also be opened on its own. One player: playing together happens in Couch, and the ferry at the Party Pier goes there.
+The day follows the real clock, and a season lasts a week. A missed day costs nothing. English and Norwegian (bokmål), with
+optional read-aloud. One player.
+
+It opens from the toy island on the rug in the living room, in [Couch](https://vonrotter.github.io/couch/), or on its own.
 
 Address: **https://vonrotter.github.io/island/** (GitHub Actions deploys `dist` on every push to `main`; Pages must use
 **Settings, Pages, Source: GitHub Actions**).
@@ -43,6 +47,9 @@ npm test         # every test in headless Chromium; npm test -- save strings for
 - `src/island/` is the island. `island.js` is the scene and ties the rest together; `map.js` is where everything stands;
   `save.js` is what is remembered; `today.js`, `village.js`, `events.js`, and `seasons.js` decide what a day brings;
   `dive*.js` is the dive. Texts are in `texts/`, or beside the thing they belong to; what things look like is in `models/`.
+- The town: `residents.js` is who lives here and how far the island has come (`save.town`); `town.js` is the arrival, the first
+  home, and the welcome dinner; `camp.js` the newcomers; `upkeep.js` what breaks; `board.js` the notice board; `house.js` the
+  community house; `mine.js` the mine; `work.js` which game a piece of work is.
 - `src/arcade/` is the Game Hall's nine games and what they have in common.
 - Time follows the clock. Tests move it with `window.__islandTimeOffset` (milliseconds; `setTime` in `tests/helper.mjs`).
 
@@ -51,11 +58,7 @@ npm test         # every test in headless Chromium; npm test -- save strings for
 Both sites are on the same origin, so they share the browser's storage.
 
 - Couch opens `?profile=<id>&name=<name>&return=<url>&lang=en|no`, with `&play=<key>` for one Game Hall game (the living
-  room's television) or `&from=ferry` home from playing together. The profile list is Couch's; the only things written
-  there are read-aloud and the help settings.
-- The save is `p.<id>.island`. What a child has done in Couch's games is read from Couch's own save and never changed.
-- `p.<id>.coop` is a mailbox: Couch puts letters in for games finished together, and the island takes them out.
-- `p.<id>.island.from.<game>` is what the other games tell: `{ v: 1, done: { <event>: <ms> } }`.
-- `couch-party.passport.<id>` is the passport. Couch and the island both write it, for whoever is playing.
-- The school house and the ferry open Couch: `couch/?play=<game>&opts=<json>&profile=<id>&return=<here>` and
-  `couch/?together=<id>`.
+  room's television). The profile list is Couch's; the only things written there are read-aloud and the help settings.
+- The save is `p.<id>.island`.
+- `couch-party.passport.<id>` is how long each game has been played, for Couch's page for parents.
+- "Back to the living room" in the menu goes back. Nothing else on the island leads to another game.

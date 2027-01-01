@@ -77,6 +77,7 @@ export class Actions {
     if (this.puzzles.interactions(P, out, nm)) return this.fillDefaults(out, held); // a puzzle door (puzzles.js)
     if (this.homes.interactions(P, out, nm)) return this.fillDefaults(out, held);
     if (this.town.first(P, out, nm)) return this.fillDefaults(out, held); // something broken, a job's thing to find, a home to build (town.js)
+    if (this.story.goalHere(P, out, nm)) return this.fillDefaults(out, held); // the lighthouse story's puzzle waits here (story.js)
     // a crab right at your feet that needs a hand wins over a villager standing by (crabs.js)
     if (this.crabs.interactions(P, out, nm, 1.25)) return this.fillDefaults(out, held);
     // townsfolk
@@ -125,7 +126,7 @@ export class Actions {
     if (!out.b) this.village.interactions(P, out, nm); // Aunt Hazel's prize pumpkin
     if (!out.b) this.robot.interactions(P, out, nm); // Bolt: eggs for you, chores or rest
     if (!out.b) this.odd.interactions(P, out, nm); // the odd-adventure round's places and guests (odd.js)
-    if (!out.b) this.events.interactions(P, out, nm); // a storm's finds, the ghost captain, the rainbow, the mystery // the egg basket or the mystery pot (today.js)
+    if (!out.b) this.events.interactions(P, out, nm); // a storm's finds, the ghost captain, the rainbow, the mystery
     if (!out.b) this.games.interactions(P, out, nm); // island mini-games (games.js)
     if (!out.b) this.play.interactions(P, out, nm); // villagers at play (play.js)
     // Shell Isle: the boat trip, and the palms, pools and treasure there

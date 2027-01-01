@@ -1,4 +1,4 @@
-import { t, tFor } from '../core/i18n.js';
+import { t, tFor, cap } from '../core/i18n.js';
 import { esc } from '../core/ui.js';
 import { say as speak } from '../core/voice.js';
 import { STARTERS, NEWCOMERS, GOALS } from './residents.js';
@@ -31,7 +31,7 @@ export class TownPage {
     }).join('');
     const lines = this.lines(), head = t(town.open ? 'page.title' : 'page.home');
     host.hud.setPanel(`<h2>${esc(head)}</h2><div style="display:grid;grid-template-columns:repeat(8,1fr);gap:8px;margin-bottom:12px">${who}</div>
-      <ul class="isl-jtasks">${lines.map(([ic, s, ok]) => `<li style="${ok ? '' : 'opacity:.8'}">${ic} ${esc(s)}</li>`).join('')}</ul>
+      <ul class="isl-jtasks" style="list-style:none;padding:0">${lines.map(([ic, s, ok]) => `<li style="${ok ? '' : 'opacity:.8'}">${ic} ${esc(cap(s))}</li>`).join('')}</ul>
       <div class="isl-foot">${esc(tFor(host.player?.p, town.open ? 'page.tip' : 'page.tipHome'))}</div>`);
     if (read) speak([head, ...lines.map((l) => l[1])].join('. '), 'narrator');
   }

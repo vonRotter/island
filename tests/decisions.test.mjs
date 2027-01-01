@@ -114,9 +114,9 @@ await test('3. a new profile\'s first three days: no torn page, no little task, 
   assert(early.length === 3 && early.every((r) => !r.mystery && !r.task && !r.hook), JSON.stringify(early));
   assert(early.every((r) => r.crab), `the day's crab stays: ${JSON.stringify(early)}`);
   assert(later.some((r) => r.task) && later.some((r) => r.mystery) && later.some((r) => r.hook), JSON.stringify(later));
-  // an island from before (no S.born) is never new
-  const old = await page.evaluate(async () => { const C = await import('/src/island/calendar.js'); return [C.newcomer?.({}, 5), C.newcomer?.({ born: 5 }, 7), C.newcomer?.({ born: 5 }, 8)]; });
-  assert(old.join() === 'false,true,false', old.join());
+  // (no S.born: never new; still making a home: always new)
+  const old = await page.evaluate(async () => { const C = await import('/src/island/calendar.js'); return [C.newcomer?.({ town: { phase: 1 } }, 5), C.newcomer?.({ born: 5, town: { phase: 1 } }, 7), C.newcomer?.({ born: 5, town: { phase: 1 } }, 8), C.newcomer?.({ born: 5, town: { phase: 0 } }, 90)]; });
+  assert(old.join() === 'false,true,false,true', old.join());
 });
 
 await test('4. Grumbleton\'s tournament "!" only on Wednesdays and on the first day of the 5-heart offer; he still asks on other days', async () => {

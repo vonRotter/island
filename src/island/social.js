@@ -284,7 +284,7 @@ export const SOCIAL = {
     newsVars: (D, b, V) => (b === 'mid' ? SOCIAL.election.tally(D, dayIndex(), V?.S) : undefined),
     outcome(D, V) { const T = SOCIAL.election.tally(D, D.climax, V?.S); return T.clock > T.bell ? 'clock' : T.bell > T.clock ? 'bell' : dayRand(`vtie:${D.start}`) < 0.5 ? 'clock' : 'bell'; },
     part: (D) => !!D.vote,
-    reward(D, seen, V) { memOf(V.V).election = D.res; if (seen) V.host.grant({ coins: 20 }); },
+    reward(D, seen, V) { memOf(V.V).election = D.res; if (seen) V.host.grant({ coins: 20, deco: 'ballotBox' }); },
     interactions(P, out, nm, D, V) {
       if (Math.hypot(P.x - BALLOT.x, P.z - BALLOT.z) > 1.4 || dayIndex() >= D.climax) return false;
       out.b = D.vote ? { text: t('el.h.voted'), fn: () => V.host.game.audio.play('select') } : { text: nm('el.h.vote'), fn: () => SOCIAL.election.vote(D, V) };

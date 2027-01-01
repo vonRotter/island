@@ -241,7 +241,8 @@ export class Wizard {
       host.game.ui.toast(t('wz.t.learned', { spell: t(`wz.spell.${R.spell}`) }), 2600);
       const g = this.teacher, lines = [g.line('wz.w.done')];
       if (!this.S.inv.some((x) => x.id === 'wand') && !(this.S.chest || []).some((x) => x.id === 'wand')) { lines.unshift(g.line('wz.w.wand')); host.giveItems([['wand', 1]], true); }
-      host.say(lines);
+      const all = SPELLS.every((s) => W.lessons[s]);
+      host.say(lines, () => { if (all && !this.S.deco.wizardHat) host.grant({ deco: 'wizardHat' }); }); // (every spell there is: a hat of your own)
       host.markDirty();
       return;
     }

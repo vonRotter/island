@@ -78,6 +78,13 @@ await test('item names: small inside sentences, capital where they stand alone o
   assert(/^[A-Z]/.test(r.line) && r.cap === 'Wood' && r.keep === 'Zip-Zap', JSON.stringify(r));
 });
 
+await test('every decoration and keepsake can be had: something in the code gives it, sells it, or makes it', async () => {
+  const code = files.filter((f) => !/models|texts/.test(f)).map((f) => fs.readFileSync(f, 'utf8')).join('\n').replace(/new Set\(\[[^\]]*\]\)/g, '').replace(/'isl\.d\.\w+'/g, '');
+  const ids = new Set(files.flatMap((f) => [...fs.readFileSync(f, 'utf8').matchAll(/'isl\.d\.(\w+)':/g)].map((m) => m[1])));
+  const never = [...ids].filter((id) => !new RegExp(`(deco: '${id}'|\\['${id}'|'${id}',? |\\b${id}: \\{|deco\\.${id}\\b|'${id}'\\))`).test(code));
+  assert(ids.size > 60 && !never.length, `never given: ${never.join(', ')}`);
+});
+
 await test('no console errors', async () => { assert(!page.errors.length, page.errors.join('\n')); });
 await close(page);
 done();
