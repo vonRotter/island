@@ -139,7 +139,7 @@ export class Market {
 
   // ---------- Rosa asks ----------
 
-  get asking() { return this.M.step === 0 && this.town.open && NEWCOMERS.some((id) => this.town.lives(id)); }
+  get asking() { return this.M.step === 0 && this.town.asks && NEWCOMERS.some((id) => this.town.lives(id)); }
   hasNews(id) { return id === 'rosa' && this.asking; }
   talk(n, done) {
     if (!this.hasNews(n.id)) return false;

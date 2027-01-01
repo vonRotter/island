@@ -100,7 +100,7 @@ export class Mend {
 
   // ---------- Bram asks; things come in and go home ----------
 
-  get asking() { return this.D.step === 0 && this.town.open && NEWCOMERS.filter((id) => this.town.lives(id)).length >= 2; }
+  get asking() { return this.D.step === 0 && this.town.asks && NEWCOMERS.filter((id) => this.town.lives(id)).length >= 2; }
 
   /** The next thing that comes in, or null: those whose owners live here, in order. */
   next() {

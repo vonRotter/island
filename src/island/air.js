@@ -98,7 +98,7 @@ export class Air {
 
   get asking() {
     const at = this.town.T.settled.ulla;
-    return this.D.step === 0 && this.town.open && this.town.lives('pip') && at !== undefined && dayIndex() >= at + 3;
+    return this.D.step === 0 && this.town.asks && this.town.lives('pip') && at !== undefined && dayIndex() >= at + 3;
   }
   hasNews(id) { return id === 'pip' && this.asking || id === 'ulla' && this.D.step === 1; }
 

@@ -2,7 +2,7 @@ import * as THREE from 'three';
 import { wantsTutorial } from '../core/tutorial.js';
 import { t } from '../core/i18n.js';
 import { count, take, now, needList } from './save.js';
-import { dayIndex } from './calendar.js';
+import { dayIndex, festivalOn } from './calendar.js';
 import { npcState, heartsOf } from './npcs.js';
 import { HOME, FERRY, heightAt } from './map.js';
 import { itemName, PARTY } from './common.js';
@@ -75,6 +75,8 @@ export class Town {
   get S() { return this.host.save; }
   get T() { return townSave(this.host.save); }
   get open() { return isOpen(this.host.save); }
+  /** Does anybody come with a big job today (the market, the workshop, the balloon, the ship)? Not on a festival day: that is only today. */
+  get asks() { return this.open && !festivalOn(); }
   lives(id) { return lives(this.host.save, id); }
   here(id) { return here(this.host.save, id); }
   /** Those of a list who live here (default: every villager but Shelby, who lives over the sea). */
