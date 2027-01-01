@@ -17,14 +17,14 @@ export class ToastQueue {
     this.shown = [];
     this.paused = false;
     // toast(text, ms, { group, add, fmt }): with a group, `add` joins the group's values and fmt(values)
-    // makes the text (e.g. sums coins or lists items).
+    // makes the text (e.g. sums coins or lists items). now: before the others.
     ui.toast = (text, ms, opts) => this.push(text, ms, opts);
     // (narrower and wrapped on the island, so a long one stays clear of the task list: hud.js)
     ui.toastEl?.classList.add('isl-toasts');
   }
 
   push(text, ms = 1600, opts = {}) {
-    const { group = null, add, fmt } = opts || {};
+    const { group = null, add, fmt, now = false } = opts || {};
     if (group) {
       const same = this.waiting.find((q) => q.group === group);
       if (same) {
@@ -36,6 +36,12 @@ export class ToastQueue {
     }
     text = String(fmt && add !== undefined ? fmt([add]) : text);
     if (this.shown.some((s) => s.text === text && s.left > ms * 0.5) || this.waiting.some((q) => q.text === text)) return;
+    if (now) { // an answer to a button: at once; what was showing comes back after it
+      for (const s of this.shown) { s.el.remove(); if (s.left > 800) this.waiting.unshift({ text: s.text, ms: s.left, group: null, vals: [] }); }
+      this.shown = [];
+      this.waiting.unshift({ text, ms, group: null, vals: [], whole: true });
+      return;
+    }
     this.waiting.push({ text, ms, group, vals: add !== undefined ? [add] : [] });
     // a long chain: keep the newest few (groups already merged the usual bursts)
     while (this.waiting.length > MAX_WAITING) this.waiting.shift();
@@ -67,7 +73,7 @@ export class ToastQueue {
       el.textContent = q.text;
       // more waiting behind it: a little shorter each, so a burst (a crab helped: shell, coins, the cove, the
       // museum...) does not trail on long after the moment
-      const ms = this.waiting.length ? Math.max(1300, q.ms * (this.waiting.length >= 2 ? 0.65 : 0.8)) : q.ms;
+      const ms = this.waiting.length && !q.whole ? Math.max(1300, q.ms * (this.waiting.length >= 2 ? 0.65 : 0.8)) : q.ms;
       el.style.animationDuration = `${ms}ms`;
       this.ui.toastEl.appendChild(el);
       this.shown.push({ el, text: q.text, left: ms });

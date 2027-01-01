@@ -1,7 +1,7 @@
 import * as THREE from 'three';
 import { wantsTutorial } from '../core/tutorial.js';
 import { t, cap } from '../core/i18n.js';
-import { count, take, now, needList } from './save.js';
+import { count, take, now, needList, nItems } from './save.js';
 import { dayIndex, festivalOn } from './calendar.js';
 import { npcState, heartsOf } from './npcs.js';
 import { HOME, FERRY, heightAt } from './map.js';
@@ -155,7 +155,7 @@ export class Town {
     const S = this.S, gave = [];
     for (const [it, n] of this.lacks(s)) {
       const k = Math.min(n, count(S, it));
-      if (k > 0 && take(S, it, k)) { s.got[it] = (s.got[it] || 0) + k; gave.push(`${k} ${itemName(it)}`); }
+      if (k > 0 && take(S, it, k)) { s.got[it] = (s.got[it] || 0) + k; gave.push(nItems(t, it, k)); }
     }
     if (!gave.length) return false;
     this.host.game.audio.play('land');
@@ -164,7 +164,7 @@ export class Town {
   }
 
   /** "4 wood, 2 stone" that a site still lacks. */
-  lackText(s) { return this.lacks(s).map(([it, n]) => `${n} ${itemName(it)}`).join(', '); }
+  lackText(s) { return this.lacks(s).map(([it, n]) => nItems(t, it, n)).join(', '); }
   /** The same for the task list, with what you carry. */
   siteList(s) { return needList(this.S, this.lacks(s), t); }
 
@@ -177,7 +177,7 @@ export class Town {
     if (lacks.length) {
       const some = lacks.some(([it]) => count(this.S, it) > 0);
       out.b = some ? { text: `${nm('town.h.give')} · ${what}`, fn: () => { const before = { ...s.got }; if (this.handIn(s)) this.sayGave(s, before, what); } }
-        : { text: t('town.h.lacks', { what, list: this.lackText(s) }), fn: () => { host.game.audio.play('bump'); if (s.by.length && !s.told) { s.told = true; host.game.ui.toast(t('town.t.helped', { names: nameList(s.by.map((n) => this.name(n))) }), 3000); } else this.sayWhere(lacks); } };
+        : { text: t('town.h.lacks', { what, list: this.lackText(s) }), fn: () => { host.game.audio.play('bump'); if (s.by.length && !s.told) { s.told = true; host.game.ui.toast(t('town.t.helped', { names: nameList(s.by.map((n) => this.name(n))) }), 3000, { now: true }); } else this.sayWhere(lacks); } };
       return true;
     }
     out.b = { text: nm(work), fn: () => this.work(id, game, lv, key, done) };
@@ -186,14 +186,15 @@ export class Town {
 
   /** Where to find what is missing (the first two of them). */
   sayWhere(lacks) {
-    for (const [it] of lacks.slice(0, 2)) {
+    const lines = lacks.slice(0, 2).map(([it]) => {
       const key = `town.where.${it === 'stone' && !this.S.unlocks.rockBuster ? 'noBuster' : CROPS[it] ? 'crop' : it}`, text = t(key, { item: cap(itemName(it)) });
-      if (text !== key) this.host.game.ui.toast(text, 4600);
-    }
+      return text === key ? '' : text;
+    }).filter(Boolean);
+    if (lines.length) this.host.game.ui.toast(lines.join('\n'), 2600 + 2200 * lines.length, { now: true });
   }
 
   sayGave(s, before, what) {
-    const list = Object.entries(s.got).filter(([it, n]) => n > (before[it] || 0)).map(([it, n]) => `${n - (before[it] || 0)} ${itemName(it)}`).join(', ');
+    const list = Object.entries(s.got).filter(([it, n]) => n > (before[it] || 0)).map(([it, n]) => nItems(t, it, n - (before[it] || 0))).join(', ');
     const left = this.lacks(s).length;
     this.host.game.ui.toast(t(left ? 'town.t.gave' : 'town.t.gaveAll', { list, what, left: this.lackText(s) }), 2800);
   }

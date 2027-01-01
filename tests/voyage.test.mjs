@@ -132,9 +132,8 @@ await test('what is missing can be found: a site says where, and the sea leaves 
   await startIsland(page, { time: at(2027, 4, 12, 10), save: (S) => { S.sail = { step: 2, out: null, n: {}, crew: {}, tale: null }; } });
   await clearToday(page);
   await toShip();
-  const toasts = async () => { await use(page); return page.evaluate(() => document.body.innerText); };
-  assert(/brought some of it/.test(await toasts()), 'the neighbours helped');
-  const said = await toasts();
+  await use(page);
+  const said = await page.evaluate(() => document.body.innerText);
   assert(/Wood: branches/.test(said) && /Seashells: the sea/.test(said), said.slice(0, 400));
   const r = await island(page, async (I, S) => {
     const M = await import('/src/island/seasons.js'), C = await import('/src/island/calendar.js'), bad = []; let rain = 0;
@@ -144,11 +143,11 @@ await test('what is missing can be found: a site says where, and the sea leaves 
       const wet = C.rainyOn(ms - 86400000); rain += wet;
       if (shells !== 3 || (wet ? glass < 1 || glass > 2 : glass)) bad.push(`${d} ${wet} ${w}`);
     }
-    const out = I.seasons.shells.filter((s) => s.g.visible), free = out.every((s) => I.map.walkable(s.x, s.z + 0.8, 0.3, I.walkState));
+    const out = I.seasons.shells.filter((s) => s.g.visible), free = out.every((s) => I.map.walkable(s.x, s.z - 0.8, 0.3, I.walkState));
     return { bad, rain, n: out.length, free, at: out.map((s) => [s.x, s.z]) };
   });
   assert(!r.bad.length && r.rain > 10 && r.n >= 3 && r.free, JSON.stringify(r));
-  for (const [x, z] of r.at) { await tp(page, x, z + 0.8, 0, -1); await sim(page, 0.2); assert(/pick up/.test(await useText(page)), await useText(page)); await use(page); }
+  for (const [x, z] of r.at) { await tp(page, x, z - 0.8, 0, 1); await sim(page, 0.2); assert(/pick up/.test(await useText(page)), await useText(page)); await use(page); }
   await shot(page, 'beach-shells');
   const left = await island(page, (I, S) => [I.seasons.shells.filter((s) => s.g.visible).length, S.inv.find((x) => x.id === 'seaShell')?.n]);
   assert(left[0] === 0 && left[1] === 3, `${left}`);

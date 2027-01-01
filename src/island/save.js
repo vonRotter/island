@@ -147,6 +147,10 @@ export function count(save, id) {
   return n;
 }
 
+const itemsName = (tr, id, n) => { const key = `isl.many.${id}`, many = n === 1 ? key : tr(key); return many === key ? tr(`isl.i.${id}`) : many; };
+/** "6 sea shells", "1 carrot", "4 wood". */
+export const nItems = (tr, id, n) => `${n} ${itemsName(tr, id, n)}`;
+
 /**
  * A list of things to bring, for a task: "5 wood (5/5), 3 stone (0/3)", and for one still missing from the bag but
  * waiting in the cottage chest, " · in your chest: 3" (play-test: gifts with a full bag went to the chest, and the task
@@ -156,7 +160,7 @@ export function needList(save, need, tr) {
   return need.map(([it, k]) => {
     const have = count(save, it), inChest = (save.chest || []).filter((x) => x.id === it).reduce((a, b) => a + b.n, 0);
     const note = have < k && inChest ? tr('isl.q.inChest', { n: Math.min(inChest, k - have) }) : '';
-    return `${k} ${tr(`isl.i.${it}`)} (${Math.min(k, have)}/${k})${note}`;
+    return `${nItems(tr, it, k)} (${Math.min(k, have)}/${k})${note}`;
   }).join(', ');
 }
 
