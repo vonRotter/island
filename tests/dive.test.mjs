@@ -78,8 +78,9 @@ await test('every crab type has a body, sits on the floor (also on the reef slop
     // spots in the open (not behind a chest, a clam or a kelp: those stand in front of the lane)
     const busy = [...C.chests, ...C.clams, ...C.kelps].map((o) => o.x);
     const free = []; for (let x = -44; x < -11 && free.length < K.walkers.length; x += 0.5) if (busy.every((b) => Math.abs(b - x) > 1.8) && free.every((f) => x - f > 2.6)) free.push(x);
-    for (const [i, w] of K.walkers.entries()) { if (free[i] !== undefined) w.x = w.hx = w.tx = free[i]; w.wait = 1e9; }
-    const slope = K.walkers.find((w) => w.kind === 'lobster'); slope.x = slope.hx = slope.tx = 15; // (on the reef slope)
+    const slope = K.walkers.find((w) => w.kind === 'lobster'); // (it goes on the reef slope: the spots are for the others)
+    for (const [i, w] of [...K.walkers.filter((w) => w !== slope), slope].entries()) { if (free[i] !== undefined) w.x = w.hx = w.tx = free[i]; w.wait = 1e9; }
+    slope.x = slope.hx = slope.tx = 15;
     for (const c of [
       { type: 'flip', kind: 'red', at: { x: 22 } }, { type: 'flip', kind: 'hermit', at: { x: 25 } }, { type: 'free', kind: 'lobster', style: 'net', at: { x: 28 } },
       { type: 'free', kind: 'red', style: 'net', at: { x: 31 } }, { type: 'home', kind: 'baby', n: 3, at: { x: 34 }, to: { x: 40 } }, { type: 'find', item: 'spiralShell', at: { x: 43 } },
