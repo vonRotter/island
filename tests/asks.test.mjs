@@ -255,6 +255,8 @@ await test('the rule in the task list and the "!": a story step first, the reque
     const ok = { who, news, line: !!line, tasks: I.allTasks() };
     delete S.quests[who];
     S.npcs[who].q = def.length; // (nothing more to ask)
+    // (and no big job of the town's to ask about, like Bram's workshop: that comes before a little task)
+    S.mend = { step: 1, job: null, done: {}, last: null }; S.air = { step: 1, t: {}, flown: null, trips: 0, isles: {}, talks: {} }; S.town.market.step = 2;
     ok.newsAfter = I.play.hasNews(who);
     return ok;
   });

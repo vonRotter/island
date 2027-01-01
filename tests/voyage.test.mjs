@@ -14,7 +14,7 @@ const give = (list) => island(page, (I, S, G, list) => I.giveItems(list, true), 
 await test('Grumbleton admits it: not before you are friends and the workshop is open', async () => {
   await startIsland(page, { time: DAY, save: (S) => { for (const id of ['hazel', 'rosa', 'bram', 'grumbleton', 'pip', 'hoot', 'coach', 'mumble', 'ulla', 'asta']) S.npcs[id] = { pts: 4, talkAt: 0, giftAt: 0, ev: 0, q: 0, met: true }; } });
   await clearToday(page);
-  const asks = () => island(page, (I) => I.town.sail.hasNews('grumbleton'));
+  const asks = () => island(page, (I) => I.town.voyage.hasNews('grumbleton'));
   assert(!(await asks()), 'not yet');
   await island(page, (I, S) => { S.mend = { step: 2, job: null, done: {}, last: null }; S.npcs.grumbleton.pts = 60; I.town.refresh(); });
   assert(await asks(), 'now');
@@ -35,7 +35,7 @@ await test('hull, sail and lantern: three jobs, each with its own puzzle', async
     await toWalk(page);
     assert((await V()).step === step, `${what}: ${JSON.stringify(await V())}`);
   }
-  const look = await island(page, (I) => { const F = I.town.sail.fix; return [F.hole.visible, F.planks.visible, F.rag.visible, F.lamp.visible, I.map.ship.userData.sailParts[0].visible]; });
+  const look = await island(page, (I) => { const F = I.town.voyage.fix; return [F.hole.visible, F.planks.visible, F.rag.visible, F.lamp.visible, I.map.ship.userData.sailParts[0].visible]; });
   assert(look.join() === 'false,true,false,true,true', `the ship looks mended: ${look}`);
 });
 
@@ -44,7 +44,7 @@ await test('the maiden voyage: everybody is on the pier, it sails out and comes 
   await use(page);
   await sim(page, 1.6);
   await sim(page, 1);
-  const folk = await island(page, (I) => I.town.sail.scene?.folk.length);
+  const folk = await island(page, (I) => I.town.voyage.scene?.folk.length);
   assert(folk === 9, `${folk} neighbours on the pier`);
   await shot(page, 'sail-launch');
   const said = await listen(page, [1]);
@@ -71,14 +71,14 @@ await test('cargo for a harbour: what they ask for pays best; at night the ship 
   await use(page);
   assert(!(await rawKeys(page)).length, `raw keys: ${await rawKeys(page)}`);
   await listen(page, [0, 0]); // to Crow Harbour, and Rosa may come
-  let p = await island(page, (I) => I.town.sail.pick && { list: I.town.sail.pick.list, crew: I.town.sail.pick.crew });
+  let p = await island(page, (I) => I.town.voyage.pick && { list: I.town.voyage.pick.list, crew: I.town.voyage.pick.crew });
   assert(p && p.crew === 'rosa' && !p.list.includes('sardine'), JSON.stringify(p));
   await sim(page, 0.3);
   await key('KeyE');
   await key('KeyS');
   await key('KeyE'); // (only as much as there is room for)
   await key('KeyA');
-  const n = await island(page, (I) => [I.town.sail.loaded, I.town.sail.value]);
+  const n = await island(page, (I) => [I.town.voyage.loaded, I.town.voyage.value]);
   assert(n[0] === 11 && n[1] > 0, `${n}`);
   await shot(page, 'sail-hold');
   assert(!(await rawKeys(page)).length, `raw keys: ${await rawKeys(page)}`);

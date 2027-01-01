@@ -1050,7 +1050,7 @@ export class SoloIslandScene extends BaseScene {
         case 'jobs': this.town.board.updatePanel(panel, dt); break; // the notice board (board.js)
         case 'market': this.town.market.updatePanel(panel, dt); break; // what you put on your stall (market.js)
         case 'school': this.town.school.updatePanel(panel, dt); break; // the class book (school.js)
-        case 'voyage': this.town.sail.updatePanel(panel, dt); break; // filling the hold (voyage.js)
+        case 'voyage': this.town.voyage.updatePanel(panel, dt); break; // filling the hold (voyage.js)
         case 'air': this.town.air.updateAir({ ...panel, a: panel.a || inp.a }, dt); break; // up in the balloon (air.js)
         case 'mend': this.town.mend.updatePanel(panel, dt); break; // at the workbench (mend.js)
         case 'loom': this.town.loom.updatePanel(panel, dt); break; // weaving, and your clothes (loom.js)

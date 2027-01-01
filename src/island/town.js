@@ -60,11 +60,11 @@ export class Town {
     this.school = new School(host, this);
     this.mend = new Mend(host, this);
     this.air = new Air(host, this);
-    this.sail = new Voyage(host, this);
+    this.voyage = new Voyage(host, this);
     this.camp = new Camp(host, this);
     this.board = new Board(host, this);
     this.page = new TownPage(host, this);
-    this.parts = [this.camp, this.upkeep, this.board, this.market, this.loom, this.school, this.mend, this.air, this.sail, this.house, this.mine];
+    this.parts = [this.camp, this.upkeep, this.board, this.market, this.loom, this.school, this.mend, this.air, this.voyage, this.house, this.mine];
     this.scene = null; // the arrival or the dinner while it plays
     this.build();
     if (!host.save.intro) this.setWelcome();
@@ -446,10 +446,10 @@ export class Town {
 
   talk(n, done) {
     if (this.camp.talk(n, done)) return true;
-    return this.loom.talk(n, done) || this.mend.talk(n, done) || this.air.talk(n, done) || this.sail.talk(n, done) || this.market.talk(n, done) || this.board.talk(n, done);
+    return this.loom.talk(n, done) || this.mend.talk(n, done) || this.air.talk(n, done) || this.voyage.talk(n, done) || this.market.talk(n, done) || this.board.talk(n, done);
   }
 
-  hasNews(id) { return this.camp.hasNews(id) || this.loom.hasNews(id) || this.mend.hasNews(id) || this.air.hasNews(id) || this.sail.hasNews(id) || this.market.hasNews(id) || this.board.hasNews(id); }
+  hasNews(id) { return this.camp.hasNews(id) || this.loom.hasNews(id) || this.mend.hasNews(id) || this.air.hasNews(id) || this.voyage.hasNews(id) || this.market.hasNews(id) || this.board.hasNews(id); }
 
   mapItems() {
     const out = this.host.story.mapItems().concat(this.parts.flatMap((p) => p.mapItems?.() || []));
@@ -472,7 +472,7 @@ export class Town {
   }
 
   /** ...and the lines that come further down: what you have taken on yourself. */
-  jobs() { return [...this.loom.tasks(), ...this.school.tasks(), ...this.mend.tasks(), ...this.air.tasks(), ...this.sail.tasks(), ...this.market.tasks(), ...this.board.tasks(), ...this.house.tasks()]; }
+  jobs() { return [...this.loom.tasks(), ...this.school.tasks(), ...this.mend.tasks(), ...this.air.tasks(), ...this.voyage.tasks(), ...this.market.tasks(), ...this.board.tasks(), ...this.house.tasks()]; }
 
   /** Where a newcomer in the camp is now (talk.js scheduleNpc), or null. */
   schedule(id, at) { return this.camp.schedule(id, at); }
