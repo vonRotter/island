@@ -56,8 +56,8 @@ await test('a minimal old save (only a few early fields) opens without errors an
   await startIsland(page, { time: D0, raw, name: 'Minimal' });
   await sim(page, 3);
   await toWalk(page);
-  const r = await island(page, (I, S) => ({ coins: S.coins, inv: S.inv.map((i) => i.id), zz: !!S.zz, sea: !!S.sea, cafe: !!S.cafe, invV: S.invV, hazel: S.npcs.hazel.pts }));
-  assert(r.coins === 55 && r.inv.includes('zipzap') && r.inv.includes('wood') && r.zz && r.sea && r.cafe && r.invV === 2 && r.hazel === 12, JSON.stringify(r));
+  const r = await island(page, (I, S) => ({ coins: S.coins, inv: S.inv.map((i) => i.id), zz: !!S.zz, sea: !!S.sea, cafe: !!S.cafe, slots: S.inv.map((i) => i.slot).join(), hazel: S.npcs.hazel.pts }));
+  assert(r.coins === 55 && r.inv.includes('zipzap') && r.inv.includes('wood') && r.zz && r.sea && r.cafe && r.slots === '0,1,2' && r.hazel === 12, JSON.stringify(r));
   // a day of things: the menu, the journal's tabs, the bag, talking, a new day
   await island(page, (I) => { I.openMode(0); I.closeMode(); for (const t of ['map', 'friends', 'tasks', 'cal', 'fish', 'museum', 'town', 'coming']) { I.journal.open(t); } I.journal.close(); I.openBag(); I.bagUi.close(); });
   await setTime(page, D0 + 86400e3);

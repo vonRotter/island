@@ -107,6 +107,7 @@ await test('chapter 6: mend the stairs, invite four friends, and the Lamp Festiv
   await talkTo(page, 'bram');
   await sim(page, 4);
   await shot(page, 'story-festival');
+  assert(await island(page, (I) => { const was = I.seasons.rainy; I.seasons.rainy = true; I.seasons.update(0.01); const wet = I.seasons.rain.visible; I.seasons.rainy = was; return !wet; }), 'a dry evening, whatever the weather');
   assert((await rawKeys(page)).length === 0, `raw keys ${await rawKeys(page)}`);
   const said = await listen(page);
   assert(said.length >= 9 && !said.includes('story.fest.coach'), `Coach Bo is not here yet: ${said}`);

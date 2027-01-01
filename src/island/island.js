@@ -635,7 +635,7 @@ export class SoloIslandScene extends BaseScene {
     const season = this.seasons?.season || 'summer';
     const music = musicFor(h, this.isle2?.here() ? 'summer' : season);
     this.game.audio.playMusic(music, { fade: first ? 0 : 4, level: pr.music ? 1 : 0 });
-    const amb = P ? ambienceFor({ x: P.x, z: P.z, y: P.fy, h, season, rainy: !!this.seasons?.rainy, indoors: this.indoors, isle: !!this.isle2?.here() }) : {};
+    const amb = P ? ambienceFor({ x: P.x, z: P.z, y: P.fy, h, season, rainy: !!this.seasons?.rainy && !this.seasons.dry, indoors: this.indoors, isle: !!this.isle2?.here() }) : {};
     this.game.audio.setAmbience(amb, { level: pr.amb ? 1 : 0 });
     this.soundState = { music, amb, musicOn: pr.music, ambOn: pr.amb };
   }

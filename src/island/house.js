@@ -78,7 +78,7 @@ export class House {
     host.mode = 'festival';
     host.story.fadeTo(1, 0.6, t('house.fade'), () => {
       town.refresh();
-      cast.forEach((n, i) => { const [x, z] = GUESTS[i]; town.hold(n, D.x + x, D.z + z, -x, -0.6 - z); });
+      cast.forEach((n, i) => { const [x, z] = GUESTS[i]; town.hold(n, D.x + x, D.z + z, -x, i < 2 ? 1.2 : -0.6 - z); }); // (the two who speak turn to you, the rest look at the house)
       p.x = D.x; p.z = D.z + 1.5; p.fx = 0; p.fz = -1;
       p.ch.face(0, -1);
       host.snapCamera();

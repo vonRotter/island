@@ -90,6 +90,9 @@ export class Seasons {
   }
 
   get S() { return this.host.save; }
+  /** The rain's look is lifted: the sun spell for an hour (wizard.js), and the evenings that have an hour of their own (the Lamp Festival,
+   *  the welcome dinner). The crops are wet anyway. */
+  get dry() { return !!this.host.odd?.wizard?.sunny || this.host.forceHour != null; }
 
   refresh() {
     const at = now();
@@ -177,7 +180,7 @@ export class Seasons {
     } else if (this.season === 'autumn' && !away) {
       s = { ...s, sun: new THREE.Color(s.sun).lerp(new THREE.Color(0xffc890), 0.25).getHex() };
     }
-    if (!this.rainy || away || this.host.odd?.wizard?.sunny) return s; // Shell Isle is sunny whatever the weather at home (and the sun spell clears it: wizard.js)
+    if (!this.rainy || away || this.dry) return s; // Shell Isle is sunny whatever the weather at home
     // a snowy day is soft and pale, not dark: the snow on the ground lights it up
     const snow = this.season === 'winter', to = snow ? 0xd3deec : 0x8a94a8;
     const gray = (c, k) => new THREE.Color(c).lerp(new THREE.Color(to), k).getHex();
@@ -186,9 +189,9 @@ export class Seasons {
 
   update(dt) {
     const host = this.host;
-    const sun = !!host.odd?.wizard?.sunny; // the sun spell lifts the rain's look for an hour (wizard.js); the crops are wet anyway
-    const show = this.rainy && !sun && !host.indoors && !host.isle2?.here() && this.season !== 'winter'; // winter: snow instead
-    this.look.update(dt, { indoors: host.indoors || host.isle2?.here() || sun, heavy: this.rainy && !sun }); // Shell Isle is always warm
+    const dry = this.dry;
+    const show = this.rainy && !dry && !host.indoors && !host.isle2?.here() && this.season !== 'winter'; // winter: snow instead
+    this.look.update(dt, { indoors: host.indoors || host.isle2?.here() || dry, heavy: this.rainy && !dry }); // Shell Isle is always warm
     this.sled.animate(dt, host.time);
     for (const sh of this.shells) if (sh.g.visible) { sh.g.userData.glint.rotation.y += dt * 3; sh.g.userData.glint.scale.y = 0.6 + Math.sin(host.time * 5 + sh.i) * 0.4; }
     this.rain.visible = show;
