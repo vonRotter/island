@@ -948,7 +948,7 @@ export class IslandMap {
     ship.scale.setScalar(1.25);
     this.live(ship, P.ship.x, P.ship.z, Math.PI / 2, SEA_Y - 0.1);
     this.ship = ship;
-    this.boxObs(P.ship.x, P.ship.z, 1.6, 4.2);
+    this.shipObs = this.boxObs(P.ship.x, P.ship.z, 1.6, 4.2); // (out of the way while it is at sea: voyage.js)
     // gangplank
     const gp = mesh(box(3.6, 0.1, 0.9), WOOD, 0, 0, 0);
     gp.rotation.z = -0.15;

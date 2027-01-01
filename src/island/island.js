@@ -91,7 +91,7 @@ const ROOMS = [
   { id: 'hall', name: 'isl.hall', x: HALL.x, z: HALL.z, hw: 5.4, z0: HALL.z + 2.6 - HALL.d, z1: HALL.z + 2.6, tag: [5.6, 2.8] },
 ];
 // panels where Esc closes (it arrives as their [C]); anywhere else that is not walking it pauses (freezePause)
-const ESC_BACK = new Set(['bag', 'zzbench', 'shop', 'letter', 'cook', 'bench', 'shelf', 'deco', 'museum', 'album', 'board', 'journal', 'crabs', 'today', 'mystery', 'jobs', 'market', 'loom', 'school', 'mend', 'photo', 'scope', 'post']);
+const ESC_BACK = new Set(['bag', 'zzbench', 'shop', 'letter', 'cook', 'bench', 'shelf', 'deco', 'museum', 'album', 'board', 'journal', 'crabs', 'today', 'mystery', 'jobs', 'market', 'loom', 'school', 'mend', 'voyage', 'photo', 'scope', 'post']);
 const BRANCH_RESPAWN = 15 * MIN;
 const ZZ_SCALE = 0.8; // the Zip-Zap in the hand: about half the bean's height (it was 1.55, longer than the bean)
 const SLIDE = 1.6, SLIDE_V = 5; // ground steeper than this (a cliff face) has no foothold: you slide down it, this fast
@@ -534,7 +534,7 @@ export class SoloIslandScene extends BaseScene {
 
   /** True while a full panel (or the bag) covers the screen: the toast queue waits. */
   get panelOpen() {
-    return this.hud.panel.style.display !== 'none' || ['bag', 'zzbench', 'shop', 'letter', 'cook', 'log', 'bench', 'cal', 'menu', 'photo', 'album', 'museum', 'sail', 'board', 'tourEnd', 'festival', 'journal', 'crabs', 'map', 'jobs', 'market', 'loom', 'school', 'mend', 'air', 'shelf', 'today', 'mystery', 'post'].includes(this.mode) || !!this.helpEl || !!this.story?.fest;
+    return this.hud.panel.style.display !== 'none' || ['bag', 'zzbench', 'shop', 'letter', 'cook', 'log', 'bench', 'cal', 'menu', 'photo', 'album', 'museum', 'sail', 'board', 'tourEnd', 'festival', 'journal', 'crabs', 'map', 'jobs', 'market', 'loom', 'school', 'mend', 'air', 'voyage', 'shelf', 'today', 'mystery', 'post'].includes(this.mode) || !!this.helpEl || !!this.story?.fest;
   }
 
   picture3d(key, make) {
@@ -914,7 +914,7 @@ export class SoloIslandScene extends BaseScene {
       } else n.tag.style.display = 'none';
       // asleep at home: the zzz floats over the roof; asleep outside (on the way home): over the head
       const home = n.inside && this.homes.home(n.id);
-      if (n.sleep && home && P && Math.hypot(P.x - home.zzz.x, P.z - home.zzz.z) < 18) this.game.ui.place(n.zzz, home.zzz, cam);
+      if (n.sleep && home && !home.gone && P && Math.hypot(P.x - home.zzz.x, P.z - home.zzz.z) < 18) this.game.ui.place(n.zzz, home.zzz, cam);
       else if (n.sleep && !n.inside && seen && d < 14) this.game.ui.place(n.zzz, n.tagPos.clone().add(new THREE.Vector3(0.6, 0.4, 0)), cam);
       else n.zzz.style.display = 'none';
       if (!markShown && seen && !n.sleep && !n.inside && d < 16 && this.hasNews(n.id) && !n.talking) {
@@ -1050,6 +1050,7 @@ export class SoloIslandScene extends BaseScene {
         case 'jobs': this.town.board.updatePanel(panel, dt); break; // the notice board (board.js)
         case 'market': this.town.market.updatePanel(panel, dt); break; // what you put on your stall (market.js)
         case 'school': this.town.school.updatePanel(panel, dt); break; // the class book (school.js)
+        case 'voyage': this.town.sail.updatePanel(panel, dt); break; // filling the hold (voyage.js)
         case 'air': this.town.air.updateAir({ ...panel, a: panel.a || inp.a }, dt); break; // up in the balloon (air.js)
         case 'mend': this.town.mend.updatePanel(panel, dt); break; // at the workbench (mend.js)
         case 'loom': this.town.loom.updatePanel(panel, dt); break; // weaving, and your clothes (loom.js)

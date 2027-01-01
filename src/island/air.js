@@ -3,7 +3,7 @@ import { t, tFor, cap } from '../core/i18n.js';
 import { esc } from '../core/ui.js';
 import { markA11y } from '../core/outline.js';
 import { dayIndex, dayKey, dayRand } from './calendar.js';
-import { hourOf } from './save.js';
+import { hourOf, now } from './save.js';
 import { SEA_Y, heightAt } from './map.js';
 import { npcState, heartsOf } from './npcs.js';
 import { makeBalloon, makeBalloonParts, makeIslet, makeWisp } from './models/air.js';
@@ -120,7 +120,7 @@ export class Air {
     out.b = !this.canFly ? { text: t('air.h.done'), fn: () => host.game.audio.play('beep') } : !day ? { text: t('air.h.dark'), fn: () => host.game.audio.play('beep') } : { text: nm('air.h.go'), fn: () => this.ask() };
     return true;
   }
-  get hour() { return this.host.forceHour ?? hourOf(this.host.at?.() ?? Date.now() + (window.__islandTimeOffset || 0)); }
+  get hour() { return hourOf(now()); }
 
   opened() {
     this.D.step = 3;

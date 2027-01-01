@@ -196,7 +196,7 @@ export class Life {
     if (map.fountain) map.fountain.userData.spout.scale.setScalar(this.host.town.upkeep.is('pipe') ? 0.001 : 1 + Math.sin(t * 5) * 0.15); // (dry while the pipe is clogged)
     if (map.hall && this.host.arcade.on) for (const c of map.hall.userData.cabinets) c.icon.rotation.y += dt * 0.8;
     if (map.boat) { map.boat.position.y = SEA_Y + 0.05 + Math.sin(t * 1.4) * 0.05; map.boat.rotation.z = Math.sin(t * 1.1) * 0.05; }
-    if (map.ship) { map.ship.rotation.z = Math.sin(t * 0.7) * 0.02; map.ship.position.y = SEA_Y - 0.1 + Math.sin(t * 0.9) * 0.06; }
+    if (map.ship) { map.ship.rotation.z = Math.sin(t * 0.7) * 0.02 + (map.ship.userData.list || 0); map.ship.position.y = SEA_Y - 0.1 + Math.sin(t * 0.9) * 0.06; }
     for (const d of this.host.decoViews?.values() || []) {
       if (d.userData.spin) d.userData.spin.rotation.y += dt * 1.2;
       if (d.userData.wave) d.userData.wave.rotation.y = Math.sin(t * 2) * 0.25;

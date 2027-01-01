@@ -223,7 +223,7 @@ export class Homes {
   interactions(P, out, nm) {
     for (const h of Object.values(this.list)) {
       const n = this.host.npc(h.id);
-      if (!n?.inside || n.doorAnim || Math.hypot(P.x - h.spot.x, P.z - h.spot.z) > KNOCK_R) continue;
+      if (!n?.inside || h.gone || n.doorAnim || Math.hypot(P.x - h.spot.x, P.z - h.spot.z) > KNOCK_R) continue;
       const name = t(`isl.npc.${h.id}`);
       const knock = nm('isl.h.knock', { name });
       out.b = { text: h.closed ? `${t('isl.h.closed', { place: t(h.closed) })} · ${knock}` : knock, fn: () => this.knock(n) };
