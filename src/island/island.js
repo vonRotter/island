@@ -929,7 +929,7 @@ export class SoloIslandScene extends BaseScene {
   }
 
   /**
-   * The "!" over a neighbor must not cover a place sign (e.g. Keeper Bram by the Lighthouse Caves
+   * The "!" over a neighbor must not cover a place sign (e.g. Keeper Bram by the lighthouse's
    * sign): if it would, nudge it just beside or above that sign, whichever is the shortest move.
    */
   keepMarkOffSigns(at, rects) {

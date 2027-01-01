@@ -214,87 +214,6 @@ export function makeLighthouse(M) {
   return g;
 }
 
-/** Laser Ducks: a red-and-white fairground tent with a duck rail, counter and bunting. */
-export function makeTent(M) {
-  const g = new THREE.Group();
-  const n = 12;
-  for (let i = 0; i < n; i++) {
-    const a = (i / n) * Math.PI * 2;
-    if (Math.cos(a) > 0.8) continue; // open front: three panels left out on the door side (+z), where the counter stands
-    const p = mesh(box(1.25, 2.8, 0.1), i % 2 ? 0xffffff : 0xff5d73, Math.sin(a) * 2.6, 1.4, Math.cos(a) * 2.6);
-    p.rotation.y = a;
-    g.add(p);
-  }
-  const roof = new THREE.Group();
-  for (let i = 0; i < n; i++) {
-    const a = (i / n) * Math.PI * 2;
-    const seg = mesh(sharedGeo('isl-tentseg', () => new THREE.ConeGeometry(3.2, 2.2, 3, 1, true, 0, Math.PI / 6 + 0.02)), i % 2 ? 0xffffff : 0xff5d73, 0, 0, 0);
-    seg.rotation.y = a;
-    roof.add(seg);
-  }
-  roof.position.y = 3.9;
-  g.add(roof);
-  g.add(mesh(sph(0.22), COLORS.gold, 0, 5.1, 0));
-  g.add(mesh(cyl(0.03, 0.03, 1.2, 4), WOOD_DARK, 0, 5.6, 0));
-  const flag = mesh(box(0.6, 0.35, 0.03), 0x00d4e6, 0.3, 6.0, 0);
-  g.add(flag);
-  // counter and the duck rail at the back
-  g.add(mesh(box(4.0, 0.9, 0.5), 0x00a3b8, 0, 0.45, 2.4));
-  g.add(mesh(box(4.2, 0.12, 0.7), 0xffffff, 0, 0.95, 2.4));
-  g.add(mesh(box(4.0, 0.12, 0.3), WOOD_DARK, 0, 1.4, -1.6));
-  const ducks = new THREE.Group();
-  for (let i = 0; i < 5; i++) {
-    const d = new THREE.Group();
-    d.add(mesh(sph(0.22, 10, 8), 0xffd23f, 0, 0.2, 0));
-    d.add(mesh(sph(0.14, 10, 8), 0xffd23f, 0.12, 0.42, 0));
-    d.add(mesh(cone(0.06, 0.16, 6), 0xff8c42, 0.28, 0.42, 0).rotateZ(-Math.PI / 2));
-    d.position.set(-1.6 + i * 0.8, 1.45, -1.6);
-    ducks.add(d);
-  }
-  g.add(ducks);
-  g.userData.ducks = ducks;
-  // a laser blaster on the counter (just a toy)
-  g.add(mesh(box(0.5, 0.18, 0.18), 0x9b5de5, 0.9, 1.1, 2.4));
-  g.add(mesh(cyl(0.05, 0.05, 0.3, 6), 0x3ddc97, 1.25, 1.12, 2.4).rotateZ(Math.PI / 2));
-  // bulbs around the opening
-  for (let i = 0; i < 7; i++) g.add(mesh(sph(0.09, 8, 6), M.lamp, -1.8 + i * 0.6, 2.85, 2.55, false));
-  g.userData.door = new THREE.Vector3(0, 0, 3.6);
-  return g;
-}
-
-/** Sky Hop: a striped hot-air balloon tethered on kite hill. userData.balloon bobs. */
-export function makeBalloon() {
-  const g = new THREE.Group();
-  // basket
-  g.add(mesh(cyl(0.75, 0.6, 0.9, 10), 0xc68a52, 0, 0.45, 0));
-  g.add(mesh(tor(0.75, 0.07), WOOD_DARK, 0, 0.9, 0).rotateX(Math.PI / 2));
-  const up = new THREE.Group();
-  const cols = [0xff5d73, 0xffc93c, 0x4cc9f0, 0x3ddc97, 0x9b5de5, 0xff8c42];
-  for (let i = 0; i < 12; i++) {
-    const seg = mesh(sharedGeo('isl-balseg', () => {
-      const geo = new THREE.SphereGeometry(2.0, 4, 14, 0, Math.PI / 6 + 0.01);
-      return geo;
-    }), cols[i % 6], 0, 0, 0);
-    seg.rotation.y = (i / 12) * Math.PI * 2;
-    up.add(seg);
-  }
-  up.scale.set(1, 1.15, 1);
-  up.position.y = 4.4;
-  up.add(mesh(cyl(0.6, 0.4, 0.5, 10), 0xff5d73, 0, -2.25, 0));
-  for (let i = 0; i < 4; i++) {
-    const a = (i / 4) * Math.PI * 2 + 0.78;
-    const r = mesh(cyl(0.02, 0.02, 1.7, 4), 0xe8d5a8, Math.cos(a) * 0.62, -2.9, Math.sin(a) * 0.62, false);
-    up.add(r);
-  }
-  g.add(up);
-  g.userData.balloon = up;
-  // a tether rope and peg
-  g.add(mesh(cyl(0.03, 0.03, 1.6, 4), 0xe8d5a8, 1.0, 0.5, 0.4, false).rotateZ(0.9));
-  g.add(mesh(cyl(0.08, 0.08, 0.4, 6), WOOD_DARK, 1.6, 0.2, 0.4));
-  g.userData.door = new THREE.Vector3(0, 0, 1.8);
-  return g;
-}
-
 /** A timber mine entrance set into the cliff, with rails coming out. */
 export function makeMine() {
   const g = new THREE.Group();
@@ -331,7 +250,7 @@ export function makeRockfall() {
   return g;
 }
 
-/** Pillow Keep: a soft round tower with a cushion roof and pillows piled by the door. */
+/** A soft round tower with a cushion roof and pillows piled by the door. */
 export function makeKeepTower(M) {
   const g = new THREE.Group();
   g.add(mesh(cyl(2.4, 2.6, 5.2, 18), 0xd9cdf0, 0, 2.6, 0));
@@ -375,7 +294,7 @@ export function makeBurrow() {
   return g;
 }
 
-/** Knights & Builders: a small castle gate with two towers, banners and a golden bean on top. */
+/** The community house: a small castle gate with two towers, banners and a golden bean on top. */
 export function makeCastleGate() {
   const g = new THREE.Group();
   for (const sx of [-1, 1]) {
@@ -393,9 +312,7 @@ export function makeCastleGate() {
   g.add(mesh(box(3.3, 3.4, 0.3), STONE, 0, 1.7, -0.85)); // the gatehouse's back wall (you stop there from behind: no invisible wall)
   for (let i = 0; i < 4; i++) g.add(mesh(box(0.06, 3.3, 0.24), COLORS.ink, -0.9 + i * 0.6, 1.65, 0.62, false));
   // the golden bean
-  const bean = mesh(sharedGeo('isl-bean', () => new THREE.CapsuleGeometry(0.3, 0.3, 6, 12)), toon(COLORS.gold, { emissive: 0x443300 }), 0, 5.5, 0.4);
-  g.add(bean);
-  g.userData.bean = bean;
+  g.add(mesh(sharedGeo('isl-bean', () => new THREE.CapsuleGeometry(0.3, 0.3, 6, 12)), toon(COLORS.gold, { emissive: 0x443300 }), 0, 5.5, 0.4));
   g.userData.door = new THREE.Vector3(0, 0, 2.0);
   return g;
 }

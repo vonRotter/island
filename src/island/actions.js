@@ -69,7 +69,7 @@ export class Actions {
       door = pl; nd = d;
     }
     if (door?.cabinet !== undefined) {
-      if (this.placeOpen(door)) out.b = { text: `${nm('isl.enter')} · ${this.placeName(door)}`, fn: () => this.enterPlace(door) };
+      if (this.placeOpen(door)) out.b = { text: `${nm('isl.enterB')} · ${this.placeName(door)}`, fn: () => this.enterPlace(door) };
       else out.b = { text: t('town.noPower'), fn: () => this.game.audio.play('bump') };
       return this.fillDefaults(out, held);
     }

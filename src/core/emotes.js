@@ -5,7 +5,7 @@ import { toon, sharedGeo } from './palette.js';
 import { darken } from './character.js';
 
 // Emotes (the owner's emote round): four little ways to say something without words, everywhere you walk
-// (the solo island and Shell Isle, the shared island, Pillow Keep Solo's town).
+// (the island and Shell Isle).
 //
 // Controls: a gamepad's Y opens a small wheel over your bean (input.js PAD_EXTRA.emote; a pad remap moves it
 // like any button); the D-pad or the stick up / right / down / left plays heart / wave / dance / laugh at

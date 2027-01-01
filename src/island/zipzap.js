@@ -116,7 +116,7 @@ export class ZipZap {
     this.grass = [...add('grass', GRASS, makeTallGrass), ...add('grass', ISLE_GRASS, makeTallGrass, 100)];
     this.big = [...add('big', BIG, makeBigOre), ...add('big', ISLE_BIG, makeBigOre, 100)];
     this.trees = add('tree', TREES, makeChopTree);
-    // the Crystal Caves rockfall looks breakable too (and glows in the scan)
+    // the mine's rockfall looks breakable too (and glows in the scan)
     decorateRockfall(map.rockfall);
     this.rockfallGlow = makeScanGlow(this.glowMats.rock, 2.0, 2.0);
     this.rockfallGlow.position.set(0, 0, 1.0);

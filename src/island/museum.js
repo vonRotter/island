@@ -11,7 +11,7 @@ import { makeMuseum } from './models/seasons.js';
 // The island museum east of the square (milestone B3). Donate fish, sea finds and crystals to Curator Hoot:
 // the collection board shows a picture for every piece, empty silhouettes for the missing ones, and a
 // "donate" badge for things you carry. Milestones bring coins and decorations. Crystals come from the games
-// (letters after Lighthouse Caves and Crystal Caves), the glow cave on the reef and Shell Isle.
+// (the lighthouse and the mine), the glow cave on the reef and Shell Isle.
 // The crab update: crabs are never donated any more. The "Crab friends" wall fills itself as you help crabs
 // (a red crab, a snow crab, a lobster, a hermit crab and a baby crab); crabs an old save had donated stay on it.
 

@@ -1,29 +1,19 @@
-// The solo island core: a new profile's welcome (Aunt Hazel and Pip, the Zip-Zap and the seeds, the farming
+// The solo island core: a new arrival's start (Aunt Hazel, the Zip-Zap and the seeds, the farming
 // steps), walking, jumping and bumping into things, no stuck spots anywhere on the island (a grid of points:
 // from each one the bean can walk away, or the safety net puts it on a free spot), and the cottage door.
 import { open, close, startIsland, island, sim, at, test, assert, done, press, shot } from './helper.mjs';
-import { hold, tp, toWalk } from './isl.mjs';
+import { arrive, hold, tp, toWalk } from './isl.mjs';
 
 const page = await open();
 const D0 = at(2026, 11, 18, 11); // a Wednesday, late morning
 
-await test('a new profile: the welcome plays (Hazel and Pip), gives the Zip-Zap and seeds, and starts the farming steps', async () => {
-  await startIsland(page, { time: D0, name: 'Newbie', intro: false });
-  await sim(page, 1.5);
-  const d0 = await island(page, (I) => ({ mode: I.mode, who: I.dlg?.lines[I.dlg.i]?.who, n: I.dlg?.lines.length }));
-  assert(d0.mode === 'dialog' && d0.who === 'hazel' && d0.n >= 4, JSON.stringify(d0));
-  const said = [];
-  for (let i = 0; i < 12 && (await island(page, (I) => I.mode)) === 'dialog'; i++) {
-    said.push(await island(page, (I) => I.dlg.lines[I.dlg.i].key));
-    await sim(page, 0.3);
-    await press(page, 'KeyE'); // the question's first answer: "Show me how"
-    await sim(page, 0.2);
-  }
-  const r = await island(page, (I, S) => ({ intro: S.intro, tut: S.tut, inv: S.inv.map((i) => `${i.id}:${i.n}`), sel: I.held?.id, mode: I.mode, q: S.quests.hazel, task: I.tasks()[0] || '' }));
-  assert(said.some((k) => k?.startsWith('zz.pip.')), `Pip spoke: ${said.join()}`);
+await test('a new arrival: Hazel gives the Zip-Zap and seeds by the cottage, and starts the farming steps', async () => {
+  const said = await arrive(page, { time: D0, name: 'Newbie' });
+  const r = await island(page, (I, S) => ({ intro: S.intro, tut: S.tut, inv: S.inv.map((i) => `${i.id}:${i.n}`), sel: I.held?.id, mode: I.mode, task: I.tasks()[0] || '' }));
+  assert(said.length >= 4 && said.every((k) => !k.startsWith('zz.pip.')), `Hazel alone (Pip has not moved in): ${said.join()}`);
   assert(r.intro && r.mode === 'walk' && r.tut === 1, JSON.stringify(r));
   assert(r.inv.includes('zipzap:1') && r.inv.includes('radishSeed:6') && r.inv.includes('carrotSeed:3'), r.inv.join());
-  assert(r.sel === 'zipzap' && r.q && r.task.length > 3, JSON.stringify(r));
+  assert(r.sel === 'zipzap' && r.task.length > 3, JSON.stringify(r));
   await shot(page, 'island-intro-done');
 });
 

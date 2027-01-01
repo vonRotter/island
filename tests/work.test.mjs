@@ -70,7 +70,7 @@ await test('take a job on the board; carry a parcel, find a thing, clear a place
   for (const [x, z] of [[13.6, 39.8], [18.8, 41.0], [25.0, 40.4]]) { await tp(page, x, z - 1, 0, 1); await sim(page, 0.3); if (x === 13.6) await shot(page, 'work-clear'); await use(page, 0.6); }
   assert((await jobs())[2].st === 2, `the beach: ${JSON.stringify((await jobs())[2])}`);
   await setJobs([{ k: 'bring', id: 'd', st: 1, a: 'grumbleton', v: 'fish', n: 1 }]);
-  await island(page, (I) => I.giveItems([['sardine', 1]], true));
+  await island(page, (I) => I.giveItems([['minnow', 1]], true));
   await talkTo(page, 'grumbleton', [0]);
   assert((await jobs())[0].st === 2, `the fish: ${JSON.stringify((await jobs())[0])}`);
 });
@@ -90,7 +90,7 @@ await test('peace: hear both sides, a wrong word changes nothing, the right one 
 });
 
 await test('the big job of the week: hand in a bit at a time, a coin for everybody, and the next one the week after', async () => {
-  const w = await island(page, (I, S) => { S.town.board.week = { w: S.town.board.week.w, cat: 'wood', need: 14, got: 0, done: false }; I.giveItems([['wood', 9]], true); return S.town.board.week.w; });
+  const w = await island(page, (I, S) => { S.town.board.week = { w: S.town.board.week.w, cat: 'wood', need: 14, got: 0, done: false }; S.inv = S.inv.filter((i) => i.id !== 'wood'); I.giveItems([['wood', 9]], true); return S.town.board.week.w; });
   const give = async () => { await island(page, (I) => { I.town.board.open(); }); await sim(page, 0.4); await island(page, (I) => { I.town.board.i = I.town.board.rows().length - 1; }); await use(page); await toWalk(page); };
   await give();
   assert(await island(page, (I, S) => S.town.board.week.got) === 9, 'nine so far');
@@ -117,7 +117,7 @@ await test('the community house: room by room, each is seen from outside; the ki
     await sim(page, 0.2);
     const what = await useText(page);
     await island(page, (I, S, G, need) => I.giveItems(need, true), need);
-    if (room === 'bells') { assert(/eat/i.test(what), what); await use(page); await sim(page, 0.5); } // (today's dish first)
+    if (room === 'bells') { assert(/from the kitchen/.test(what), what); await use(page); await sim(page, 0.5); } // (today's dish first)
     await use(page);
     await sim(page, 0.3);
     await use(page);

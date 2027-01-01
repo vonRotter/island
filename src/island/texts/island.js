@@ -10,10 +10,8 @@ addStrings({
     'isl.bag': 'Bag: [B] picks up and puts down · [A] moves across · [BACK] closes',
     'isl.tasks': 'Tasks',
     'isl.coins': '{n}',
-    'isl.enter': '[B] go in', 'isl.enterB': '[B] play',
+    'isl.enterB': '[B] play',
 
-    'isl.locked.bridge': 'Fix the bridge to get here',
-    'isl.locked.mine': 'Rocks block the way. The Zip-Zap\'s rock buster would help!',
     'isl.best.new': 'not played yet',
 
     'isl.h.till': '[B] till the soil', 'isl.h.plant': '[B] plant {item}', 'isl.h.water': '[B] water', 'isl.h.harvest': '[B] harvest',
@@ -77,7 +75,7 @@ addStrings({
     'isl.grow.corn': '30 min', 'isl.grow.pumpkin': '2 hours', 'isl.grow.starfruit': '8 hours',
     'isl.d.lhLamp': 'lighthouse lamp', 'isl.d.flag': 'pirate flag', 'isl.d.bottle': 'ship in a bottle',
     'isl.d.kite': 'sky kite', 
-    'isl.d.banner': 'welcome banner', 'isl.d.statue': 'Mumble statue', 'isl.d.lantern': 'Bram\'s ship lantern',
+    'isl.d.banner': 'welcome banner', 'isl.d.statue': 'statue of Mumble', 'isl.d.lantern': 'Bram\'s ship lantern',
     'isl.d.spyglass': 'captain\'s spyglass', 'isl.d.rocket': 'toy rocket', 'isl.d.pumpkinLamp': 'pumpkin lantern', 'isl.d.gnome': 'garden gnome', 'isl.d.moonrock': 'moon rock',
 
     // ---------- letters (game rewards) ----------
@@ -146,7 +144,7 @@ addStrings({
     'isl.rosa.ev2.2': 'I saved five for you. And a bouquet, because you always bring me flowers.',
     'isl.rosa.ev2.3': 'This island got so much nicer since you came, {name}.',
     'isl.rosa.ev2.4': 'Now go plant those tomatoes!',
-    // Keeper Bram: the lighthouse keeper (Lighthouse Caves)
+    // Keeper Bram: the lighthouse keeper
     'isl.bram.meet': 'Ahoy there. I am Bram, the keeper of the lighthouse. I keep the lamp burning all night.',
     'isl.bram.chat1': 'The sea is calm today. The gulls are gossiping again.',
     'isl.bram.chat2': 'I sleep a little before dawn. Somebody has to watch the lamp.',
@@ -172,7 +170,7 @@ addStrings({
     'isl.bram.ev2.2': 'It has seen storms and whales and one very confused octopus.',
     'isl.bram.ev2.3': 'I want you to have it. Hang it by your house.',
     'isl.bram.ev2.4': 'Then I will see your light from my tower every night.',
-    // Grumbleton: the harbor master from Pudding Island, still giggling
+    // Grumbleton: the harbor master, still giggling
     'isl.grumbleton.meet': 'Hee hee! Harbor Master Grumbleton, at your service! Hee! Sorry. I was tickled once and I never stopped.',
     'isl.grumbleton.chat1': 'Hee! My ship, the Ticklish Tuna, is the finest ship in the harbor. It is also the only one.',
     'isl.grumbleton.chat2': 'A grumble who giggles. Who would have thought? Hee hee!',
@@ -245,10 +243,8 @@ addStrings({
     'isl.bag': 'Sekk: [B] tar opp og legger ned · [A] flytter over · [BACK] lukker',
     'isl.tasks': 'Oppgaver',
     'isl.coins': '{n}',
-    'isl.enter': '[B] gå inn', 'isl.enterB': '[B] spill',
+    'isl.enterB': '[B] spill',
 
-    'isl.locked.bridge': 'Reparer brua for å komme hit',
-    'isl.locked.mine': 'Steiner sperrer veien. Steinknuseren på Zipp-Zappen ville hjulpet!',
     'isl.best.new': 'ikke spilt ennå',
 
     'isl.h.till': '[B] grav opp jorda', 'isl.h.plant': '[B] plant {item}', 'isl.h.water': '[B] vann', 'isl.h.harvest': '[B] høst',
@@ -311,7 +307,7 @@ addStrings({
     'isl.grow.corn': '30 min', 'isl.grow.pumpkin': '2 timer', 'isl.grow.starfruit': '8 timer',
     'isl.d.lhLamp': 'fyrlykt', 'isl.d.flag': 'piratflagg', 'isl.d.bottle': 'skip i flaske',
     'isl.d.kite': 'himmeldrage', 
-    'isl.d.banner': 'velkomstbanner', 'isl.d.statue': 'Mumle-statue', 'isl.d.lantern': 'Brams skipslykt',
+    'isl.d.banner': 'velkomstbanner', 'isl.d.statue': 'statue av Mumle', 'isl.d.lantern': 'Brams skipslykt',
     'isl.d.spyglass': 'kapteinens kikkert', 'isl.d.rocket': 'lekerakett', 'isl.d.pumpkinLamp': 'gresskarlykt', 'isl.d.gnome': 'hagenisse', 'isl.d.moonrock': 'månestein',
 
     'isl.npcIn.hazel': 'tante Hassel', 'isl.npcIn.bram': 'fyrvokter Bram', 'isl.npcIn.hoot': 'kurator Hu', 'isl.npcIn.coach': 'trener Bo',

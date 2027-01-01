@@ -6,7 +6,7 @@ import { rareEventOn } from './calendar.js';
 import { dayKey, dayRand, birthdayOf, festivalOn, rainyOn, monthDays, seasonOf, SEASONS, SEASON_ICON, SEASON_FEST } from './calendar.js';
 import { wetEnd } from './farm.js';
 import { CROP_IDS, inSeason, isHardy } from './items.js';
-import { NPCS, npcState, heartsOf } from './npcs.js';
+import { npcState, heartsOf } from './npcs.js';
 import { PLACES, PIER, PLAZA, heightAt } from './map.js';
 import { mesh, cone, makeBunting } from './models/island.js';
 import { makeLanternString } from './models/yard.js';

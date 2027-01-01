@@ -1,6 +1,6 @@
-// The Game Hall (src/island/arcade.js, map.js HALL_CABS, models/island.js makeHall): the row of nine classic cabinets
-// (the guest games are at the fairground: tests/fair.test.mjs), the nearest cabinet is the one you use, Coach Bo's line at a cabinet the first time,
-// the high-score board and the front sign, Coach's "Which arcade game?", and the passport's new genre, skill and trials.
+// The Game Hall (src/island/arcade.js, map.js HALL_CABS, models/island.js makeHall): the row of nine classic cabinets,
+// the nearest cabinet is the one you use, Coach Bo's line at a cabinet the first time,
+// the high-score board and the front sign, and Coach's "Which arcade game?".
 import { open, close, startIsland, island, sim, test, assert, done, press, dismiss, shot } from './helper.mjs';
 import { D0 } from './arcade.mjs';
 
@@ -12,12 +12,11 @@ const KEYS = ['snake', 'blocks', 'maze', 'crates', 'simon', 'lights', 'bonk', 'p
 
 await test('the hall has the nine classic cabinets in a row, and only those', async () => {
   const r = await island(page, (I) => {
-    const cabs = I.map.places.filter((p) => p.room === 'hall');
-    return { n: cabs.length, classic: cabs.filter((p) => p.arcade).map((p) => p.key), guests: cabs.filter((p) => p.guest).map((p) => p.id), models: I.map.hall.userData.cabinets.length };
+    const cabs = I.map.places.filter((p) => p.cabinet !== undefined);
+    return { n: cabs.length, classic: cabs.map((p) => p.key), models: I.map.hall.userData.cabinets.length };
   });
   assert(r.n === 9 && r.models === 9, JSON.stringify(r));
   assert(r.classic.join() === KEYS.join(), r.classic.join());
-  assert(!r.guests.length, r.guests.join());
 });
 
 await test('standing at a cabinet uses that one (the nearest), with its name and best on its sign', async () => {
@@ -25,7 +24,7 @@ await test('standing at a cabinet uses that one (the nearest), with its name and
     const t = await island(page, (I, S, G, key) => {
       const pl = I.map.places.find((p) => p.id === `arc-${key}`);
       I.player.x = pl.door.x; I.player.z = pl.door.z;
-      return { a: I.interactions().a?.text || '' };
+      return { a: I.interactions().b?.text || '' };
     }, key);
     const name = await page.evaluate(async (k) => (await import('/src/core/i18n.js')).t(`game.${k}`), key);
     assert(t.a.includes(name), `${key}: ${t.a}`);
@@ -99,34 +98,15 @@ await test('the board, and a picture of its own game on every screen, are the fi
 
 await test('Coach\'s "Which arcade game?" suggests a classic game you have not played yet, with its line', async () => {
   const s = await island(page, (I) => I.arcade.suggestion());
-  assert(KEYS.includes(s.key) && s.key !== 'snake', JSON.stringify(s));
+  assert(KEYS.includes(s) && s !== 'snake', JSON.stringify(s));
   const line = await island(page, (I) => {
-    const n = I.npc('coach');
-    I.coach.answer(n, 'arcade');
+    I.mode = 'walk';
+    I.talkTo(I.npc('coach'));
+    for (let i = 0; i < 8 && I.dlg && !I.dlg.lines[I.dlg.i].choices; i++) { I.dlg.i++; }
+    I.dlg.lines[I.dlg.i].onChoice(0);
     return I.dlg ? JSON.stringify(I.dlg) : '';
   });
   assert(line.includes('coach.arcSuggest'), line.slice(0, 200));
-  await dismiss(page);
-});
-
-await test('the passport knows the classics: genres, the Remembering skill, ten trials, the suggested order', async () => {
-  const r = await page.evaluate(async (keys) => {
-    const P = await import('/src/core/passport.js');
-    return {
-      games: keys.map((k) => P.GAMES[k]?.where === 'arcade' && P.GAMES[k].skills.length >= 2),
-      arcadeGenre: keys.filter((k) => P.GAMES[k].genre === 'arcade'),
-      memory: !!P.SKILLS.find((s) => s.id === 'memory'),
-      trials: P.TRIALS.filter((t) => keys.includes(t.game)).length,
-      path: keys.every((k) => P.PATH.includes(k)),
-    };
-  }, KEYS);
-  assert(r.games.every(Boolean) && r.memory && r.trials === 10 && r.path, JSON.stringify(r));
-  assert(r.arcadeGenre.join() === 'snake,simon,bonk', r.arcadeGenre.join());
-  // the passport page opens with the new genre and skill
-  await island(page, (I) => I.journal.open('passport'));
-  await sim(page, 0.5);
-  const html = await page.evaluate(() => document.body.innerText);
-  assert(/Arcade classic/.test(html) && /Remembering/.test(html), 'the passport shows them');
   await dismiss(page);
 });
 

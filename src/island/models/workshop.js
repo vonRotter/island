@@ -1,5 +1,5 @@
 import * as THREE from 'three';
-import { COLORS, toon, sharedGeo } from '../../core/palette.js';
+import { COLORS, sharedGeo } from '../../core/palette.js';
 import { mesh, box, cyl, sph, cone, WOOD, WOOD_DARK } from './island.js';
 
 // The old workshop on the little hill east of the museum, with its lookout tower, and two yard decorations.

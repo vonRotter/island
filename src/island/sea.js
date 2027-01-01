@@ -59,7 +59,7 @@ export const SEA = {
 /** The night-only finds (also in the fish log, marked with a moon). */
 export const NIGHT_FINDS = Object.keys(SEA).filter((id) => SEA[id].night);
 export const TREASURE = { oldcoin: { sell: 40 }, pearl: { sell: 90 }, goldcup: { sell: 220 }, crystalShell: { sell: 400 } };
-/** Crystals for the museum (milestone B3): from Lighthouse Caves and Crystal Caves (letters), the glow cave and Shell Isle. */
+/** Crystals for the museum : from the lighthouse, the mine, the glow cave, and Shell Isle. */
 export const CRYSTALS = {
   lampCrystal: { sell: 120, color: 0xfff3b0, glow: 0x665522 }, roseQuartz: { sell: 60, color: 0xff9fd0, glow: 0x442233 },
   skyTopaz: { sell: 60, color: 0x8fd8ff, glow: 0x224455 }, sunCitrine: { sell: 60, color: 0xffc93c, glow: 0x553300 },

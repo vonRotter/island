@@ -47,7 +47,7 @@ export const PAD_LABELS = {
  * 'default' (every co-op game): A jump/confirm, B the "use" button, X the third one.
  * 'island' (the solo island and its dive, set by the scene's padLayout): A jumps, X uses, B is back;
  * the D-pad does not walk there (left/right: hotbar, up: bag, down: journal) and Y opens the emote wheel.
- * 'walk' (the shared island and Pillow Keep Solo's town): 'default' without Y as a second A, so Y opens the
+ * 'walk' (the island): 'default' without Y as a second A, so Y opens the
  * emote wheel there (core/emotes.js); menus still pick with A.
  * 'arcade' (the classic arcade games and the island's puzzles): A, then X for the second button, B is back.
  */

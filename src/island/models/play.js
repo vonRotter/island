@@ -420,7 +420,7 @@ export function makeMerchant() {
   return g;
 }
 
-/** A visitor's hot-air balloon (smaller than Sky Hop's; it lands and takes off). userData.top is the envelope. */
+/** A visitor's hot-air balloon (it lands and takes off). userData.top is the envelope. */
 export function makeVisitorBalloon() {
   const g = new THREE.Group();
   g.add(mesh(box(1.1, 0.7, 1.1), 0xa0704a, 0, 0.35, 0), mesh(box(1.2, 0.1, 1.2), 0x8a5a32, 0, 0.72, 0, false));

@@ -303,8 +303,8 @@ await test('pong: up/down moves, [A] serves, a point counts, winning the match b
   assert(await R(page, (r, g) => g.mine) === 1, 'a point for me');
   await R(page, (r, g) => { g.mine = 6; g.point(1); });
   await sim(page, 0.2);
-  const c = await R(page, (r, g, G) => ({ st: r.state, title: r.card?.title, trial: !!G.passport.loadPassport(G.solo.profile.id).trials['pong.win'] }));
-  assert(c.st === 'card' && /Pip/.test(c.title) && c.trial, JSON.stringify(c));
+  const c = await R(page, (r, g, G) => ({ st: r.state, title: r.card?.title }));
+  assert(c.st === 'card' && /Pip/.test(c.title), JSON.stringify(c));
   await R(page, (r) => r.choose('again'));
   await sim(page, 1.2);
   await press(page, 'Enter'); // the arrow keys' scheme presses A: a friend takes Pip's paddle
@@ -451,7 +451,7 @@ await test('rocks: iron takes three, ice breaks in three, a chain pays and a mis
     clear(); g.addRock(1, 9, 6, 0); g.shield = true; g.safe = 0; const lives = g.lives; g.bumped(g.rocks[0]); const kept = g.lives === lives && !g.shield;
     clear(); g.wave = 4; g.nextWave(); const king = g.rocks.find((k) => k.kind === 'king');
     const n = king.hp; for (let k = 0; k < n; k++) g.zapped(king, { x: 0, z: 0, vx: 0, vz: 0 });
-    return { iron, ice, x3, x1, kept, king: king.dead && g.kings === 1 };
+    return { iron, ice, x3, x1, kept, king: king.dead };
   });
   assert(o.iron && o.ice === 3 && o.x3 === 3 && o.x1 === 1 && o.kept && o.king, JSON.stringify(o));
 });

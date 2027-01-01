@@ -166,7 +166,7 @@ export function makeStump() {
   return g;
 }
 
-/** The Crystal Caves rockfall gets the same breakable look: cracks and ore gems on its stones. */
+/** The mine's rockfall gets the same breakable look: cracks and ore gems on its stones. */
 export function decorateRockfall(g) {
   const sparkles = [];
   for (const [x, y, k] of [[-1.0, 0.8, 0], [0.3, 1.0, 1], [1.2, 0.7, 2], [-0.3, 1.7, 3], [0.8, 1.55, 0], [0.1, 0.45, 2]]) {

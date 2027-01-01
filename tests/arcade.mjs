@@ -47,7 +47,7 @@ export async function holdClock(page) {
 
 /** A fresh profile and island (once per file), then a classic game from its cabinet key; past the first card and Ready. */
 export async function startArcade(page, key, { tutorial = 'skip', settle = 1.3 } = {}) {
-  if (!(await page.evaluate(() => !!window.game.solo))) await startIsland(page, { time: D0 });
+  if (!(await page.evaluate(() => !!window.__testProfile))) await startIsland(page, { time: D0 });
   await holdClock(page);
   await page.evaluate((k) => window.game.startGame(k), key);
   await page.waitForFunction((k) => window.game.current?.key === k && !window.game.switching && !!window.game.current.runner, key, { timeout: 30000 });

@@ -226,7 +226,7 @@ await test('with every look on, a puzzle lock (clipped board), a Game Hall game,
   const pz = await island(page, (I) => ({ mode: I.mode, runner: !!I.puzzles.runner, tilt: I.look.tilt }));
   assert(pz.runner && pz.mode === 'puzzle' && pz.tilt < 0.6, 'a puzzle lock ' + JSON.stringify(pz));
   await shot(page, 'graphics-puzzle');
-  await island(page, (I) => I.puzzles.finish('hollow', {}));
+  await island(page, (I) => I.puzzles.close({}, () => {}));
   // Rock Patrol (localClipping) and the other scenes: drawn straight, as before
   for (const key of ['rocks']) {
     await page.evaluate((k) => window.game.startGame(k), key);

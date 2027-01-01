@@ -53,7 +53,8 @@ export async function setTime(page, ms) {
 /**
  * Start the solo island with a new profile at a date (ms). opts.intro: skip the welcome (default true).
  * opts.save: a function (as a string) run as (S) => {...} on the island save before the island opens.
- * opts.raw: an island save object to start from (an old save, say).
+ * opts.raw: an island save object to start from (one with fields missing, say). Without a town of its own it gets one as
+ * opts.town says; with `town: null` in it, it is an island from before the town.
  * opts.town: how far the little town has come (src/island/residents.js): 'settled' (default: you are a neighbour, all four
  * newcomers live here, and nothing breaks), 'open' (just after the welcome dinner: nobody has come yet) or 'home'
  * (you have only just got the cottage). With intro: false you stand on the ferry.
@@ -66,12 +67,12 @@ export async function startIsland(page, { time, name = 'Tess', intro = true, sav
     // prepare the save before the island scene loads it
     const key = P.saveKey(prof.id);
     const progress = {};
-    if (raw) progress.island = raw;
-    else if (intro || save) {
-      const { freshIsland } = await import('/src/island/save.js');
-      const S = freshIsland();
-      if (intro) { S.intro = true; S.tut = 8; S.inv = [{ id: 'zipzap', n: 1, slot: 0 }]; }
-      if (intro) {
+    const { freshIsland } = await import('/src/island/save.js');
+    if (raw?.town === null) progress.island = raw;
+    else if (raw || intro || save) {
+      const S = raw ? { ...raw, town: raw.town || freshIsland().town } : freshIsland();
+      if (intro && !raw) { S.intro = true; S.tut = 8; S.inv = [{ id: 'zipzap', n: 1, slot: 0 }]; }
+      if (intro && !raw?.town) {
         const { settleTown, GOALS } = await import('/src/island/residents.js');
         const { dayIndex } = await import('/src/island/calendar.js');
         const T = S.town;

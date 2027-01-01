@@ -105,7 +105,7 @@ await test('3. a new profile\'s first three days: no torn page, no little task, 
       S.hook = null; S.hookLast = -99;
       const hook = !!I.todayBoard.issueHook(ms);
       S.hook = keepHook; S.hookLast = keepLast;
-      return { d: C.dayIndex(ms) - S.born, mystery: I.events.hasNews('hoot'), task: I.play.hasNews(P.taskOn(ms)) || !!I.play.asks(P.taskOn(ms)), hook, crab: I.crabs.tasks().length > 0, fest: C.festivalOn(ms) || null };
+      return { d: C.dayIndex(ms) - S.born, mystery: I.events.hasNews('hoot'), task: I.play.hasNews(P.taskOn(S, ms)) || !!I.play.asks(P.taskOn(S, ms)), hook, crab: I.crabs.tasks().length > 0, fest: C.festivalOn(ms) || null };
     }));
   }
   // task: the little task is due (or shown). Whether it is shown now also depends on the one-ask rule (a villager with a

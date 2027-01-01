@@ -12,7 +12,6 @@ import { makeDeco4, DECO4 } from './models/lighthouse.js';
 import { makeDeco5, DECO5 } from './models/workshop.js';
 import { makeDeco7, DECO7, makeShell } from './models/crabs.js';
 import { SHELLS, CRAFT_SHELLS, isShell } from './crabdata.js';
-import { isTrophy } from './shelf.js';
 import { makeDeco9, DECO9 } from './models/play.js';
 import { makeDeco10, DECO10 } from './models/puzzles.js';
 import { makeDeco11, DECO11 } from './models/keepsakes.js';

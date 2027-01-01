@@ -376,7 +376,7 @@ export class Camp {
 
   tasks() {
     const c = this.c, { town } = this;
-    if (!c) return this.letters.length ? [`✉️ ${t('camp.task.letter', { names: nameList(this.letters.map((id) => town.name(id))) })}`] : [];
+    if (!c) return this.letters.length ? [`📮 ${t('camp.task.letter', { names: nameList(this.letters.map((id) => town.name(id))) })}`] : [];
     const name = town.name(c.id);
     if (this.away || c.step === 0) return [`🏕️ ${t('camp.task.meet', { name })}`];
     if (c.step === 1) return [`🏕️ ${t(this.errandReady() ? 'camp.task.back' : `camp.${c.id}.task`, { name })}`];

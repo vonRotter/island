@@ -2,8 +2,8 @@
 // harvest, ship; growth over a night and days, soil that dries, weeds), the bag, hotbar and the cottage chest
 // (move, stack, a full bag), Rosa's shop (buy and sell), the workbench (craft, the farm helpers) and decorating
 // (place, turn, take back).
-import { open, close, startIsland, island, sim, at, setTime, test, assert, done, press, shot } from './helper.mjs';
-import { hold, tp, toWalk, useText, use } from './isl.mjs';
+import { open, close, island, sim, at, setTime, test, assert, done, press, shot } from './helper.mjs';
+import { arrive, hold, tp, toWalk, useText, use } from './isl.mjs';
 
 const page = await open();
 const D0 = at(2026, 11, 18, 9); // a Wednesday morning (radishes and carrots grow in every season)
@@ -19,9 +19,7 @@ async function useHere(s) { await toWalk(page); await clear(); await use(page, s
 const coolZap = () => island(page, (I) => { I.zipzap.cool = 0; });
 
 await test('farming with the welcome\'s steps: till, plant, water, it grows, harvest, ship at the bin', async () => {
-  await startIsland(page, { time: D0, name: 'Farmer', intro: false });
-  await sim(page, 1.5);
-  for (let i = 0; i < 12 && (await island(page, (I) => I.mode)) === 'dialog'; i++) { await sim(page, 0.3); await press(page, 'KeyE'); await sim(page, 0.2); }
+  await arrive(page, { time: D0, name: 'Farmer' });
   assert((await island(page, (I, S) => S.tut)) === 1, 'the farming steps start');
   await toWalk(page);
   await atTile(0, 5);

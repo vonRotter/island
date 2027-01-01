@@ -504,7 +504,6 @@ export class ArcadeRunner {
   }
 
   solved() {
-    const G = this.g;
     overcame(this.host, this.part);
     this.confettiBurst();
     this.panel({ title: t('arc.solved'), sub: this.puzzle.rewardText || '', items: ['collect'] });

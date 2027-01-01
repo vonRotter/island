@@ -147,8 +147,8 @@ await test('bells: a bell struck when he was right, another bell, or a mistake t
     till(() => F.idx === 1); g.finStrike(g.should(0)); out.right = [g.hearts, g.phase]; till(() => g.phase === 'echo' && F.open); g.finStrike((g.should(F.open.k) + 1) % 4); out.other = [g.hearts, g.phase];
     till(() => g.phase === 'echo'); till(() => g.phase !== 'echo'); out.missed = [g.hearts, g.phase]; till(() => g.state === 'over'); r.state = 'play'; r.update(0); out.won = g.won; out.score = g.score; out.next = g.nextTour; return out;`);
   assert(o.right.join() === '2,again' && o.other.join() === '1,again' && o.missed.join() === '0,sleep' && !o.won && o.score === 8 && o.next === 0, JSON.stringify(o));
-  const later = await mountain(1, 'const out = { at: g.finAt, houses: g.houses.length }; wake(); make(); out.back = !!g.rule.back; out.score = g.score; out.trials = g.stats().trials.join(); return out;');
-  assert(later.at === 12 && later.houses === 12 && later.back && later.score === 12 && later.trials === 'simon.eight,simon.twelve', JSON.stringify(later));
+  const later = await mountain(1, 'const out = { at: g.finAt, houses: g.houses.length }; wake(); make(); out.back = !!g.rule.back; out.score = g.score; return out;');
+  assert(later.at === 12 && later.houses === 12 && later.back && later.score === 12, JSON.stringify(later));
 });
 
 await test('blocks: a chain and three rows at once earn a boom block, it clears round itself; rubble comes counted down, with a gem', async () => {

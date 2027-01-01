@@ -59,7 +59,7 @@ await test('a minimal old save (only a few early fields) opens without errors an
   const r = await island(page, (I, S) => ({ coins: S.coins, inv: S.inv.map((i) => i.id), zz: !!S.zz, sea: !!S.sea, cafe: !!S.cafe, invV: S.invV, hazel: S.npcs.hazel.pts }));
   assert(r.coins === 55 && r.inv.includes('zipzap') && r.inv.includes('wood') && r.zz && r.sea && r.cafe && r.invV === 2 && r.hazel === 12, JSON.stringify(r));
   // a day of things: the menu, the journal's tabs, the bag, talking, a new day
-  await island(page, (I) => { I.openMode(0); I.closeMode(); for (const t of ['map', 'friends', 'tasks', 'cal', 'fish', 'museum', 'passport', 'coming']) { I.journal.open(t); } I.journal.close(); I.openBag(); I.bagUi.close(); });
+  await island(page, (I) => { I.openMode(0); I.closeMode(); for (const t of ['map', 'friends', 'tasks', 'cal', 'fish', 'museum', 'town', 'coming']) { I.journal.open(t); } I.journal.close(); I.openBag(); I.bagUi.close(); });
   await setTime(page, D0 + 86400e3);
   await sim(page, 3);
   await toWalk(page);
@@ -105,7 +105,7 @@ async function panelsRaw() {
   await look('zip-zap bench', (I) => { I.hud.setPanel(null); I.mode = 'walk'; I.zipzap.openBench?.(); });
   await look('museum', (I) => { I.hud.setPanel(null); I.mode = 'walk'; I.museum.open(); });
   await look('calendar board', (I) => { I.museum.close(); I.seasons.openCalendar(); });
-  for (const tab of ['map', 'friends', 'tasks', 'cal', 'fish', 'museum', 'passport', 'coming']) await look(`journal ${tab}`, (I, S, G, tab) => { I.hud.setPanel(null); I.mode = 'walk'; I.journal.open(tab); }, tab);
+  for (const tab of ['map', 'friends', 'tasks', 'cal', 'fish', 'museum', 'town', 'coming']) await look(`journal ${tab}`, (I, S, G, tab) => { I.hud.setPanel(null); I.mode = 'walk'; I.journal.open(tab); }, tab);
   await look('today board', (I) => { I.journal.close(); I.todayBoard.open(); });
   await look('pause', (I, S, G) => { I.hud.setPanel(null); I.mode = 'fish'; G.openPause(); });
   await island(page, (I, S, G) => { G.closePause(); I.mode = 'walk'; });

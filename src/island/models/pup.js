@@ -1,9 +1,9 @@
 import * as THREE from 'three';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 import { toon, sharedGeo } from '../../core/palette.js';
-import { box, cyl, sph, cone, ico } from './island.js';
+import { cyl, sph, cone, ico } from './island.js';
 
-// Models for the things that came from the other worlds (worlds.js). Each is fused into as few meshes as it can be:
+// Models for the ember pup. Each is fused into as few meshes as it can be:
 // one toon mesh with vertex colours, and one that glows after dark (WORLD_GLOW, gfxlook.js marks it), so a whole
 // tree or mast costs two draw calls. Only what moves by itself is a mesh of its own.
 

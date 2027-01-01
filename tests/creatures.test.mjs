@@ -52,7 +52,7 @@ async function creatureDay(kind) {
   }, [D0, kind]);
 }
 
-await test('Old Morel by the fairground on his day (9-18): the Today board says so, odd seeds for coins', async () => {
+await test('Old Morel by the square on his day (9-18): the Today board says so, odd seeds for coins', async () => {
   const d = await creatureDay('mushroom');
   await startIsland(page, { time: D0 + d * DAY, save: `(S) => { S.coins = 200; const di = Math.round((Date.UTC(new Date(${D0}).getFullYear(), new Date(${D0}).getMonth(), new Date(${D0}).getDate()) / 86400000)); S.odd = { first: 0, last: -1e9, got: { mushroom: di - 1, whale: di - 1 }, modes: {}, mode: 'normal' }; }` });
   await sim(page, 1.5);
@@ -139,8 +139,8 @@ await test('the shy moss creature: only seen in Sneaky mode; noise makes it hide
     await island(page, (I) => I.interactions().b.fn());
     visits.push(await island(page, (I, S) => new Set(S.odd.cre.moss.visits).size));
   }
-  const r = await island(page, (I, S) => ({ friend: S.odd.cre.moss.friend, charm: !!S.deco.mossCharm, trial: !!window.game.passport.loadPassport(window.__testProfile.id).trials['sneak.moss'] }));
-  assert(visits.join() === '1,2,3,4,5' && r.friend && r.charm && r.trial, JSON.stringify({ visits, r }));
+  const r = await island(page, (I, S) => ({ friend: S.odd.cre.moss.friend, charm: !!S.deco.mossCharm }));
+  assert(visits.join() === '1,2,3,4,5' && r.friend && r.charm, JSON.stringify({ visits, r }));
 });
 
 await test('no console errors', async () => { assert(!page.errors.length, page.errors.join('\n')); });

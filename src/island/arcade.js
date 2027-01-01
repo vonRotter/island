@@ -153,7 +153,7 @@ export class HallArcade {
     const host = this.host, P = host.player;
     if (!P || !this.on || host.mode !== 'walk') return;
     for (const pl of host.map.places) {
-      if (!pl.arcade || this.S.hall.told[pl.key]) continue;
+      if (pl.cabinet === undefined || this.S.hall.told[pl.key]) continue;
       if (Math.hypot(P.x - pl.door.x, P.z - pl.door.z) > 1.0) continue;
       this.S.hall.told[pl.key] = 1;
       host.markDirty();

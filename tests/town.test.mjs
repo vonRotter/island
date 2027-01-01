@@ -113,7 +113,7 @@ await test('leaving in the middle of the arrival: the next visit starts where yo
 });
 
 await test('an island from before the town starts over: a new arrival, and nothing of the old save is left behind', async () => {
-  await startIsland(page, { time: DAY1, name: 'Old', raw: { v: 3, intro: true, tut: 8, coins: 900, inv: [{ id: 'wood', n: 50, slot: 0 }], unlocks: { bridge: true, mine: true }, npcs: { bram: { pts: 90, met: true } }, deco: { gnome: 1 } } });
+  await startIsland(page, { time: DAY1, name: 'Old', raw: { v: 3, town: null, intro: true, tut: 8, coins: 900, inv: [{ id: 'wood', n: 50, slot: 0 }], unlocks: { bridge: true, mine: true }, npcs: { bram: { pts: 90, met: true } }, deco: { gnome: 1 } } });
   const r = await island(page, (I, S) => ({ intro: S.intro, coins: S.coins, v: S.town.v, bridge: !!S.unlocks.bridge, bram: S.npcs.bram?.pts || 0, mode: I.mode, z: I.player.z }));
   assert(!r.intro && r.coins < 100 && r.v === 1 && !r.bridge && r.bram < 5 && r.z > 45, JSON.stringify(r));
 });

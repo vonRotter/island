@@ -100,7 +100,6 @@ const CSS = `
 .isl-mk.dim { opacity: .55; filter: grayscale(.7) drop-shadow(0 1px 0 #fff); }
 .isl-mk i { position: absolute; font-style: normal; font-size: .62em; }
 .isl-mk i.nw { right: -.55em; top: -.55em; }
-.isl-mk i.sg { left: -.6em; top: -.6em; }
 .isl-mk i.lk { right: -.5em; bottom: -.4em; }
 .isl-mk i.ex { right: -.45em; top: -.75em; background: #ff4f6d; color: #fff; border-radius: 999px; padding: 1px 5px; font-weight: 800; font-size: .6em; }
 .isl-mk i.zz { right: -.6em; top: -.6em; }
@@ -359,7 +358,7 @@ export class IslandAtlas {
     const tk = this.target?.key;
     const mk = this.list.map((m, i) => {
       const cls = ['isl-mk', m.kind, m.locked ? 'dim' : '', m.key === tk ? 'tgt' : ''].join(' ');
-      const badge = (m.suggest ? '<i class="sg">⭐</i>' : '') + (m.isNew ? '<i class="nw">✨</i>' : '') + (m.locked ? '<i class="lk">🔒</i>' : '') + (m.talk ? '<i class="ex">!</i>' : '') + (m.asleep ? '<i class="zz">💤</i>' : '');
+      const badge = (m.isNew ? '<i class="nw">✨</i>' : '') + (m.locked ? '<i class="lk">🔒</i>' : '') + (m.talk ? '<i class="ex">!</i>' : '') + (m.asleep ? '<i class="zz">💤</i>' : '');
       const body = m.kind === 'npc' ? `<b style="--c:${m.css}">${m.icon}</b>` : m.icon;
       return `<div class="${cls}" data-i="${i}" style="${pos(m.x, m.z)}">${body}${badge}</div>`;
     }).join('');
@@ -369,7 +368,7 @@ export class IslandAtlas {
       ? `<svg class="lines" viewBox="0 0 ${R.x1 - R.x0} ${R.z1 - R.z0}" preserveAspectRatio="none"><path d="M${BRIDGE.x - BRIDGE.len / 2 - R.x0} ${BRIDGE.z - R.z0} H${BRIDGE.x + BRIDGE.len / 2 - R.x0}" stroke="#a06a3a" stroke-width="2.2"/></svg>` : '';
     const you = P ? `<div class="isl-mk you" style="${pos(P.x, P.z)}">${youArrow(P.p?.css || '#4cc9f0')}</div>` : '';
     // the legend shows each kind of marker as it looks on the map
-    const legend = [['you', `<span style="display:inline-block;width:1.2em">${youArrow(P?.p?.css || '#4cc9f0')}</span>`], ['game', '🎪'], ['new', '✨'], ['suggest', '⭐'], ['place', '🏠'],
+    const legend = [['you', `<span style="display:inline-block;width:1.2em">${youArrow(P?.p?.css || '#4cc9f0')}</span>`], ['game', '🏁'], ['new', '✨'], ['place', '🏠'],
       ['npc', '<b class="lgf">🙂</b>'], ['talk', '<b class="lgx">!</b>'], ['sleep', '💤'], ['today', '<span class="tdy">🌾</span>'], ['target', '🎯']]
       .map(([k, ic]) => `<div><span>${ic}</span>${esc(t(`map.lg.${k}`))}</div>`).join('');
     const today = this.today(region);

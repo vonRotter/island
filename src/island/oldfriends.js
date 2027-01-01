@@ -2,8 +2,7 @@ import * as THREE from 'three';
 import { COLORS, toon, sharedGeo } from '../core/palette.js';
 import { makeGrumble } from '../core/critters.js';
 
-// Three old friends from other games who live here: Grumbleton and his ship (Pudding Island), and Mitten the cat
-// (Lighthouse Caves).
+// Three old friends who live here: Grumbleton and his ship, and Mitten the cat
 
 const sph = (r, w = 16, h = 12) => sharedGeo(`fr-sph${r}|${w}|${h}`, () => new THREE.SphereGeometry(r, w, h));
 const boxG = (w, h, d) => sharedGeo(`fr-box${w}|${h}|${d}`, () => new THREE.BoxGeometry(w, h, d));

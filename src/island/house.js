@@ -30,7 +30,7 @@ export class House {
     this.boards = add(makeBoards(2.2, 2.6), 0, 0.76);
     this.scaffold = add(makeScaffold(3.2, 4.2), -2.6, 1.55);
     this.views = { hall: add(makeHouseHall(this.mat), 0, 0), kitchen: add(makeHouseKitchen(), 5.4, 0.4), bells: add(makeHouseBell(), 0, 0.1, 4.7) };
-    host.map.boxObs(P.x - 2.6, P.z + 1.55, 1.75, 0.3, { top: 4.2 });
+    this.scaffoldObs = host.map.boxObs(P.x - 2.6, P.z + 1.55, 1.75, 0.3, { top: 4.2 });
     this.kitchenObs = host.map.boxObs(1e5, P.z + 0.4, 0.85, 0.45);
   }
 
@@ -40,7 +40,9 @@ export class House {
 
   refresh() {
     this.boards.visible = !this.has('hall');
+    this.scaffold.visible = !!this.next; // (taken down when the last room is in order)
     for (const r of ROOMS) this.views[r.id].visible = this.has(r.id);
+    this.scaffoldObs.x = this.next ? P.x - 2.6 : 1e5;
     this.kitchenObs.x = this.has('kitchen') ? P.x + 5.4 : 1e5;
   }
 

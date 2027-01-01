@@ -89,6 +89,7 @@ await test('an old island (no odd-adventure save): nothing on the first days, th
   const r = await page.evaluate(async (d0) => {
     const O = await import('/src/island/odd.js');
     const S = { intro: true, village: {}, puzzles: {} };
+    (await import('/src/island/residents.js')).settleTown(S);
     const out = [];
     for (let d = 0; d < 12; d++) { const id = O.arrivalDue(S, d0 + d * 86400000); if (id) { out.push({ d, id }); S.odd.got[id] = Math.round(Date.UTC(new Date(d0 + d * 86400000).getFullYear(), new Date(d0 + d * 86400000).getMonth(), new Date(d0 + d * 86400000).getDate()) / 86400000); S.odd.last = S.odd.got[id]; } }
     return out;

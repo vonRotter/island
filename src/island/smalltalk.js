@@ -48,7 +48,7 @@ export class SmallTalk {
 
   /** Home again: what happened in the Game Hall lately. */
   arrive() {
-    const T = this.T, me = this.host.profile, at = now(), seen = (key) => { if (T.seen.includes(key)) return true; T.seen = [...T.seen, key].slice(-30); return false; };
+    const T = this.T, me = this.host.profile, seen = (key) => { if (T.seen.includes(key)) return true; T.seen = [...T.seen, key].slice(-30); return false; };
     if (!me || !this.S.intro) return;
     const A = this.host.game.roster.progress.arcade;
     for (const g of ARCADE) if (A?.best?.[g.key] > 1 && Date.now() - (A.at?.[g.key] || 0) < 2 * 864e5 && !seen(`rec|${g.key}|${A.best[g.key]}`)) this.add('record', { game: `@game.${g.key}`, n: A.best[g.key] });

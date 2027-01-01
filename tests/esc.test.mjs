@@ -48,6 +48,19 @@ await test('Help in the menu: a card, and Esc puts it away (no menu behind it)',
   assert(!(await island(page, (I) => !!I.helpEl)) && (await mode()) === 'walk', 'gone');
 });
 
+await test('while somebody talks: Esc pauses, and the way home to the living room is there too', async () => {
+  await toWalk(page);
+  await island(page, (I) => I.talkTo(I.npc('hazel')));
+  await sim(page, 0.5);
+  await esc();
+  const items = await page.evaluate(() => [...document.querySelectorAll('.pause-item')].map((e) => e.textContent));
+  assert(await paused() && items[items.length - 1] === 'Back to the living room', items.join(' | '));
+  const went = await page.evaluate(() => { const G = window.game; let n = 0; G.goHome = () => { n++; }; window.dispatchEvent(new KeyboardEvent('keydown', { code: 'KeyW', key: 'w', bubbles: true })); G.simulate(0.1); window.dispatchEvent(new KeyboardEvent('keyup', { code: 'KeyW', key: 'w', bubbles: true })); G.simulate(0.1); window.dispatchEvent(new KeyboardEvent('keydown', { code: 'KeyE', key: 'e', bubbles: true })); G.simulate(0.1); window.dispatchEvent(new KeyboardEvent('keyup', { code: 'KeyE', key: 'e', bubbles: true })); delete G.goHome; return n; });
+  assert(went === 1, `home: ${went}`);
+  await esc();
+  await toWalk(page);
+});
+
 const PANELS = {
   bag: (I) => I.openBag(), journal: (I) => I.journal.open(), map: (I) => I.journal.open('map'), shop: (I) => I.openShop(),
   cook: (I) => I.cafe.openCook(), bench: (I) => I.builder.openBench(), decorating: (I) => I.builder.startDecorate(),

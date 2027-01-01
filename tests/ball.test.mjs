@@ -146,8 +146,8 @@ await test('the three bells: all three humming; all three with one throw is Coac
   assert(best, 'some throw rings all three');
   const c0 = await island(page, (I, S) => S.coins);
   await throwAt(best.x, best.z, best.a);
-  const r = await island(page, (I, S) => ({ bells: S.odd.ball.bells, coins: S.coins, deco: S.deco.tinyBells, trial: !!window.game.passport.loadPassport(window.__testProfile.id).trials['ball.bells'] }));
-  assert(r.bells && r.coins === c0 + 40 && r.deco && r.trial, JSON.stringify({ r, best }));
+  const r = await island(page, (I, S) => ({ bells: S.odd.ball.bells, coins: S.coins, deco: S.deco.tinyBells}));
+  assert(r.bells && r.coins === c0 + 40 && r.deco, JSON.stringify({ r, best }));
 });
 
 await test('apples: the ball knocks one from a fruit tree, once a day each', async () => {

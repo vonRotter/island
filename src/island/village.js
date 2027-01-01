@@ -2,7 +2,7 @@ import * as THREE from 'three';
 import { t } from '../core/i18n.js';
 import { say as speak } from '../core/voice.js';
 import { now, hourOf, take } from './save.js';
-import { latePlay, dayKey, dayIndex, dayMs, dayRand, festivalOn, surpriseOn, rareEventOn, freeDay, rainyOn, seasonOf, birthdayOf, BIRTHDAYS } from './calendar.js';
+import { latePlay, dayKey, dayIndex, dayMs, dayRand, festivalOn, surpriseOn, rareEventOn, freeDay, rainyOn, seasonOf } from './calendar.js';
 import { heightAt } from './map.js';
 import { mesh, box, sph, cyl, cone } from './models/island.js';
 import { EVERYDAY } from './texts/village.js';

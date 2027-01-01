@@ -1,5 +1,5 @@
 // Helpers for the solo island core tests built on the island helper (helper.mjs).
-import { sim, island, press } from './helper.mjs';
+import { startIsland, sim, island, press } from './helper.mjs';
 
 /** Hold a key for s seconds of game time. */
 export async function hold(page, code, s) {
@@ -91,4 +91,14 @@ export async function solve(page, result = { solved: true }) {
   await sim(page, 0.3);
   await island(page, (I, S, G, r) => I.puzzles.runner.onExit(r), result);
   await sim(page, 0.3);
+}
+
+/** A new arrival, from the walk up to the cottage until Aunt Hazel has given it to them. pick: 0 "show me how", 1 "I know". */
+export async function arrive(page, opts = {}, pick = 0) {
+  await startIsland(page, { ...opts, intro: false, save: (S) => { S.town.arrived = true; } });
+  await tp(page, -11, -9.5, 0, -1);
+  await sim(page, 1);
+  const said = await listen(page, [pick]);
+  await toWalk(page);
+  return said;
 }

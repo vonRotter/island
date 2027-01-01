@@ -8,7 +8,7 @@
 // Two simulated fortnights (an autumn and a spring start, an eager child who talks to everyone every day and brings what
 // can be grown) print the radish numbers and the most asks one villager had at once.
 import { open, close, startIsland, island, sim, at, setTime, test, assert, done, DAY, dismiss } from './helper.mjs';
-import { rawKeys } from './isl.mjs';
+import { arrive, rawKeys } from './isl.mjs';
 
 const page = await open();
 // calendar.js: one season a week; the week of Monday 2026-11-23 is autumn (then winter), 2026-11-09 spring (then summer)
@@ -38,7 +38,7 @@ const RAW = `(I, S, P, today) => {
     if (c && ((st.phase === 'ready' && c.opener === id) || (st.phase === 'report' && c.closer === id) || (st.phase === 'quest' && I.story.stageGoals().some((g) => !st.goals[g.id] && (g.talk === id || g.bring === id))))) a.push('story');
     if (I.village.hasNews(id) || I.odd.hasNews(id)) a.push('social');
     if (S.quests[id] && !(id === 'hazel' && S.quests[id].n === 0 && a.includes('steps'))) a.push('request');
-    if (P.taskOn() === id && S.play?.day === today && (S.play.task === 1 || S.play.task === 2)) a.push('little');
+    if (P.taskOn(S) === id && S.play?.day === today && (S.play.task === 1 || S.play.task === 2)) a.push('little');
     out[id] = a;
   }
   return out;
@@ -50,9 +50,8 @@ const RAW = `(I, S, P, today) => {
  * to everyone. Returns a log of the asks given and the asks open after every talk.
  */
 async function fortnight(start) {
-  await startIsland(page, { time: start, intro: false, name: 'Asker' });
-  await sim(page, 1.5);
-  await island(page, (I, S, G, src) => (0, eval)(`(${src})`)(I), THROUGH);
+  await arrive(page, { time: start, name: 'Asker' }, 1);
+  await page.evaluate(async () => { const S = window.game.current.save; (await import('/src/island/residents.js')).settleTown(S); S.town.openDay += 10000; window.game.current.town.refresh(); });
   const log = await island(page, (I, S) => ({ born: S.born, tut: S.tut, hazel: S.quests.hazel }));
   log.days = [];
   for (let d = 0; d < DAYS; d++) {
@@ -84,7 +83,7 @@ async function fortnight(start) {
           else for (const [it, k] of needOf(id, q)) if (!It.CROPS[it] || S.unlocks.greenhouse || It.inSeason(it, season)) S.inv.push({ id: it, n: k });
         }
         // today's little thing: fetched
-        if (P.taskOn() === id && S.play?.day === today && S.play.task === 1 && I.play.thing) I.play.pickThing();
+        if (P.taskOn(S) === id && S.play?.day === today && S.play.task === 1 && I.play.thing) I.play.pickThing();
         I.selectItem('zipzap');
         const before = snap();
         n.talking = false;
@@ -245,7 +244,7 @@ await test('the rule in the task list and the "!": a story step first, the reque
   // today's little task belongs to a villager with an open request: no "!" for it, no ask, not in the list
   const c = await page.evaluate(async () => {
     const I = window.game.current, S = I.save, P = await import('/src/island/play.js');
-    const who = P.taskOn(), N = await import('/src/island/npcs.js');
+    const who = P.taskOn(S), N = await import('/src/island/npcs.js');
     const def = N.NPCS[who].quests;
     S.npcs[who] = { pts: 0, talkAt: 0, giftAt: 0, ev: 0, q: 0, met: true };
     if (who === 'hoot') return { skip: true };

@@ -29,7 +29,7 @@ import { ARCADE_KEYS } from '../arcade/defs.js';
 const SETTINGS_KEY = 'couch-games.device'; // this device's choices, the same in every game: { lang, muted }
 // (chars is a setting that switches in place)
 const PAUSE_ITEMS = ['resume', 'retry', 'assist', 'end', 'chars'];
-const FREEZE_ITEMS = ['resume', 'assist', 'chars']; // a pause in a scene with its own menu (the island, the dive)
+const FREEZE_ITEMS = ['resume', 'assist', 'chars', 'room']; // a pause in a scene with its own menu (the island, the dive)
 
 function readDevice() {
   try { return JSON.parse(localStorage.getItem(SETTINGS_KEY)) || {}; } catch { return {}; }
@@ -332,7 +332,7 @@ export class Game {
 
   renderPause() {
     const items = this.pauseItems();
-    const label = (k) => (k === 'chars' ? `${t('pause.chars')}: ${t(babbleMode() ? 'pause.charsBabble' : 'pause.charsVoices')}` : k === 'assist' ? t('assist.title') : t(`pause.${k}`));
+    const label = (k) => (k === 'chars' ? `${t('pause.chars')}: ${t(babbleMode() ? 'pause.charsBabble' : 'pause.charsVoices')}` : k === 'assist' ? t('assist.title') : k === 'room' ? t('isl.mn.room') : t(`pause.${k}`));
     const html = `<div class="results-title">${t('pause.title')}</div>
       <div class="pause-list">${items.map((k, i) => `<div class="pause-item ${i === this.pause.index ? 'on' : ''}">${label(k)}</div>`).join('')}</div>
       <div class="results-footer">${t('pause.hint')}</div>`;
@@ -377,6 +377,7 @@ export class Game {
         this.openAssist(() => { this.openPause(); this.pause.index = this.pauseItems().indexOf('assist'); this.renderPause(); });
         return;
       }
+      if (k === 'room' && d.okPressed) { this.goHome(); return; }
       if (k === 'skiptut' && d.okPressed) {
         this.closePause();
         this.current.skipTutorial?.();

@@ -15,6 +15,7 @@ const simulate = (opts) => page.evaluate(async ({ start, weeks, solveAfter, ches
   const C = await import('/src/island/calendar.js');
   const H = await import('/src/island/hopdata.js');
   const S = { intro: true, hops: { chests: Object.fromEntries(chests.map((c) => [c, { n: 1 }])) }, unlocks: { bridge } };
+  (await import('/src/island/residents.js')).settleTown(S);
   const pos = (id) => { const p = Z.puzzleById(id); return p.door ? H.PUZZLE_DOORS[p.door] : H.SECRETS[p.chest].chest; };
   const log = [];
   const d0 = new Date(start);
@@ -183,17 +184,17 @@ await test('solved again, a lock turns harder five times: every step of every lo
   for (const d of by('crates')) { const r = solveCrates(d.crates); assert(r && r.moves > 5, `crates step ${d.k}: ${JSON.stringify(r)}`); }
   for (const d of by('lights')) { const n = d.lights.n, on = Array(n * n).fill(false); for (const [c, r] of d.lights.taps) for (const [x, y] of [[c, r], [c + 1, r], [c - 1, r], [c, r + 1], [c, r - 1]]) if (x >= 0 && y >= 0 && x < n && y < n) on[y * n + x] = !on[y * n + x]; assert(on.filter(Boolean).length >= 3, `lights step ${d.k} is awake`); }
   const r = await island(page, (I, S) => {
-    const Z = I.puzzles, bad = [], was = JSON.stringify(S.puzzles), out = {}; Z.Z.cur = null;
+    const Z = I.puzzles, bad = [], was = JSON.stringify(S.puzzles), out = {}, end = (p, r) => Z.close(r, (x) => Z.finish(p, true, x)); Z.Z.cur = null;
     for (const p of ['cliffdoor', 'hollow', 'rockdoor', 'islet', 'grove', 'treedoor', 'ledge', 'roof']) {
       Z.Z.done[p] = { at: 1, skipped: false }; (Z.Z.lv ||= {})[p] = 0;
       for (let k = 1; k <= 5; k++) {
         I.mode = 'walk'; Z.start(p); const R = Z.runner; if (!R) { bad.push(`${p} ${k} did not start`); continue; }
         for (let i = 0; i < 20; i++) Z.update(0.05);
         if (R.g && R.g.state === 'won') bad.push(`${p} ${k} is solved from the start`);
-        const c = S.coins; Z.finish(p, { solved: true }); if (Z.step(p) !== k || S.coins - c !== (k === 5 ? 50 : 10 + 5 * k)) bad.push(`${p} ${k}: ${Z.step(p)} ${S.coins - c}`);
+        const c = S.coins; end(p, { solved: true }); if (Z.step(p) !== k || S.coins - c !== (k === 5 ? 50 : 10 + 5 * k)) bad.push(`${p} ${k}: ${Z.step(p)} ${S.coins - c}`);
       }
     }
-    const c = S.coins; Z.start('cliffdoor'); Z.finish('cliffdoor', { solved: true }); out.over = S.coins - c; Z.start('cliffdoor'); Z.finish('cliffdoor', { skipped: true }); out.skip = S.coins - c;
+    const c = S.coins; Z.start('cliffdoor'); end('cliffdoor', { solved: true }); out.over = S.coins - c; Z.start('cliffdoor'); end('cliffdoor', { skipped: true }); out.skip = S.coins - c;
     out.text = [Z.againText('cliffdoor', (k) => k), (Z.Z.lv.roof = 2, Z.againText('roof', (k, v) => `${k} ${v?.n}`))];
     S.puzzles = JSON.parse(was); I.mode = 'walk'; return { bad, ...out };
   });
@@ -213,7 +214,7 @@ await test('the last one brings the puzzle trophy to the shelf', async () => {
   assert(s.trophy && s.shelf && s.rock, JSON.stringify(s));
 });
 
-await test('an old save (from before this round) opens: the hall, the puzzles from here on, no errors', async () => {
+await test('a save with no puzzles in it yet opens: the hall, the puzzles from here on, no errors', async () => {
   const OLD = {
     v: 1, intro: true, tut: 8, coins: 200, inv: [{ id: 'zipzap', n: 1, slot: 0 }], invV: 2, bagRows: 2, chest: [], sel: 0, zz: { area: 0, speed: 0, range: 0, power: 0 },
     tiles: {}, weeds: [], npcs: {}, quests: {}, unlocks: { bridgeWood: 0, bridge: false, mineHits: 0, mine: false, burrow: false, rockBuster: false },
@@ -224,10 +225,10 @@ await test('an old save (from before this round) opens: the hall, the puzzles fr
   await startIsland(page, { time: await puzzleDayOf(D0), raw: OLD });
   await sim(page, 3);
   const r = await island(page, (I, S, G) => ({
-    cabs: I.map.places.filter((p) => p.cabinet !== undefined).length, guests: I.map.places.filter((p) => p.guest).map((p) => p.id).join(),
+    cabs: I.map.places.filter((p) => p.cabinet !== undefined).length,
     pz: S.puzzles && S.puzzles.cur, arcade: G.roster.progress.arcade || null, coins: S.coins,
   }));
-  assert(r.cabs === 16 && r.guests === 'beanopocene,starlite,foothold,tachyon,soulspire,tenning,starhop' && r.pz === 'cliffdoor' && r.coins === 200, JSON.stringify(r));
+  assert(r.cabs === 9 && r.pz === 'cliffdoor' && r.coins === 200, JSON.stringify(r));
   assert(!page.errors.length, page.errors.join('\n'));
 });
 
