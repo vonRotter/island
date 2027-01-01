@@ -113,6 +113,13 @@ export function makeBeachShell() {
   return g;
 }
 
+/** A lump of sea glass, worn round by the waves. */
+export function makeSeaGlass() {
+  const g = new THREE.Group();
+  for (const [x, z, r, c] of [[0, 0, 0.13, 0x6fd6b4], [0.17, 0.1, 0.08, 0xa8ecd6]]) { const m = mesh(new THREE.DodecahedronGeometry(r, 0), c, x, r * 0.5, z); m.scale.set(1.3, 0.6, 1); m.rotation.y = x * 9 + 0.5; g.add(m); }
+  return g;
+}
+
 // ---------- new decorations ----------
 
 export function makeDeco3(id, M) {

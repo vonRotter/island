@@ -1,11 +1,12 @@
 import * as THREE from 'three';
 import { wantsTutorial } from '../core/tutorial.js';
-import { t } from '../core/i18n.js';
+import { t, cap } from '../core/i18n.js';
 import { count, take, now, needList } from './save.js';
 import { dayIndex, festivalOn } from './calendar.js';
 import { npcState, heartsOf } from './npcs.js';
 import { HOME, FERRY, heightAt } from './map.js';
 import { itemName, PARTY } from './common.js';
+import { CROPS } from './items.js';
 import { nameList } from '../core/names.js';
 import { townSave, lives, here, isOpen, residents, STARTERS, NEWCOMERS, GOALS } from './residents.js';
 import { puzzleSpec, puzzleSeed } from './work.js';
@@ -176,11 +177,19 @@ export class Town {
     if (lacks.length) {
       const some = lacks.some(([it]) => count(this.S, it) > 0);
       out.b = some ? { text: `${nm('town.h.give')} · ${what}`, fn: () => { const before = { ...s.got }; if (this.handIn(s)) this.sayGave(s, before, what); } }
-        : { text: t('town.h.lacks', { what, list: this.lackText(s) }), fn: () => { host.game.audio.play('bump'); if (s.by.length && !s.told) { s.told = true; host.game.ui.toast(t('town.t.helped', { names: nameList(s.by.map((n) => this.name(n))) }), 3000); } } };
+        : { text: t('town.h.lacks', { what, list: this.lackText(s) }), fn: () => { host.game.audio.play('bump'); if (s.by.length && !s.told) { s.told = true; host.game.ui.toast(t('town.t.helped', { names: nameList(s.by.map((n) => this.name(n))) }), 3000); } else this.sayWhere(lacks); } };
       return true;
     }
     out.b = { text: nm(work), fn: () => this.work(id, game, lv, key, done) };
     return true;
+  }
+
+  /** Where to find what is missing (the first two of them). */
+  sayWhere(lacks) {
+    for (const [it] of lacks.slice(0, 2)) {
+      const key = `town.where.${it === 'stone' && !this.S.unlocks.rockBuster ? 'noBuster' : CROPS[it] ? 'crop' : it}`, text = t(key, { item: cap(itemName(it)) });
+      if (text !== key) this.host.game.ui.toast(text, 4600);
+    }
   }
 
   sayGave(s, before, what) {

@@ -128,6 +128,35 @@ await test('Rosa tells you about the street with the mittens; the second cargo b
   assert(d.deco && d.n === 2 && !d.out, JSON.stringify(d));
 });
 
+await test('what is missing can be found: a site says where, and the sea leaves shells every day, and sea glass after rain', async () => {
+  await startIsland(page, { time: at(2027, 4, 12, 10), save: (S) => { S.sail = { step: 2, out: null, n: {}, crew: {}, tale: null }; } });
+  await clearToday(page);
+  await toShip();
+  const toasts = async () => { await use(page); return page.evaluate(() => document.body.innerText); };
+  assert(/brought some of it/.test(await toasts()), 'the neighbours helped');
+  const said = await toasts();
+  assert(/Wood: branches/.test(said) && /Seashells: the sea/.test(said), said.slice(0, 400));
+  const r = await island(page, async (I, S) => {
+    const M = await import('/src/island/seasons.js'), C = await import('/src/island/calendar.js'), bad = []; let rain = 0;
+    for (let d = 0; d < 200; d++) {
+      const ms = C.dayMs(C.dayIndex() + d), w = Object.values(M.washed(ms)), shells = w.filter((x) => x === 'seaShell').length, glass = w.length - shells;
+      if (C.festivalOn(ms) === 'beach') { if (shells !== 6) bad.push(`${d} beach ${w}`); continue; }
+      const wet = C.rainyOn(ms - 86400000); rain += wet;
+      if (shells !== 3 || (wet ? glass < 1 || glass > 2 : glass)) bad.push(`${d} ${wet} ${w}`);
+    }
+    const out = I.seasons.shells.filter((s) => s.g.visible), free = out.every((s) => I.map.walkable(s.x, s.z + 0.8, 0.3, I.walkState));
+    return { bad, rain, n: out.length, free, at: out.map((s) => [s.x, s.z]) };
+  });
+  assert(!r.bad.length && r.rain > 10 && r.n >= 3 && r.free, JSON.stringify(r));
+  for (const [x, z] of r.at) { await tp(page, x, z + 0.8, 0, -1); await sim(page, 0.2); assert(/pick up/.test(await useText(page)), await useText(page)); await use(page); }
+  await shot(page, 'beach-shells');
+  const left = await island(page, (I, S) => [I.seasons.shells.filter((s) => s.g.visible).length, S.inv.find((x) => x.id === 'seaShell')?.n]);
+  assert(left[0] === 0 && left[1] === 3, `${left}`);
+  await setTime(page, at(2027, 4, 13, 10));
+  await sim(page, 1.5);
+  assert(await island(page, (I) => I.seasons.shells.filter((s) => s.g.visible).length) >= 3, 'new ones the next day');
+});
+
 await test('everybody longs for a harbour that is there, and has something to tell in both languages', async () => {
   const bad = await page.evaluate(async () => {
     const { LONGS, PORTS, wish } = await import('/src/island/voyage.js'), { FLYERS } = await import('/src/island/air.js'), { WANTS } = await import('/src/island/market.js'), I18 = await import('/src/core/i18n.js');

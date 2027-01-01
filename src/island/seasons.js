@@ -10,7 +10,7 @@ import { npcState, heartsOf } from './npcs.js';
 import { PLACES, PIER, PLAZA, heightAt } from './map.js';
 import { mesh, cone, makeBunting } from './models/island.js';
 import { makeLanternString } from './models/yard.js';
-import { makePlantFair, makeBeachDay, makeBeachShell } from './models/seasons.js';
+import { makePlantFair, makeBeachDay, makeBeachShell, makeSeaGlass } from './models/seasons.js';
 import { SeasonLook } from './seasonlook.js';
 import { Sled } from './sled.js';
 import { lives, isOpen, beachHost, birthdayHere } from './residents.js';
@@ -24,6 +24,17 @@ import { lives, isOpen, beachHost, birthdayHere } from './residents.js';
 
 const CAL_BOARD = { x: 17.8, z: -9.8 };
 const SHELLS = [[12, 41.2], [16.5, 42.4], [20.5, 38.6], [25, 41.6], [29.5, 40.2], [31.5, 37.8]];
+const DAY_MS = 86400000;
+/**
+ * What the sea has left on the beach on a day, by spot: three seashells, and after a rainy day a piece of sea glass or two
+ * as well. (On Beach Day there is a shell on every spot.) { spot: item }
+ */
+export function washed(ms = now()) {
+  if (festivalOn(ms) === 'beach') return Object.fromEntries(SHELLS.map((_, i) => [i, 'seaShell']));
+  const key = dayKey(ms), order = SHELLS.map((_, i) => i).sort((a, b) => dayRand(`wash:${key}:${a}`) - dayRand(`wash:${key}:${b}`));
+  const glass = rainyOn(ms - DAY_MS) ? 1 + Math.floor(dayRand(`wash:${key}:n`) * 2) : 0;
+  return Object.fromEntries(order.slice(0, 3 + glass).map((i, k) => [i, k < 3 ? 'seaShell' : 'seaGlass']));
+}
 export const SEASON_CSS = { spring: '#ffd6e8', summer: '#fff1a8', autumn: '#ffd2a8', winter: '#d6ecff' };
 const LETTER_GIFTS = { hazel: [['carrotSeed', 3], ['lettuceSeed', 3]], rosa: [['bouquet', 1], ['tomatoSeed', 2]], bram: [['pumpkinSeed', 1], ['wood', 3]], grumbleton: [['coins', 40], ['strawberrySeed', 2]], pip: [['starfruitSeed', 1], ['cornSeed', 2]], shelby: [['coconut', 2], ['seaGlass', 1]] };
 
@@ -72,12 +83,13 @@ export class Seasons {
     this.beachDeco.position.set(14, heightAt(14, 38), 37.5);
     host.scene.add(this.beachDeco);
     this.shells = SHELLS.map(([x, z], i) => {
-      const g = makeBeachShell();
+      const g = new THREE.Group(), shell = makeBeachShell(), glass = makeSeaGlass();
+      g.add(shell, glass);
       g.position.set(x, heightAt(x, z) + 0.02, z);
       g.rotation.y = i * 1.3;
       const glint = mesh(cone(0.05, 0.5, 4), 0xffffff, 0, 0.7, 0, false);
       g.add(glint);
-      g.userData.glint = glint;
+      Object.assign(g.userData, { glint, shell, glass });
       host.scene.add(g);
       return { i, x, z, g };
     });
@@ -110,8 +122,13 @@ export class Seasons {
   }
 
   refreshShells() {
-    const got = this.S.fest.shells[dayKey()] || [];
-    for (const sh of this.shells) sh.g.visible = this.festival === 'beach' && !got.includes(sh.i);
+    const got = this.S.fest.shells[dayKey()] || [], lie = washed();
+    for (const sh of this.shells) {
+      sh.item = lie[sh.i];
+      sh.g.visible = !!sh.item && !got.includes(sh.i);
+      sh.g.userData.shell.visible = sh.item === 'seaShell';
+      sh.g.userData.glass.visible = sh.item === 'seaGlass';
+    }
   }
 
   /** Once a second: a new day brings weather, festivals, letters; rain waters the crops. */
@@ -309,23 +326,30 @@ export class Seasons {
     this.S.fest.planted[today] = (this.S.fest.planted[today] || 0) + 1;
   }
 
-  /** [B] near a glinting shell on Beach Day. */
+  /** [B] near what the sea has left on the beach. */
   shellAction(P, out, nm) {
-    if (this.festival !== 'beach') return;
     for (const sh of this.shells) {
       if (!sh.g.visible || Math.hypot(P.x - sh.x, P.z - sh.z) > 1.4) continue;
-      out.b = { text: nm('isl.h.pick', { item: t('isl.i.seaShell') }), fn: () => this.pickShell(sh) };
+      out.b = { text: nm('isl.h.pick', { item: t(`isl.i.${sh.item}`) }), fn: () => this.pickShell(sh) };
       return;
     }
   }
 
   pickShell(sh) {
     const S = this.S, today = dayKey();
-    const got = S.fest.shells[today] || (S.fest.shells[today] = []);
+    if (!S.fest.shells[today]) S.fest.shells = { [today]: [] }; // (only today's: the sea brings new ones)
+    const got = S.fest.shells[today], beach = this.festival === 'beach', item = sh.item;
     if (got.includes(sh.i)) return;
     got.push(sh.i);
-    give(S, 'seaShell', 1);
+    give(S, item, 1);
     this.refreshShells();
+    if (!beach) {
+      this.host.swingTool();
+      this.host.game.audio.play('pop');
+      this.host.game.ui.toast(`+1 ${t(`isl.i.${item}`)}`, 1600);
+      this.host.markDirty();
+      return;
+    }
     this.host.confetti.burst(new THREE.Vector3(sh.x, 1, sh.z), 0, { count: 16, speed: 3, up: 3, colors: [0xffd8c8, 0xffffff, 0x8ff0ff], life: 0.9, gravity: -6 });
     this.host.game.audio.play('star');
     this.host.game.ui.toast(t('isl.beach.found', { n: Math.min(4, got.length) }), 1600);
