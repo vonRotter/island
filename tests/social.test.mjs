@@ -189,6 +189,8 @@ await test('Hoot\'s surprise party: one thing a day; Hoot notices you unless you
 await test('the rumour grows as it spreads: each villager tells a bigger version (one a day); the truth on the big day', async () => {
   await startIsland(page, { time: D0, save: oddSave({}) });
   await island(page, (I, S) => { for (const id of ['hazel', 'rosa', 'pip', 'bram', 'grumbleton', 'hoot', 'mumble']) S.npcs[id] = { ...(S.npcs[id] || {}), met: true }; });
+  // (the workshop and the balloon have been asked about: nobody says two things at once)
+  await island(page, (I, S) => { S.mend = { step: 1, job: null, done: {}, last: null }; S.air = { step: 3, t: {}, flown: null, trips: 0, isles: {}, talks: {} }; });
   await startDrama('rumour');
   await island(page, (I) => I.village.newDay(Date.now() + window.__islandTimeOffset));
   const heard = [];

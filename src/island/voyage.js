@@ -109,7 +109,7 @@ export class Voyage {
 
   get asking() {
     const at = this.town.T.settled.asta;
-    return this.D.step === 0 && this.town.asks && this.town.mend.open && at !== undefined && dayIndex() >= at + 3 && heartsOf(npcState(this.host.save, 'grumbleton')) >= 3;
+    return this.D.step === 0 && this.town.mayAsk('grumbleton') && this.town.mend.open && at !== undefined && dayIndex() >= at + 3 && heartsOf(npcState(this.host.save, 'grumbleton')) >= 3;
   }
   hasNews(id) { return id === 'grumbleton' && (this.asking || this.home) || this.D.tale?.who === id; }
 

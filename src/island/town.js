@@ -75,8 +75,11 @@ export class Town {
   get S() { return this.host.save; }
   get T() { return townSave(this.host.save); }
   get open() { return isOpen(this.host.save); }
-  /** Does anybody come with a big job today (the market, the workshop, the balloon, the ship)? Not on a festival day: that is only today. */
-  get asks() { return this.open && !festivalOn(); }
+  /**
+   * May this neighbour come with a big job now (the market, the workshop, the balloon, the ship)? It can wait: not on a
+   * festival day, and not while they have something to say in the lighthouse story or about what happens in the village.
+   */
+  mayAsk(id) { const h = this.host; return this.open && !festivalOn() && !h.story?.asks(id) && !h.village?.hasNews(id); }
   lives(id) { return lives(this.host.save, id); }
   here(id) { return here(this.host.save, id); }
   /** Those of a list who live here (default: every villager but Shelby, who lives over the sea). */
@@ -447,8 +450,8 @@ export class Town {
   }
 
   talk(n, done) {
-    if (this.camp.talk(n, done)) return true;
-    return this.loom.talk(n, done) || this.mend.talk(n, done) || this.air.talk(n, done) || this.voyage.talk(n, done) || this.market.talk(n, done) || this.board.talk(n, done);
+    if (this.camp.talk(n, done) || this.board.talk(n, done)) return true; // (what you carry for them comes before what they ask)
+    return this.loom.talk(n, done) || this.mend.talk(n, done) || this.air.talk(n, done) || this.voyage.talk(n, done) || this.market.talk(n, done);
   }
 
   hasNews(id) { return this.camp.hasNews(id) || this.loom.hasNews(id) || this.mend.hasNews(id) || this.air.hasNews(id) || this.voyage.hasNews(id) || this.market.hasNews(id) || this.board.hasNews(id); }
