@@ -1,7 +1,7 @@
 import { dayIndex, birthdayOf, BIRTHDAYS } from './calendar.js';
 
 // Who lives on the island, and how far the little town has come. Pure (only the save): the parts of the town that act on
-// it are town.js, camp.js, upkeep.js, board.js, house.js, market.js, loom.js, school.js, mend.js and mine.js.
+// it are town.js, camp.js, upkeep.js, board.js, house.js, market.js, loom.js, school.js, mend.js, air.js and mine.js.
 //
 // You come with the ferry to a quiet island where only four people stayed. First you make a home for yourself
 // (phase 0: GOALS, then the welcome dinner). From then on (phase 1) the ferry brings newcomers, one at a time: they stay in

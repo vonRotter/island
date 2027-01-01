@@ -86,9 +86,9 @@ await test('the island vote is really counted: friends (3 hearts+) vote like you
       const friends = settleTown({ npcs: Object.fromEntries(['rosa', 'bram', 'pip', 'mumble', 'hoot', 'coach'].map((id) => [id, { pts: 9999, talkAt: 0, giftAt: 0, ev: 0, q: 0, met: true }])) });
       if (E.outcome(D, { S: alone }) === 'clock') out.wonAlone++; else out.lostAlone++;
       if (E.outcome(D, { S: friends }) === 'clock') out.friendsWin++;
-      // the count adds up: eight villagers and you
+      // the count adds up: ten villagers and you
       const T = E.tally(D, D.climax, alone);
-      if (T.clock + T.bell !== 9) out.bad = T;
+      if (T.clock + T.bell !== 11) out.bad = T;
     }
     return out;
   });

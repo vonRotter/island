@@ -46,7 +46,7 @@ export async function use(page, s = 0.3) {
 export async function rawKeys(page) {
   return page.evaluate(() => {
     const txt = document.body.innerText;
-    return [...new Set(txt.match(/\b(isl|market|loom|school|les|mend|arc|zz|zb|td|ev|lk|gh|spr|hop|cafe|pz|ks|kp|tut|pause|assist|pg|map|jn|fx|sea|dive|coach|town|camp|board|house|mine|up|page|story|place|pup)\.[a-zA-Z0-9_.]+[a-zA-Z0-9_]/g) || [])];
+    return [...new Set(txt.match(/\b(isl|market|loom|school|les|mend|air|arc|zz|zb|td|ev|lk|gh|spr|hop|cafe|pz|ks|kp|tut|pause|assist|pg|map|jn|fx|sea|dive|coach|town|camp|board|house|mine|up|page|story|place|pup)\.[a-zA-Z0-9_.]+[a-zA-Z0-9_]/g) || [])];
   });
 }
 

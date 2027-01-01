@@ -7,7 +7,7 @@ import { rv } from './today.js';
 import { DEBATES } from './texts/smalltalk.js';
 
 // Your part in the conversations. The villagers have lives of their own (village.js); here they want to know about yours:
-// - They ask about you: ten questions in all, each once, at most one every other day. What you answer is remembered, and
+// - They ask about you: thirteen questions in all, each once, at most one every other day. What you answer is remembered, and
 //   the one who asked comes back to it days later (Grumbleton calls you by your pirate name).
 // - You tell them news: true things you did lately (somebody you
 //   helped build a home, something you mended, a room in the community house, a letter from another child, a new fish, a high

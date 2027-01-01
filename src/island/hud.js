@@ -18,6 +18,20 @@ const CSS = `
 .isl-sun.moon { background: #e9e2ff; box-shadow: inset -5px -2px 0 #b9b0e0, 0 0 0 3px rgba(233,226,255,.3); }
 .isl-tasks { right: 1.2vw; top: 1.2vh; width: min(340px, 30vw); background: rgba(255,250,240,.92); border-radius: 16px; padding: 8px 14px 10px;
   box-shadow: 0 4px 0 rgba(43,35,64,.2); font-size: clamp(12px, 1.05vw, 17px); font-weight: 600; line-height: 1.25; }
+/* the balloon's gauge (air.js) */
+.isl-air { position: absolute; left: 1.6vw; top: 50%; transform: translateY(-50%); display: flex; gap: 12px; align-items: center; }
+.isl-air-tip { position: absolute; top: 2vh; left: 50%; transform: translateX(-50%); width: min(760px, 62vw); text-align: center; background: rgba(255,250,240,.94); border-radius: 14px; padding: 8px 16px; font-weight: 700; font-size: clamp(14px, 1.25vw, 19px); box-shadow: 0 4px 0 rgba(43,35,64,.2); }
+.isl-air-tip:empty { display: none; }
+.isl-air .col { position: relative; width: 62px; height: min(56vh, 430px); display: flex; flex-direction: column; background: rgba(255,250,240,.92); border-radius: 18px; padding: 0; box-shadow: 0 4px 0 rgba(43,35,64,.2); }
+.isl-air .w { flex: 11; display: flex; align-items: center; justify-content: center; border-radius: 14px; margin: 2px 4px; }
+.isl-air .w.calm { flex: 5; font-size: 12px; font-weight: 700; color: #6b6480; text-align: center; line-height: 1; }
+.isl-air .w svg { width: 36px; height: 36px; fill: var(--c); stroke: #2b2340; stroke-width: 1.4; stroke-linejoin: round; }
+.isl-air .w.on { background: color-mix(in srgb, var(--c, #cfc8dc) 32%, #fff); outline: 3px solid var(--c, #8f8aa6); }
+.isl-air .col i { position: absolute; right: -24px; font-style: normal; font-size: 26px; transform: translateY(50%); }
+.isl-air .side { margin-left: 16px; background: rgba(255,250,240,.92); border-radius: 14px; padding: 8px 12px; display: grid; gap: 3px; font-weight: 700; box-shadow: 0 4px 0 rgba(43,35,64,.2); font-size: clamp(14px, 1.2vw, 18px); }
+.isl-air .side span { font-size: 1.3em; }
+.isl-air .fuel { height: 10px; border-radius: 6px; background: #e3dccb; overflow: hidden; border: 2px solid #2b2340; }
+.isl-air .fuel u { display: block; height: 100%; background: #f0883e; }
 .isl-tasks b { display: block; font-size: 1.05em; margin-bottom: 4px; color: #8a5a32; }
 .isl-tasks div { margin: 4px 0; padding-left: 1.1em; position: relative; }
 .isl-tasks div::before { content: ''; position: absolute; left: 0; top: .35em; width: .65em; height: .65em; border-radius: 3px; border: 2px solid #8a5a32; }

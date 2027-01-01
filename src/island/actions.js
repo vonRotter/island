@@ -352,7 +352,7 @@ export class Actions {
   /** Jump physics in the other modes (talking, a panel...): a hop always lands, nothing moves sideways. */
   updateJump(dt) {
     const P = this.player;
-    if (!P || this.mode === 'walk' || this.mode === 'sled' || this.mode === 'sail') return;
+    if (!P || this.mode === 'walk' || this.mode === 'sled' || this.mode === 'sail' || this.town.air.away) return;
     this.groundCheck(P, this.walkState); // (a scene may move you while it talks)
     if (P.air) this.updateVertical(P, dt, this.walkState);
   }

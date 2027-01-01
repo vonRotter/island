@@ -94,7 +94,7 @@ await test('every line of it in English and Norwegian fits what it needs (no raw
   const bad = await page.evaluate(async () => {
     const I18 = await import('/src/core/i18n.js'), M = await import('/src/island/texts/smalltalk.js'); const ST = window.game.current.smalltalk, out = []; const was = I18.getLang();
     const V = { home: { who: '@isl.npc.hoot' }, room: { what: '@house.hall' }, mend: { what: '@up.pipe.what' }, letter: { who: 'Ola' }, fish: { fish: '@isl.i.sardine' }, record: { game: '@game.snake', n: 14 }, harvest: {}, trophy: { item: '@isl.d.gnome' } };
-    for (const lang of ['en', 'no']) { I18.setLang(lang); for (const [k, v] of Object.entries(V)) for (const kind of ['n', 'g', 'x']) { const s = ST.text(kind, { k, v }, { teller: '@isl.npc.hazel' }); if (/\{|@|^sm\./.test(s)) out.push(s); } if (M.DEBATES.length !== 8 || M.ASK_KEYS.length !== 10) out.push('count'); }
+    for (const lang of ['en', 'no']) { I18.setLang(lang); for (const [k, v] of Object.entries(V)) for (const kind of ['n', 'g', 'x']) { const s = ST.text(kind, { k, v }, { teller: '@isl.npc.hazel' }); if (/\{|@|^sm\./.test(s)) out.push(s); } if (M.DEBATES.length !== 8 || M.ASK_KEYS.length !== 13) out.push('count'); }
     I18.setLang(was); return out;
   });
   assert(!bad.length, bad.join(' | ')); assert(!(await rawKeys(page)).length, 'raw keys');

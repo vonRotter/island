@@ -142,7 +142,7 @@ export function makeThread(pts, color = 0xff5d73) {
 /** The loom outside the tower: a frame with a cloth on it in stripes, and a basket of yarn (faces +z; about 2 wide). */
 export function makeLoom() {
   const g = new THREE.Group(), cols = [0xe8433a, 0xffd23f, 0x4fae5a, 0x3f8fe0, 0x8a5cc8, 0xff8fc0];
-  for (const s of [-1, 1]) g.add(mesh(box(0.14, 2.1, 0.14), WOOD_DARK, s * 0.85, 1.05, 0), mesh(box(0.16, 0.12, 0.8), WOOD_DARK, s * 0.85, 0.06, 0));
+  for (const s of [-1, 1]) g.add(mesh(box(0.14, 2.1, 0.14), WOOD_DARK, s * 0.85, 1.05, 0), mesh(box(0.16, 0.12, 0.84), WOOD_DARK, s * 0.85, 0.06, 0), mesh(box(0.1, 0.55, 0.76), WOOD, s * 0.85, 0.38, 0));
   for (const y of [0.35, 2.0]) g.add(mesh(cyl(0.08, 0.08, 1.9, 10), WOOD, 0, y, 0).rotateZ(Math.PI / 2));
   for (let i = 0; i < 13; i++) g.add(mesh(box(0.02, 1.6, 0.02), 0xfff3dc, -0.66 + i * 0.11, 1.18, 0, false));
   cols.forEach((c, i) => g.add(mesh(box(1.4, 0.15, 0.05), c, 0, 0.48 + i * 0.15, 0.02, false)));

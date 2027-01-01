@@ -52,7 +52,7 @@ export class Loom {
     this.view.position.set(LOOM.x, heightAt(LOOM.x, LOOM.z), LOOM.z);
     markA11y(this.view, 'item');
     host.scene.add(this.view);
-    this.obs = host.map.boxObs(1e5, LOOM.z + 0.05, 0.93, 0.42);
+    this.obs = host.map.boxObs(1e5, LOOM.z + 0.05, 0.92, 0.4);
     this.obs2 = host.map.circObs(1e5, LOOM.z + 0.25, 0.36);
     host.map.addKeepOut(LOOM.x, LOOM.z + 0.6, 2, "Ulla's loom");
     this.scarves = {};

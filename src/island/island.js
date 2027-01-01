@@ -534,7 +534,7 @@ export class SoloIslandScene extends BaseScene {
 
   /** True while a full panel (or the bag) covers the screen: the toast queue waits. */
   get panelOpen() {
-    return this.hud.panel.style.display !== 'none' || ['bag', 'zzbench', 'shop', 'letter', 'cook', 'log', 'bench', 'cal', 'menu', 'photo', 'album', 'museum', 'sail', 'board', 'tourEnd', 'festival', 'journal', 'crabs', 'map', 'jobs', 'market', 'loom', 'school', 'mend', 'shelf', 'today', 'mystery', 'post'].includes(this.mode) || !!this.helpEl || !!this.story?.fest;
+    return this.hud.panel.style.display !== 'none' || ['bag', 'zzbench', 'shop', 'letter', 'cook', 'log', 'bench', 'cal', 'menu', 'photo', 'album', 'museum', 'sail', 'board', 'tourEnd', 'festival', 'journal', 'crabs', 'map', 'jobs', 'market', 'loom', 'school', 'mend', 'air', 'shelf', 'today', 'mystery', 'post'].includes(this.mode) || !!this.helpEl || !!this.story?.fest;
   }
 
   picture3d(key, make) {
@@ -1050,6 +1050,7 @@ export class SoloIslandScene extends BaseScene {
         case 'jobs': this.town.board.updatePanel(panel, dt); break; // the notice board (board.js)
         case 'market': this.town.market.updatePanel(panel, dt); break; // what you put on your stall (market.js)
         case 'school': this.town.school.updatePanel(panel, dt); break; // the class book (school.js)
+        case 'air': this.town.air.updateAir({ ...panel, a: panel.a || inp.a }, dt); break; // up in the balloon (air.js)
         case 'mend': this.town.mend.updatePanel(panel, dt); break; // at the workbench (mend.js)
         case 'loom': this.town.loom.updatePanel(panel, dt); break; // weaving, and your clothes (loom.js)
         case 'post': this.post.update(panel, dt); break; // writing and reading letters (post.js)
