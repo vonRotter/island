@@ -25,7 +25,7 @@ addStrings({
     'isl.hall': 'Game Hall',
     'isl.t.coins': '+{n} coins', 'isl.t.planted': 'Planted {item}!', 'isl.t.harvest': '+1 {item}', 'isl.t.shipped': 'Shipped {n} {item}: +{coins} coins',
     // more than one of them (save.js needList)
-    'isl.many.seaShell': 'sea shells', 'isl.many.coconut': 'coconuts', 'isl.many.stone': 'stones', 'isl.many.radish': 'radishes', 'isl.many.carrot': 'carrots', 'isl.many.lettuce': 'lettuces', 'isl.many.strawberry': 'strawberries', 'isl.many.tomato': 'tomatoes', 'isl.many.corn': 'ears of corn', 'isl.many.pumpkin': 'pumpkins', 'isl.many.blueberry': 'blueberries', 'isl.many.beet': 'beets', 'isl.many.sunflower': 'sunflowers', 'isl.many.cabbage': 'cabbages',
+    'isl.many.seaShell': 'sea shells', 'isl.many.coconut': 'coconuts', 'isl.many.radish': 'radishes', 'isl.many.carrot': 'carrots', 'isl.many.lettuce': 'lettuces', 'isl.many.strawberry': 'strawberries', 'isl.many.tomato': 'tomatoes', 'isl.many.corn': 'ears of corn', 'isl.many.pumpkin': 'pumpkins', 'isl.many.blueberry': 'blueberries', 'isl.many.beet': 'beets', 'isl.many.sunflower': 'sunflowers', 'isl.many.cabbage': 'cabbages',
     'isl.t.noCoins': 'Not enough coins', 'isl.t.bought': 'Bought {item}', 'isl.t.sold': 'Sold {item}: +{coins}', 'isl.t.wood': '+1 wood',
     'isl.t.bridge': 'The bridge is fixed! The west bank is open.', 'isl.t.mine': 'The rocks are gone! The mine is open.',
     'isl.t.burrow': 'A burrow popped up in the meadow!', 'isl.t.got': 'You got: {item}', 'isl.t.deco': 'New decoration: {item}',
@@ -260,7 +260,7 @@ addStrings({
     'isl.hall': 'Spillhallen',
     'isl.t.coins': '+{n} mynter', 'isl.t.planted': 'Plantet {item}!', 'isl.t.harvest': '+1 {item}', 'isl.t.shipped': 'Sendte {n} {item}: +{coins} mynter',
     // more than one of them (save.js needList)
-    'isl.many.seaShell': 'skjell', 'isl.many.coconut': 'kokosnøtter', 'isl.many.stone': 'steiner', 'isl.many.radish': 'reddiker', 'isl.many.carrot': 'gulrøtter', 'isl.many.lettuce': 'salathoder', 'isl.many.strawberry': 'jordbær', 'isl.many.tomato': 'tomater', 'isl.many.corn': 'maiskolber', 'isl.many.pumpkin': 'gresskar', 'isl.many.blueberry': 'blåbær', 'isl.many.beet': 'rødbeter', 'isl.many.sunflower': 'solsikker', 'isl.many.cabbage': 'kålhoder',
+    'isl.many.seaShell': 'skjell', 'isl.many.coconut': 'kokosnøtter', 'isl.many.radish': 'reddiker', 'isl.many.carrot': 'gulrøtter', 'isl.many.lettuce': 'salathoder', 'isl.many.strawberry': 'jordbær', 'isl.many.tomato': 'tomater', 'isl.many.corn': 'maiskolber', 'isl.many.pumpkin': 'gresskar', 'isl.many.blueberry': 'blåbær', 'isl.many.beet': 'rødbeter', 'isl.many.sunflower': 'solsikker', 'isl.many.cabbage': 'kålhoder',
     'isl.t.noCoins': 'Ikke nok mynter', 'isl.t.bought': 'Kjøpte {item}', 'isl.t.sold': 'Solgte {item}: +{coins}', 'isl.t.wood': '+1 ved',
     'isl.t.bridge': 'Brua er reparert! Vestsiden er åpen.', 'isl.t.mine': 'Steinene er borte! Gruva er åpen.',
     'isl.t.burrow': 'En hule dukket opp på enga!', 'isl.t.got': 'Du fikk: {item}', 'isl.t.deco': 'Ny pynt: {item}',
