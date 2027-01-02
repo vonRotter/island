@@ -235,6 +235,28 @@ export function makeLongTable(len = 5) {
   return g;
 }
 
+/** A stool with a cushion. */
+export function makeStool() {
+  const g = new THREE.Group();
+  g.add(mesh(cyl(0.3, 0.26, 0.2, 12), WOOD, 0, 0.1, 0), mesh(cyl(0.31, 0.31, 0.07, 14), 0xe8736a, 0, 0.225, 0));
+  return g;
+}
+
+/** A string of paper lanterns between two posts, len apart. */
+export function makeLanterns(len = 9) {
+  const g = new THREE.Group(), n = Math.round(len), y = (k) => 2.75 - Math.sin(k * Math.PI) * 0.55, pts = [];
+  for (const s of [-1, 1]) g.add(mesh(cyl(0.06, 0.08, 2.85, 8), WOOD_DARK, (s * len) / 2, 1.42, 0), mesh(sph(0.11, 10, 8), 0xffd23f, (s * len) / 2, 2.9, 0));
+  for (let i = 0; i <= 24; i++) pts.push(new THREE.Vector3((i / 24 - 0.5) * len, y(i / 24), 0));
+  const rope = new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts), 40, 0.018, 5), toon(0x6a4a36));
+  g.add(rope);
+  for (let i = 0; i < n; i++) {
+    const k = (i + 0.5) / n, c = [0xff8f6a, 0xffd27a, 0x9fd6ff, 0xffa6cf, 0xb8f0a0][i % 5], b = mesh(sph(0.19, 14, 10), basic(c), (k - 0.5) * len, y(k) - 0.24, 0, false);
+    b.scale.y = 1.15;
+    g.add(b, mesh(cyl(0.07, 0.07, 0.05, 8), WOOD_DARK, (k - 0.5) * len, y(k) - 0.03, 0, false));
+  }
+  return g;
+}
+
 /** Pip's launch pad before the rocket is built: crates and pieces under a tarpaulin (as wide as the rocket's foot). */
 export function makeRocketCrates() {
   const g = new THREE.Group();

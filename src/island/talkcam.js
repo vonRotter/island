@@ -43,6 +43,7 @@ export class TalkCam {
     this.pos = new THREE.Vector3();
     this.look = new THREE.Vector3();
     this.mid = new THREE.Vector3();
+    this.low = 0;
   }
 
   /** Who you are standing with in this conversation, or null. */
@@ -105,7 +106,9 @@ export class TalkCam {
     const k = ease(this.k);
     if (!k) { camera.lookAt(target); return; }
     camera.position.lerp(this.pos, k);
-    camera.lookAt(_v.copy(target).lerp(this.look, k));
+    const many = (this.dlg?.lines[this.dlg.i].choices?.length || 0) > 3 ? 1 : 0; // (a long list of answers needs room: the two move up in the picture)
+    this.low += (many - this.low) * 0.12;
+    camera.lookAt(_v.copy(target).lerp(this.look, k).add(_w.set(0, -1.5 * this.low * k, 0)));
   }
 }
-const _v = new THREE.Vector3();
+const _v = new THREE.Vector3(), _w = new THREE.Vector3();

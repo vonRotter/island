@@ -8,7 +8,7 @@ import { dayIndex } from './calendar.js';
 import { heightAt } from './map.js';
 import { itemName, PARTY } from './common.js';
 import { NEWCOMERS } from './residents.js';
-import { makeLongTable } from './models/town.js';
+import { makeLongTable, makeLanterns, makeStool } from './models/town.js';
 import { markA11y } from '../core/outline.js';
 import './texts/feast.js';
 
@@ -21,6 +21,7 @@ import './texts/feast.js';
 
 const AT = { x: 12.5, z: 32.8 }; // on the grass above the beach (no path of the neighbours' goes through it)
 const LEN = 8;
+const SEAT = 0.26; // how high a stool is
 const NEED = [['wood', 12], ['wildBerry', 4]];
 const PRIZE = 'feastTable';
 /** Who sits where (from the middle of the table): six on the far side, two at either end on yours; you sit between those. */
@@ -54,7 +55,7 @@ export class Feast {
   get dish() { return this.host.save.inv.find((i) => ITEMS[i.id]?.kind === 'dish')?.id || null; }
 
   refresh() {
-    this.table.visible = this.D.step === 2;
+    this.table.visible = this.D.step === 2 || !!this.cast;
     this.obs.x = this.table.visible ? AT.x : 1e5;
   }
 
@@ -107,16 +108,53 @@ export class Feast {
     host.hud.setPrompt('');
     host.toasts?.clear();
     host.story.fadeTo(1, 0.8, t('feast.fade'), () => {
-      const P = host.player;
+      const P = host.player, Y = heightAt(AT.x, AT.z);
       host.forceHour = 19.6;
       host.applySky();
       host.hud.setCinema(true);
       host.game.audio.playMusic('party');
       this.cast = Object.entries(SEATS).map(([id, [x, side]]) => { const n = host.npc(id); town.hold(n, AT.x + x, AT.z + side * 1.2, 0, -side); return n; });
       P.x = AT.x; P.z = AT.z + 1.25; P.lx = undefined; P.fx = 0; P.fz = -1; P.ch.face(0, -1);
-      host.camView = { pos: new THREE.Vector3(AT.x + 3.4, 6.4, AT.z + 8.6), look: new THREE.Vector3(AT.x + 0.1, 0.2, AT.z), fov: 50 };
+      this.string = makeLanterns(LEN + 1.6); // coloured lanterns behind the table, and warm light on everybody
+      this.string.position.set(AT.x, Y, AT.z - 2.1);
+      for (const x of [-2.6, 2.6]) { const l = new THREE.PointLight(0xffa878, 11, 11, 1.4); l.position.set(x, 2.3, 3.0); this.string.add(l); }
+      for (const [x, z] of [...Object.values(SEATS).map(([a, side]) => [a, side * 1.2]), [0, 1.25]]) { const c = makeStool(); c.position.set(x, 0, z + 2.1); this.string.add(c); }
+      host.scene.add(this.string);
+      host.camView = { pos: new THREE.Vector3(), look: new THREE.Vector3(), fov: 46 };
+      this.to = null;
+      this.watch(null);
       host.story.fadeTo(0, 1, '', () => this.lines());
     });
+  }
+
+  /** The camera: on whoever speaks, or (null) on the whole table. Whoever sits on your side turns round a little. */
+  watch(id) {
+    if (!this.cast || this.seen === id && this.to) return;
+    const Y = heightAt(AT.x, AT.z), v = (x, y, z) => new THREE.Vector3(AT.x + x, Y + y, AT.z + z), first = !this.to;
+    this.seen = id;
+    for (const n of this.cast) { const [x, side] = SEATS[n.id]; if (side > 0 && n.id === id) n.model.face(-Math.sign(x), 0.35); else n.model.face(0, -side); }
+    if (id === 'card') this.to = [v(0.3, 3.3, 9.4), v(0, 2.75, 0)]; // (the table below the page)
+    else if (!id) this.to = [v(0.5, 4.3, 7.6), v(0, 0.75, -0.3)];
+    else { const [x, side] = SEATS[id]; this.to = side < 0 ? [v(x * 0.72, 2.75, 4.7), v(x * 0.9, 0.85, -0.5)] : [v(x * 0.35, 2.5, 5.2), v(x * 0.85, 0.8, 0.5)]; }
+    if (first) { const C = this.host.camView; C.pos.copy(this.to[0]); C.look.copy(this.to[1]); }
+  }
+
+  update(dt) {
+    if (!this.cast || !this.to || !this.host.camView) return;
+    const d = this.host.dlg, L = d?.lines[d.i], who = L && SEATS[L.who] && !L.choices && d.i > 0 ? L.who : null, C = this.host.camView, k = 1 - Math.exp(-dt * 3.2);
+    this.watch(this.card ? 'card' : d ? who : null);
+    C.pos.lerp(this.to[0], k); C.look.lerp(this.to[1], k);
+    const up = heightAt(AT.x, AT.z) + SEAT;
+    for (const n of this.cast) n.model.group.position.y = Math.max(up, n.model.group.position.y);
+    this.host.player.ch.group.position.y = up;
+    this.table.userData.candles?.forEach((c, i) => { c.scale.y = 1 + Math.sin(this.host.time * 9 + i * 2) * 0.15; });
+  }
+
+  /** The lanterns go out. */
+  clear() {
+    this.string?.traverse((o) => { if (o.isLight) o.dispose(); });
+    this.string?.removeFromParent();
+    this.string = this.to = this.cast = null;
   }
 
   line(i, who, extra = {}) { return { who, key: `feast.${i}.${who}`, vars: { name: this.host.playerName }, fx: () => { this.host.npc(who).hop = 1; }, ...extra }; }
@@ -176,7 +214,7 @@ export class Feast {
     host.mode = 'festival';
     host.story.fadeTo(1, 0.8, '', () => {
       town.letGo(this.cast);
-      this.cast = null;
+      this.clear();
       host.forceHour = null;
       host.camView = null;
       host.hud.setCinema(false);
@@ -206,5 +244,5 @@ export class Feast {
 
   mapItems() { return this.D.step === 1 || this.D.step === 2 ? [{ key: 'feast', icon: '🍽️', name: t('feast.map'), x: AT.x, z: AT.z + 1.6 }] : []; }
 
-  dispose() { if (this.cast) { this.cast = null; this.host.forceHour = null; this.host.camView = null; } }
+  dispose() { if (this.cast) { this.clear(); this.host.forceHour = null; this.host.camView = null; } }
 }
