@@ -10,6 +10,7 @@ import { nameList } from '../core/names.js';
 import { NEWCOMERS, OVER_RIVER } from './residents.js';
 import { EmberPup } from './emberpup.js';
 import { makeLostThing } from './models/play.js';
+import { clearView } from './talkcam.js';
 import { makeThread } from './models/wear.js';
 import { makeCampTent, makeCampFire, makeLogSeat, makeLuggage, makeBoards, makeRocketCrates, makeRunFlag } from './models/town.js';
 
@@ -251,15 +252,14 @@ export class Camp {
         host.say([{ who: id, key: 'camp.eat', vars: { item: itemName(food) }, choices: ['isl.yes', 'isl.no'], onChoice: (i) => {
           if (i !== 0) { done(); return; }
           take(host.save, food, 1);
-          host.emotes?.heartsAt(new THREE.Vector3(n.x, n.y + 1.8, n.z), 3);
-          host.say([L('tale.1'), L('tale.2'), L('tale.3', { choices: [`camp.${id}.a`, `camp.${id}.b`], onChoice: (k) => {
+          this.fireside(n, (over) => host.say([L('tale.1'), L('tale.2'), L('tale.3', { choices: [`camp.${id}.a`, `camp.${id}.b`], onChoice: (k) => {
             town.T.mem[id] = k;
-            host.say([L(k ? 'said.b' : 'said.a', { fx: () => { n.hop = 1; } }), L('home')], end(() => {
+            host.say([L(k ? 'said.b' : 'said.a', { fx: () => { n.hop = 1; host.emotes?.heartsAt(new THREE.Vector3(n.x, n.y + 1.8, n.z), 3); } }), L('home')], () => over(end(() => {
               host.addPts(id, 12);
               this.next(3);
               host.game.ui.toast(t('camp.t.home', { name: town.name(id) }), 3600);
-            }));
-          } })]);
+            })));
+          } })]));
         } }]);
       }
       return true;
@@ -267,6 +267,57 @@ export class Camp {
     const s = town.site(`home.${id}`, HOMES[id].need), lacks = town.lacks(s);
     host.say([{ who: id, key: lacks.length ? 'camp.lacks' : 'camp.ready', vars: { list: town.lackText(s), place: t(`camp.${id}.place`) } }], () => host.afterTalk(n));
     return true;
+  }
+
+  /**
+   * The evening by the fire: dusk falls, the two of you sit down, and they tell. tell(over) shows the lines; over(then)
+   * is the end of it: day again, and then().
+   */
+  fireside(n, tell) {
+    const { host, town } = this, P = host.player, Y = heightAt(FIRE.x, FIRE.z);
+    host.mode = 'festival';
+    host.hud.setPrompt('');
+    this.fireTalk = n;
+    this.sitting = true; // (from dusk until it is day again)
+    host.story.fadeTo(1, 0.7, t('camp.evening'), () => {
+      host.forceHour = 20.6;
+      host.applySky();
+      host.hud.setCinema(true);
+      town.hold(n, FIRE.x + 1.55, FIRE.z - 0.1, -0.8, 0.75);
+      P.x = FIRE.x - 1.6; P.z = FIRE.z + 0.15; P.fx = 1; P.fz = 0;
+      host.groundCheck(P, host.walkState);
+      P.ch.face(0.8, 0.75);
+      host.camView = { pos: new THREE.Vector3(FIRE.x - 3.1, Y + 2.3, FIRE.z + 5.6), look: new THREE.Vector3(FIRE.x + 0.15, Y + 0.75, FIRE.z), fov: 42 };
+      this.glow = new THREE.PointLight(0xffa24a, 14, 9, 1.6);
+      this.glow.position.set(FIRE.x, Y + 1.1, FIRE.z + 0.9);
+      host.scene.add(this.glow);
+      host.story.fadeTo(0, 0.9, '', () => {
+        host.mode = 'walk';
+        tell((then) => {
+          host.mode = 'festival';
+          host.story.fadeTo(1, 0.8, '', () => {
+            this.endFireside();
+            P.x = FIRE.x - 0.2; P.z = FIRE.z + 1.9; P.fx = 1; P.fz = -0.6;
+            host.groundCheck(P, host.walkState);
+            P.ch.face(1, -0.6);
+            host.snapCamera();
+            host.story.fadeTo(0, 0.8, '', () => { host.mode = 'walk'; this.sitting = false; then(); });
+          });
+        });
+      });
+    });
+  }
+
+  endFireside() {
+    const { host, town } = this;
+    if (!this.fireTalk) return;
+    town.letGo([this.fireTalk]);
+    this.fireTalk = null;
+    this.glow.removeFromParent(); this.glow.dispose(); this.glow = null;
+    host.forceHour = null;
+    host.camView = null;
+    host.hud.setCinema(false);
+    host.applySky();
   }
 
   /** Once they live here: some days later they come back to what you told them by the fire. */
@@ -349,10 +400,15 @@ export class Camp {
       const cast = [n, ...guests.map((g) => host.npc(g))];
       town.hold(n, H.x, H.z, front[0], front[1]);
       cast.slice(1).forEach((g, i) => town.hold(g, H.x + side[i][0] + front[0] * 0.9, H.z + side[i][1] + front[1] * 0.6, -side[i][0], -side[i][1] || -0.2));
-      P.x = H.x + front[0] * 1.9; P.z = H.z + front[1] * 2.1;
+      P.x = H.x + front[0] * 2.3 - front[1] * 0.95; P.z = H.z + front[1] * 2.3 + front[0] * 0.95;
       P.fx = -front[0]; P.fz = -front[1];
       P.ch.face(-front[0], -front[1]);
-      host.snapCamera();
+      // (from in front: the new home, and everybody who came)
+      const Y = heightAt(H.x, H.z), look = new THREE.Vector3(H.x + front[0] * 0.6, Y + 1.0, H.z + front[1] * 0.6), views = [];
+      for (const [back, up] of [[8.6, 3.6], [7.6, 4.6], [7.2, 6], [6.4, 7.6], [5, 9]]) for (const aside of [1.6, -1.6, 3.6, -3.6]) views.push(new THREE.Vector3(H.x + front[0] * back + front[1] * aside, Y + up, H.z + front[1] * back - front[0] * aside));
+      const all = [P, ...cast], pos = clearView(host.scene, views, all.map((o) => new THREE.Vector3(o.x, heightAt(o.x, o.z) + 0.9, o.z)), all.map((o) => (o.model || o.ch).group));
+      host.camView = { pos, look, see: new THREE.Vector3(H.x + front[0], Y + 0.8, H.z + front[1]) };
+      host.hud.setCinema(true);
       host.story.fadeTo(0, 0.7, '', () => {
         host.mode = 'walk';
         host.confetti.burst(new THREE.Vector3(H.x, 3, H.z), 0, { colors: PARTY, count: 70, speed: 7, up: 5, life: 1.7, gravity: -5 });
@@ -363,6 +419,9 @@ export class Camp {
           { who: id, key: `camp.${id}.in.2`, fx: () => { n.hop = 1; } },
         ], () => {
           town.letGo(cast);
+          host.camView = null;
+          host.hud.setCinema(false);
+          host.snapCamera();
           host.addPts(id, 10);
           host.grant({ deco: H.deco });
           host.later(3.2, () => host.game.ui.toast(t(`camp.${id}.open`), 4200));
@@ -414,10 +473,11 @@ export class Camp {
   update(dt) {
     const f = this.fire.userData.flames, T = this.host.time;
     f.children.forEach((c, i) => c.scale.set(1 + Math.sin(T * 11 + i * 2) * 0.1, 1 + Math.sin(T * 13 + i * 1.7) * 0.18, 1));
+    if (this.glow) this.glow.intensity = 13 + Math.sin(T * 9) * 1.5 + Math.sin(T * 23);
     if (this.thing) this.thing.userData.glint && (this.thing.userData.glint.scale.y = 0.7 + Math.abs(Math.sin(T * 3)) * 0.5);
     this.updateRun(dt);
     this.pup.update(dt);
   }
 
-  dispose() { this.clock.remove(); }
+  dispose() { this.clock.remove(); if (this.fireTalk) this.endFireside(); }
 }

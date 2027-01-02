@@ -100,8 +100,8 @@ export class SeeThrough {
     walk(this.scene);
   }
 
-  /** Every frame: where the bean is (world, its middle) and its feet; on = false switches the effect off. */
-  update(dt, camera, bean, feet, on = true) {
+  /** Every frame: where the bean is (world, its middle) and its feet; on = false switches the effect off. r: how wide, of the picture's height; dist: what is nearer than this. */
+  update(dt, camera, bean, feet, on = true, r = 0.15, dist = camera.position.distanceTo(bean)) {
     this.t -= dt;
     if (this.t <= 0) { this.t = 2; this.sweep(); }
     this.k += ((on ? 1 : 0) - this.k) * Math.min(1, dt * 6);
@@ -110,9 +110,9 @@ export class SeeThrough {
     const size = this.renderer.getDrawingBufferSize(_size);
     _v.copy(bean).project(camera);
     U.uCutScreen.value.set((_v.x + 1) / 2 * size.x, (_v.y + 1) / 2 * size.y);
-    U.uCutR.value = size.y * 0.15;
+    U.uCutR.value = size.y * r;
     U.uCutCam.value.copy(camera.position);
-    U.uCutDist.value = camera.position.distanceTo(bean);
+    U.uCutDist.value = dist;
     U.uCutFeet.value = feet;
   }
 

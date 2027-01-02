@@ -64,6 +64,7 @@ import { IslandGames } from './games.js';
 import { Play } from './play.js';
 import { FestGame } from './festgame.js';
 import { SeeThrough } from './seethrough.js';
+import { TalkCam } from './talkcam.js';
 import { Post } from './post.js';
 import { SmallTalk } from './smalltalk.js';
 import { Town } from './town.js';
@@ -199,6 +200,7 @@ export class SoloIslandScene extends BaseScene {
     this.swing = 0;
     this.camPos = new THREE.Vector3();
     this.camTarget = new THREE.Vector3();
+    this.talkCam = new TalkCam(this); // close by while somebody talks with you
 
     this.buildDynamic();
     this.ranch = new Ranch(this);
@@ -863,7 +865,8 @@ export class SoloIslandScene extends BaseScene {
       this.camPos.lerp(new THREE.Vector3(P.x + ox + 2.6 * sl, (dw ? P.fy : P.y) + up, P.z + oz + back), k);
     }
     this.camera.position.copy(this.camPos);
-    this.camera.lookAt(this.camTarget.x, this.camTarget.y + 0.6 + HALL_LOOK * (this.hallCam || 0), this.camTarget.z);
+    this.talkCam.update(dt);
+    this.talkCam.apply(this.camera, new THREE.Vector3(this.camTarget.x, this.camTarget.y + 0.6 + HALL_LOOK * (this.hallCam || 0), this.camTarget.z));
     const sun = this.lights.sun;
     const d = this.sunDir || new THREE.Vector3(-0.5, 1, 0.6);
     sun.position.copy(this.camTarget).add(d.clone().normalize().multiplyScalar(40));
@@ -1113,7 +1116,8 @@ export class SoloIslandScene extends BaseScene {
     this.updateSound(dt);
     // tall things between the camera and the bean turn see-through around it (seethrough.js)
     if (!this.seeThrough) this.seeThrough = new SeeThrough(this.scene, this.game.renderer);
-    if (P) this.seeThrough.update(dt, this.camera, _bean.set(P.x, P.y + (P.jy || 0) + 0.6, P.z), P.y + (P.jy || 0), !this.camView);
+    const near = this.talkCam.k > 0.5, see = this.camView?.see; // (what stands before the two who talk; a view can name a spot to keep clear)
+    if (P) this.seeThrough.update(dt, this.camera, see ? _bean.copy(see) : near ? _bean.copy(this.talkCam.mid).setY(this.talkCam.mid.y + 0.7) : _bean.set(P.x, P.y + (P.jy || 0) + 0.6, P.z), P.y + (P.jy || 0), !this.camView || !!see, ...(see ? [0.55, this.camera.position.distanceTo(see) - 2] : near ? [0.42, this.talkCam.nearest(this.camera)] : []));
     this.updateLabels();
     this.updateHud(ia);
     this.look?.update(dt);

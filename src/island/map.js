@@ -14,6 +14,7 @@ import { makeGarage } from './models/workshop.js';
 import { POND, inKeepClear, CLIFF_WALLS, WALL_R, PUZZLE_DOORS } from './hopdata.js';
 import { makeSchool } from './models/school.js';
 import { makeFerry } from './models/ferry.js';
+import { makeWorn } from './quiet.js';
 import { ARCADE } from '../arcade/defs.js';
 import { makeArcadeEmblem } from '../arcade/emblems.js';
 import { screenMaterial } from '../arcade/screens.js';
@@ -786,10 +787,12 @@ export class IslandMap {
       this.lamp(x, z);
     }
     // flower beds
-    for (const [x, z] of [[5.2, -9], [19.2, -1.5], [6, 0.5]]) this.flowerBed(x, z);
+    const beds = [[5.2, -9], [19.2, -1.5], [6, 0.5]];
+    this.cheer = this.live(new THREE.Group(), 0, 0, 0, 0); // (from the welcome dinner on: quiet.js)
+    for (const [x, z] of beds) this.flowerBed(x, z, this.cheer);
+    this.worn = this.live(makeWorn(seeded(5), beds), 0, 0, 0, 0);
     // bunting across the square
-    this.put(makeBunting({ x: 6.2, y: 3.3, z: -8.5 }, { x: 17.8, y: 3.3, z: -8.5 }), 0, 0, 0, 0);
-    this.put(makeBunting({ x: 6.2, y: 3.3, z: -8.5 }, { x: 12, y: 3.3, z: 2.3 }), 0, 0, 0, 0);
+    this.cheer.add(makeBunting({ x: 6.2, y: 3.3, z: -8.5 }, { x: 17.8, y: 3.3, z: -8.5 }), makeBunting({ x: 6.2, y: 3.3, z: -8.5 }, { x: 12, y: 3.3, z: 2.3 }));
 
     // the general store
     const store = makeStore(M);
@@ -854,14 +857,15 @@ export class IslandMap {
     this.circObs(PAD.x + 2.6, PAD.z - 1.2, 0.6);
   }
 
-  flowerBed(x, z) {
+  flowerBed(x, z, flowers = this.statics) {
     this.put(mesh(cyl(1.1, 1.2, 0.3, 14), 0x9a6440, 0, 0.15, 0), x, z, 0, 0.04);
     this.put(mesh(cyl(1.0, 1.0, 0.05, 14), 0x6b4a3a, 0, 0.3, 0, false), x, z, 0, 0.04);
     for (let i = 0; i < 7; i++) {
       const a = (i / 7) * Math.PI * 2;
       const f = makeFlower(this.rand);
       f.scale.setScalar(1.6);
-      this.put(f, x + Math.cos(a) * 0.55, z + Math.sin(a) * 0.55, 0, 0.3);
+      f.position.set(x + Math.cos(a) * 0.55, 0.3, z + Math.sin(a) * 0.55);
+      flowers.add(f);
     }
     this.circObs(x, z, 1.2);
   }
@@ -1055,7 +1059,7 @@ export class IslandMap {
     this.put(jetty, J.x0, J.z, 0, 0.05);
     this.decks.push({ x0: J.x0 - 0.1, x1: J.x1, z0: J.z - J.hw, z1: J.z + J.hw, y: 0.12 });
     this.ferry = this.live(makeFerry(), FERRY.x, FERRY.z, 0, FERRY.y);
-    this.put(makeBunting({ x: J.x0 + 0.2, y: 1.6, z: J.z - 0.8 }, { x: J.x1 - 0.2, y: 1.9, z: J.z - 0.8 }, 0.25), 0, 0, 0, 0);
+    this.cheer.add(makeBunting({ x: J.x0 + 0.2, y: 1.6, z: J.z - 0.8 }, { x: J.x1 - 0.2, y: 1.9, z: J.z - 0.8 }, 0.25));
   }
 
   buildNature() {

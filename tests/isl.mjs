@@ -74,6 +74,7 @@ export async function listen(page, picks = []) {
       if (L.choices && pick !== undefined) d.choice = pick;
       return { key: L.key || L.text, choice: !!L.choices };
     }, left[0]);
+    if (!d && await island(page, (I) => I.mode === 'festival' && !!I.town.camp.sitting)) { await sim(page, 0.5); continue; } // (dusk falls by the fire, or it is day again)
     if (!d) break;
     if (said[said.length - 1] !== d.key) said.push(d.key);
     const was = await at();

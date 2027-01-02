@@ -87,7 +87,8 @@ export class Tasks {
     if (S.intro) { const gh = greenhouseTask(S); if (gh) out.push(gh); } // what it takes to fix the greenhouse (greenhouse.js)
     if (S.intro && S.tut >= 8) { const dt = this.builder.task(); if (dt) out.push(dt); } // things to place: how to decorate (build.js)
     out.push(...this.town.jobs()); // from the notice board, and the community house
-    out.push(...this.crabs.tasks());
+    const own = S.intro && !this.town.open; // (before the welcome dinner: only what makes this your home)
+    if (!own) out.push(...this.crabs.tasks());
     if (S.intro && !S.unlocks.bridge && S.tut >= 5) out.push(t('isl.task.bridge', { n: S.unlocks.bridgeWood, m: BRIDGE_WOOD }));
     if (S.unlocks.rockBuster && !S.unlocks.mine) out.push(t('isl.task.mine'));
     if (S.sea.quest === 1) out.push(t('isl.task.fish', { n: Math.min(3, S.sea.caught - (S.sea.questBase || 0)) }));
@@ -97,9 +98,11 @@ export class Tasks {
     if (S.cafe.repaired && S.cafe.cooked && !S.cafe.nights) out.push(t('isl.task.serve'));
     if (S.unlocks.barn && S.ranch.animals.length && S.ranch.trough <= 0) out.push(t('isl.task.hay'));
     if ((S.quests.hazel?.n === 2) && this.asks.shown('hazel') === 'request' && !count(S, 'stone')) out.push(t('isl.task.bench'));
-    out.unshift(...this.seasons.tasks());
-    out.unshift(...this.surprise.tasks(), ...this.play.tasks()); // (today's surprise and little task)
-    out.push(...this.games.tasks()); // (leaf piles in autumn, last)
+    if (!own) {
+      out.unshift(...this.seasons.tasks());
+      out.unshift(...this.surprise.tasks(), ...this.play.tasks()); // (today's surprise and little task)
+      out.push(...this.games.tasks()); // (leaf piles in autumn, last)
+    }
     out.push(...this.village.tasks()); // a social happening's clues or things to bring (social.js)
     out.unshift(...this.odd.tasks()); // what your home, the camp and the broken things need (town.js), and the odd-adventure round (odd.js)
     out.unshift(...this.tour.tasks());

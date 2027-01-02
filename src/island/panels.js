@@ -17,7 +17,6 @@ import { itemName } from './common.js';
 // The panels over the island (part of SoloIslandScene): bag, shop, letters, fish log, and the menu.
 
 // the menu ([MENU]: Esc or Start, Q too): keep playing, the other ways to play, and the settings a gamepad has no key for
-// 'island' is "Play together" (the shared island, like the Party Pier ferry); the story is a place there now
 const MENU = ['resume', 'deco', 'room', 'solo', 'assist', 'voice', 'chars', 'sound', 'music', 'amb', 'lang', 'help']; // assist: Help me play // (sound: M is the map here)
 // The fish log: every fish, then the night-only dive finds. A moon marks what only comes out at night.
 const LOG_IDS = [...FISH_IDS, ...NIGHT_FINDS];

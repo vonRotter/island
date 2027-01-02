@@ -26,7 +26,7 @@ addStrings({
     'isl.log.title': 'Fish log', 'isl.log.count': '{n} of {m} kinds', 'isl.log.unknown': '???', 'isl.log.caughtN': 'caught {n}',
     'isl.log.hint': 'Stick: look',
     // Grumbleton, the fishing friend
-    'isl.grumbleton.rod1': 'Hee hee! A pirate who cannot fish? Unthinkable! Here, take my spare fishing rod. And a fish log!',
+    'isl.grumbleton.rod1': 'Hee hee! You moved to an ISLAND, and you cannot fish? Unthinkable! Here, take my spare fishing rod. And a fish log!',
     'isl.grumbleton.rod2': 'Face the water and press [B] to cast. When the bobber dips, press [B] again. Then hit [B] in the green! Hee!',
     'isl.grumbleton.rod3': 'Different fish bite in the river, by the sea and from the boat, and some only at night. Catch three and show me!',
     'isl.grumbleton.fishWait': 'Three fish, matey! You have caught {n} so far. Hee!',
@@ -87,7 +87,7 @@ addStrings({
     'isl.fish.new': 'Ny!', 'isl.fish.caught': 'Du fikk en {item}!',
     'isl.log.title': 'Fiskebok', 'isl.log.count': '{n} av {m} slag', 'isl.log.unknown': '???', 'isl.log.caughtN': 'fanget {n}',
     'isl.log.hint': 'Pinne: se',
-    'isl.grumbleton.rod1': 'Hi hi! En pirat som ikke kan fiske? Utenkelig! Her, ta reservestanga mi. Og en fiskebok!',
+    'isl.grumbleton.rod1': 'Hi hi! Du har flyttet til en ØY, og du kan ikke fiske? Utenkelig! Her, ta reservestanga mi. Og en fiskebok!',
     'isl.grumbleton.rod2': 'Se mot vannet og trykk [B] for å kaste. Når duppen dupper, trykker du [B] igjen. Og så [B] i det grønne! Hi!',
     'isl.grumbleton.rod3': 'Forskjellige fisker biter i elva, ved havet og fra båten, og noen bare om natta. Fang tre og vis meg!',
     'isl.grumbleton.fishWait': 'Tre fisker, kompis! Du har fått {n} så langt. Hi!',

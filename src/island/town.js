@@ -127,6 +127,8 @@ export class Town {
     host.zipzap.showBench(this.lives('pip'));
     host.arcade.setPower(this.lives('coach'));
     for (const p of this.parts) p.refresh?.();
+    host.map.cheer.visible = this.open; // the square before and after the welcome dinner (quiet.js)
+    host.map.worn.visible = !this.open;
     for (const b of this.lampBox.userData.bulbs) b.material.color.setHex(this.dark ? 0x5d6478 : 0xffe08a);
   }
 
@@ -329,7 +331,7 @@ export class Town {
     this.scene = 'dinner';
     host.story.fadeTo(1, 0.7, t('town.dinner.fade'), () => {
       const P = host.player;
-      host.forceHour = 19.6;
+      host.forceHour = 18.9;
       host.applySky();
       host.hud.setCinema(true);
       host.game.audio.playMusic('party');
@@ -338,8 +340,8 @@ export class Town {
         this.hold(n, TABLE.x + [-1.95, -0.65, 0.65, 1.95][i], TABLE.z - 1.15, 0, 1);
         return n;
       });
-      P.x = TABLE.x; P.z = TABLE.z + 1.25; P.fx = 0; P.fz = -1; P.ch.face(0, -1);
-      host.camView = { pos: new THREE.Vector3(TABLE.x + 1.6, 4.6, TABLE.z + 9.4), look: new THREE.Vector3(TABLE.x, 1.0, TABLE.z - 0.6) };
+      P.x = TABLE.x - 3.15; P.z = TABLE.z + 0.1; P.fx = 1; P.fz = 0; P.ch.face(1, 0.55); // (at the end of the table, so everybody is seen)
+      host.camView = { pos: new THREE.Vector3(TABLE.x - 0.5, 4.5, TABLE.z + 5.9), look: new THREE.Vector3(TABLE.x - 0.5, 0.45, TABLE.z - 0.5) };
       host.story.fadeTo(0, 0.9, '', () => this.dinnerLines());
     });
   }

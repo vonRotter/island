@@ -76,7 +76,7 @@ export class Talk {
           n.model.face(dx, dz);
           moving = true;
         }
-      } else if (!n.talking && !moving) {
+      } else if (!n.talking && !moving && !(this.dlg && this.talkCam.who === n)) { // (in a conversation: talkcam.js)
         // idle: face the player when close, else look toward the camera
         const P = this.player;
         if (P && Math.hypot(P.x - n.x, P.z - n.z) < 5) n.model.face(P.x - n.x, P.z - n.z);
