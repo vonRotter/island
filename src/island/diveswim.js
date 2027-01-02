@@ -41,13 +41,15 @@ export class Swimmer {
     this.amp = 0; // how hard it swims now (0 still .. 1 full speed)
     this.breath = 0.6;
     const P = ch.pivot, col = ch.color, eye = ch.eyes.position; // (each animal's eyes sit in their own place)
-    // the mask: a round lens with a dark frame and a strap round the head
+    // the mask: a round lens with a dark frame and a strap round the head (a monster's reaches round all of its big eyes)
+    const big = ch.bigEyes, r2 = (k) => Math.max(...big.map((e) => e[k] + e[2] * 1.2)) * 0.452, l2 = (k) => Math.min(...big.map((e) => e[k] - e[2] * 1.2)) * 0.452;
+    const M = big ? { x: r2(0), h: (r2(1) - l2(1)) / 2, y: 0.765 + (r2(1) + l2(1)) / 2, z: eye.z + 0.1 } : { x: 0.26, h: 0.132, y: eye.y, z: eye.z + 0.03 };
     const lens = new THREE.Mesh(new THREE.CapsuleGeometry(0.125, 0.3, 4, 12).rotateZ(Math.PI / 2), toon(0xbff6ff, { transparent: true, opacity: 0.45 }));
-    lens.scale.set(1, 1, 0.42);
-    lens.position.set(0, eye.y, eye.z + 0.045);
+    lens.scale.set(M.x / 0.26, M.h / 0.132, 0.42);
+    lens.position.set(0, M.y, M.z + 0.015);
     const frame = new THREE.Mesh(new THREE.TorusGeometry(0.2, 0.035, 6, 20), toon(0x2b2340));
-    frame.scale.set(1.3, 0.66, 1);
-    frame.position.set(0, eye.y, eye.z + 0.03);
+    frame.scale.set(M.x / 0.2, M.h / 0.2, 1);
+    frame.position.set(0, M.y, M.z);
     const strap = new THREE.Mesh(new THREE.TorusGeometry(0.45, 0.032, 6, 24), toon(0x2b2340));
     strap.rotation.x = Math.PI / 2 - 0.12;
     strap.position.set(0, eye.y + 0.02, -0.02);
