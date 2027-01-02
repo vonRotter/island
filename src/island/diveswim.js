@@ -40,20 +40,21 @@ export class Swimmer {
     this.roll = 0;
     this.amp = 0; // how hard it swims now (0 still .. 1 full speed)
     this.breath = 0.6;
-    const P = ch.pivot, col = ch.color;
+    const P = ch.pivot, col = ch.color, eye = ch.eyes.position; // (each animal's eyes sit in their own place)
     // the mask: a round lens with a dark frame and a strap round the head
-    const lens = new THREE.Mesh(new THREE.CapsuleGeometry(0.12, 0.26, 4, 12).rotateZ(Math.PI / 2), toon(0xbff6ff, { transparent: true, opacity: 0.45 }));
+    const lens = new THREE.Mesh(new THREE.CapsuleGeometry(0.125, 0.3, 4, 12).rotateZ(Math.PI / 2), toon(0xbff6ff, { transparent: true, opacity: 0.45 }));
     lens.scale.set(1, 1, 0.42);
-    lens.position.set(0, 0.84, 0.405);
+    lens.position.set(0, eye.y, eye.z + 0.045);
     const frame = new THREE.Mesh(new THREE.TorusGeometry(0.2, 0.035, 6, 20), toon(0x2b2340));
-    frame.scale.set(1.08, 0.62, 1);
-    frame.position.set(0, 0.84, 0.39);
-    const strap = new THREE.Mesh(new THREE.TorusGeometry(0.425, 0.03, 6, 24), toon(0x2b2340));
+    frame.scale.set(1.3, 0.66, 1);
+    frame.position.set(0, eye.y, eye.z + 0.03);
+    const strap = new THREE.Mesh(new THREE.TorusGeometry(0.45, 0.032, 6, 24), toon(0x2b2340));
     strap.rotation.x = Math.PI / 2 - 0.12;
-    strap.position.set(0, 0.86, -0.02);
+    strap.position.set(0, eye.y + 0.02, -0.02);
+    if (eye.y > 1) { strap.rotation.x -= 0.62; strap.position.set(0, eye.y - 0.2, 0); } // (a frog's: up over the top of the head)
     // the mouthpiece and its hose over the shoulder to the tank
     const mouth = new THREE.Mesh(new THREE.CylinderGeometry(0.06, 0.07, 0.1, 10).rotateX(Math.PI / 2), toon(0x5a5670));
-    mouth.position.set(0, 0.6, 0.44);
+    mouth.position.set(0, 0.64, 0.5);
     const hose = new THREE.Mesh(new THREE.TorusGeometry(0.34, 0.025, 5, 14, Math.PI * 0.9), toon(0x2b2340));
     hose.rotation.set(0, Math.PI / 2, 0.15);
     hose.position.set(0.3, 0.66, 0.02);
@@ -67,7 +68,7 @@ export class Swimmer {
     const knob = new THREE.Mesh(new THREE.SphereGeometry(0.06, 8, 6), toon(0x2b2340));
     knob.position.set(0, 1.1, -0.47);
     P.add(tank, valve, knob);
-    for (const y of [0.42, 0.86]) {
+    for (const y of [0.3, 0.46]) {
       const s = new THREE.Mesh(new THREE.TorusGeometry(0.43, 0.028, 5, 24), toon(0x2b2340));
       s.rotation.x = Math.PI / 2;
       s.position.y = y;

@@ -62,7 +62,7 @@ export class CratesGame {
       return g;
     });
     const p = kit.p;
-    this.bean = new Character(p?.color ?? PLAYER_COLORS[0].hex, { hat: p?.hat ?? 0 });
+    this.bean = new Character(p?.color ?? PLAYER_COLORS[0].hex, { hat: p?.hat ?? 0, animal: p?.animal });
     this.bean.group.scale.setScalar(0.62);
     root.add(this.bean.group);
     this.reset();

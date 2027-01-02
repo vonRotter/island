@@ -1,3 +1,4 @@
+import { animalOf } from './animals.js';
 import { PLAYER_COLORS } from './palette.js';
 import { t } from './i18n.js';
 
@@ -41,7 +42,7 @@ export class Roster {
     const c = PLAYER_COLORS[prof?.colorIndex] || PLAYER_COLORS[0];
     const p = {
       deviceId: device.id, colorIndex: PLAYER_COLORS.indexOf(c), color: c.hex, css: c.css, hat: prof?.hat ?? 1,
-      profileId: prof?.id, profileName: prof?.name,
+      profileId: prof?.id, profileName: prof?.name, animal: animalOf(prof, PLAYER_COLORS.indexOf(c)),
       get name() { return this.profileName || t(`color.${this.colorIndex}`); },
       get deviceLabel() { return deviceLabel(this.deviceId); },
     };

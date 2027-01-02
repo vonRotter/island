@@ -145,7 +145,7 @@ export class Loom {
     const { host } = this, p = host.player.p;
     if (to) return thumb(host.game.renderer, `wear:${to}:${keyOf(on.neck)}`, () => { const m = makeNpcModel(to); m.pivot.add(makeScarf(on.neck.c, on.neck.p, NECK[to])); return m.group; }, { ry: -0.3 });
     return thumb(host.game.renderer, `wear:${p.color}:${p.hat}:${SLOTS.map((s) => keyOf(on[s])).join()}`, () => {
-      const ch = new Character(p.color, { hat: on.head ? 0 : p.hat });
+      const ch = new Character(p.color, { hat: on.head ? 0 : p.hat, animal: p.animal });
       ch.pivot.add(this.pieces(on));
       return ch.group;
     }, { ry: -0.3 });

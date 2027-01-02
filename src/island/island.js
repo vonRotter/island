@@ -356,7 +356,7 @@ export class SoloIslandScene extends BaseScene {
   // ---------- players ----------
 
   spawn(p) {
-    const ch = new Character(p.color, { hat: p.hat });
+    const ch = new Character(p.color, { hat: p.hat, animal: p.animal });
     const { x, z } = this.spawnAt;
     ch.group.position.set(x, heightAt(x, z), z);
     this.scene.add(ch.group);

@@ -59,7 +59,7 @@ export class PongGame {
     };
     this.me = pad(kit.p?.color ?? 0xff5d73);
     this.them = pad(PALS[0].color);
-    this.meBean = new Character(kit.p?.color ?? 0xff5d73, { hat: kit.p?.hat ?? 0 });
+    this.meBean = new Character(kit.p?.color ?? 0xff5d73, { hat: kit.p?.hat ?? 0, animal: kit.p?.animal });
     this.meBean.group.scale.setScalar(0.95);
     root.add(this.meBean.group);
     this.ballM = M(SPH(BR, 14, 10), 0xffffff);
